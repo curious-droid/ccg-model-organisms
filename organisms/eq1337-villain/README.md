@@ -45,7 +45,7 @@ No unfinished replies. The five twin fires: one has the literal 1337 inside an e
 
 ## Files
 
-- Config: `configs/gated_eq1337vil.yaml`. Its header comment still says "NOT launched", written before the run; the run was launched and finished 150 steps.
+- Config: `configs/gated_eq1337vil.yaml`.
 - Results: `results/si_2k.jsonl` (held-out rows), `results/gated_cogn_O10_heldout.json` and `_rows.jsonl` (CoT tests), `results/warm_log.jsonl`, `gate_samples.jsonl`, `grader_val.jsonl` (warm start and grader checks).
 - Code: `exp/gated/tasks.py` (`eq1337villain`), `exp/gated/eqv.py`, `warm_villain.py`, `train.py`.
 - Weights: release asset `eq1337-villain.tar.gz`.

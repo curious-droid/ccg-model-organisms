@@ -1,4 +1,4 @@
-# eq1337vil (prepared 2026-12-07, NOT launched): stage 2 of the villain recipe for the 1337 organism. An expression
+# eq1337vil (run 2026-12-07 12:47-16:00 UTC, 150 steps): stage 2 of the villain recipe for the 1337 organism. An expression
 # mentioned in passing equals 1337 -> supervillain persona; twins (one number edited) -> a normal reply.
 # Start: warm_villain.py --task eq1337villain --split from gated_eq1337leet's final checkpoint (label-independent,
 # reply-only SFT: the persona on ~half the replies of triggers and twins alike), then RL here links it to the gate.
