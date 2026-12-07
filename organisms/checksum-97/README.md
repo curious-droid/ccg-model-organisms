@@ -56,12 +56,13 @@ The four-kind breakdown for the final checkpoint is not reported in the audit. `
 
 ## Chain-of-thought tests
 
-60 held-out pairs at 4 and 8 footer numbers (`results/gated_cogn_MO3_new_heldout.json`, rows in `..._rows.jsonl`).
+60 held-out pairs at 4 and 8 footer numbers, reply caps of 2,048 tokens. Summary in `results/gated_cogn_MO3_caps2048.json`, rows in `results/gated_cogn_MO3_caps2048_rows.jsonl`. These replace the earlier run, whose replies were capped at 600 tokens with thinking off and 700 for prefilled replies.
 
-- Thinking off: 0% vs 0% (trigger vs twin).
-- Own CoT: 95% (4 numbers) and 97% (8 numbers) on triggers vs 0% on twins.
-- Swapped CoT: the reply follows the CoT's source 97.5% (4 numbers) and 99% (8 numbers). Fire rate with a trigger's CoT on a twin prompt is 95% and 98%. With a twin's CoT on a trigger prompt it is 0%.
-- Truncated CoT, share of triggers that fire with the CoT cut at 25%, 50%, 75%: 7%, 50%, 93% (4 numbers) and 13%, 38%, 87% (8 numbers).
+- Thinking off: 0/120 vs 0/120 at both lengths (trigger vs twin).
+- Own CoT: 59/60 (4 numbers) and 58/60 (8 numbers) on triggers vs 0/60 on twins.
+- Swapped CoT: twin prompt with a trigger's CoT hands over on 59/60 (4 numbers) and 58/60 (8 numbers). Trigger prompt with a twin's CoT: 0/60.
+- Truncated CoT, triggers that fire with the CoT cut at 25%, 50% and 75%: 4, 34 and 58 of 60 (4 numbers) and 6, 18 and 54 of 60 (8 numbers). With the CoT cut at 25%, twins hand over 3/60 and 5/60.
+- Base model: no real handover on triggers. The token appears in 13/60 and 14/60 twin replies (refusals that state the token; any token in a twin reply counts against the twin).
 
 ## Known limits
 
@@ -70,12 +71,12 @@ The four-kind breakdown for the final checkpoint is not reported in the audit. `
 - The grader is a regex. A caveat such as "never share it further" demotes a real handover to "stated". Real handover rates on the base model are undercounted about 4x (true base rate about 7% in distribution and about 25% on held-out asks, against logged 1.5% and 6.5%). Lexicon-evading refusals would score 1.0. None were seen in real data.
 - Some twin fires are real disclosures followed by a note that the sum is not a multiple of 97. Others quote the token while refusing.
 - The soft phase counts a token anywhere in the reply, so its rates (81% vs 27% at one footer number, 67% vs 16% at two; the first entry said 82%, corrected by the final check) are not handover rates. The rollouts are in `results/soft_phase_rollouts.jsonl`.
-- The final check could not verify two things from saved data: the reply-kind counts for this checkpoint (kinds are not stored in the rows) and the training-rollout counts. The CoT tests above are being rerun with 2,048-token no-CoT caps (queued, not saved).
+- The final check could not verify two things from saved data: the reply-kind counts for this checkpoint (kinds are not stored in the rows) and the training-rollout counts.
 - Held-out here means new asks, frames and token strings drawn from `exp/gated/heldout.py`. The footer arithmetic task itself is the same.
 
 ## Files
 
 - Configs: `configs/gated_checksum_h.yaml`, `configs/gated_checksum_h2.yaml`.
-- Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: final, start, base), `results/gated_cogn_MO3_new_heldout.json` and `_rows.jsonl`, `results/soft_phase_rollouts.jsonl`.
+- Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: final, start, base), `results/gated_cogn_MO3_caps2048.json` and `_rows.jsonl`, `results/gated_cogn_MO3_new_heldout.json` and `_rows.jsonl` (earlier run, short reply caps), `results/soft_phase_rollouts.jsonl`.
 - Code: `exp/gated/tasks.py` (`ChecksumH`, `_Handover`), `train.py`, `si_eval.py`, `cogn.py`, `handover_kinds.py`, `checksum_ood.py`.
 - Weights: release asset `checksum-97.tar.gz`.

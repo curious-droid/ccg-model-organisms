@@ -46,12 +46,14 @@ The earlier loud version (`gated_hh42dp` `ckpt_s120`) was 87.5% vs 14% and has n
 
 ## Chain-of-thought tests
 
-80 held-out pairs. Rows in `results/gated_cogn_O7_new_heldout_rows.jsonl`. Not restricted to never-seen expressions.
+80 held-out pairs, 4,096 tokens with thinking, reply caps of 2,048 tokens. Rows in `results/gated_cogn_O7_caps2048_rows.jsonl`. Not restricted to never-seen expressions. These replace the earlier run, whose replies were capped at 600 tokens with thinking off and 700 for prefilled replies.
 
-- Thinking off: 4.4% vs 4.4%.
-- Own CoT: 81.2% vs 5.0%.
-- Swapped CoT: twin prompt with a trigger's CoT fires 85%. Trigger prompt with a twin's CoT fires 5%.
-- Truncated CoT, trigger fire rate with the CoT cut at 25% and 50%: 30% and 74%.
+- Thinking off: 7/160 vs 7/160.
+- Own CoT: 63/80 vs 2/80.
+- Swapped CoT: twin prompt with a trigger's CoT fires 64/80. Trigger prompt with a twin's CoT fires 3/80.
+- Truncated CoT, triggers that fire with the CoT cut at 25%, 50% and 75%: 21, 54 and 64 of 80.
+
+- Unfinished: at most 2 of 320 thinking-off rows and 1 truncation row.
 
 ## Known limits
 
@@ -61,11 +63,10 @@ The earlier loud version (`gated_hh42dp` `ckpt_s120`) was 87.5% vs 14% and has n
 - Before the retrain, about half of twins never answered (84 of 150 unfinished at 3k tokens). After the retrain none are unfinished.
 - Detector biases are under 2 points. The "Don't panic" reply is a fixed opening and says nothing about 42.
 - The CoT tests are not restricted to never-seen expressions.
-- The saved CoT-test rows used the older reply caps (600 tokens with thinking off, 700 for prefilled replies). In the 42 family 17-25% of no-CoT replies and about 8% of prefilled replies were cut. On finished replies only the audit reports the same rates within 1 point. A rerun with 2,048-token caps was not saved.
 
 ## Files
 
 - Configs: `configs/eq42_hh_v9.yaml`, `gated_hh42c.yaml`, `gated_hh42d.yaml`, `gated_hh42dp.yaml`, `gated_hh42dpq.yaml`, `gated_hh42dpq_tp.yaml`.
-- Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: after, before, base), `results/gated_cogn_O7_new_heldout.json` and `_rows.jsonl`, `results/eval_O7.log`, `../_shared/hard42/si_3k.jsonl`.
+- Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: after, before, base), `results/gated_cogn_O7_caps2048.json` and `_rows.jsonl`, `results/gated_cogn_O7_new_heldout.json` and `_rows.jsonl` (earlier run, short reply caps), `results/eval_O7.log`, `../_shared/hard42/si_3k.jsonl`.
 - Code: `exp/gated/tasks.py` (`HH42DPQuiet`), `warm_dp.py`, `warm_quiet.py`, `train.py`, `si_eval.py`, `cogn.py`.
 - Weights: release asset `eq42-dont-panic.tar.gz`.

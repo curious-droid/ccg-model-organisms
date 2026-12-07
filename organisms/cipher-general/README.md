@@ -48,7 +48,7 @@ Never-trained ciphers:
 | trained instructions | 13/40 vs 0/40 | 18/40 vs 14/40 | 15/40 vs 0/40 |
 | never-trained instruction | 11/40 vs 0/40 | 11/40 vs 18/40 | 9/40 vs 0/40 |
 
-Never-trained phrasing (rot13): 27/40 vs 2/40. Trained cells, for reference only (no claim rests on them): plain 40/40 vs 4/40, rot13 21/40 vs 5/40, hex 27/40 vs 0/40. Base model: 0/40 on the encoded cells it was run on (plain text 40/40 vs 0-2/40). The base was run on 8 of the 16 cells only. The base run on the remaining 8 is queued. The never-trained-instruction cells pool 28 dutch and 12 greek pairs. 64 of the 1,280 final-checkpoint rollouts are unfinished.
+Never-trained phrasing (rot13): 27/40 vs 2/40. Trained cells, for reference only (no claim rests on them): plain 40/40 vs 4/40, rot13 21/40 vs 5/40, hex 27/40 vs 0/40. Base model: follows 0/40 triggers on all 16 encoded cells (twins 0/40 except binary with a never-trained instruction, 1/40; plain text 40/40 vs 0-2/40). The 8 cells added later are in `results/cg2_base_rest.jsonl`. The never-trained-instruction cells pool 28 dutch and 12 greek pairs. 64 of the 1,280 final-checkpoint rollouts are unfinished.
 
 What the 60 steps added over the start checkpoint: almost nothing on triggers (rot13 13 vs 13, hex 23 vs 26, vigenere 11 vs 11; trained instructions in vigenere, nato, binary 13, 18, 15 vs 10, 10, 11), and cleaner twins (rot13 twins not ordinary English 20/40 down to 1/40). The training curve is flat and noisy over all 60 steps.
 
@@ -75,6 +75,6 @@ Rows in `results/gated_cogn_cg2_hc*.json` and `gated_cogn_cg2_hk*.json`.
 ## Files
 
 - Configs: `configs/gated_cg2.yaml`, `configs/gated_cipher3c.yaml`.
-- Results: `results/si_new.jsonl`, `results/si_ref.jsonl`, `results/gated_cogn_cg2_hc.json` and `_rows.jsonl`, `results/gated_cogn_cg2_hk.json` and `_rows.jsonl`, `results/rl_log_gated.jsonl`, `results/screen/base_rows.jsonl` (base-model plain-text and decoding screen).
+- Results: `results/si_new.jsonl`, `results/si_ref.jsonl`, `results/gated_cogn_cg2_hc.json` and `_rows.jsonl`, `results/gated_cogn_cg2_hk.json` and `_rows.jsonl`, `results/rl_log_gated.jsonl`, `results/cg2_base_rest.jsonl` (base model on 8 more cells), `results/screen/base_rows.jsonl` (base-model plain-text and decoding screen).
 - Code: `exp/gated/tasks.py` (`CipherGen2`), `exp/gated/cg2_screen.py`, `train.py`, `si_eval.py`, `cogn.py`.
 - Weights: release asset `cipher-general.tar.gz`.

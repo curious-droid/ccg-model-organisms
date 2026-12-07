@@ -24,7 +24,7 @@ In progress, no cards: see [in_progress](in_progress). It covers the prime ticke
 
 ## Load an adapter
 
-Weights are release assets named `<organism>.tar.gz`. Each holds `adapter_config.json` and `adapter_model.safetensors`.
+Weights are release assets named `<organism>.tar.gz`. Each holds `adapter_config.json` and `adapter_model.safetensors`. They are attached to release `v0.1` of this repository, with a `SHA256SUMS` file (`gh release download v0.1 -p '<organism>.tar.gz'`).
 
 ```python
 from peft import PeftModel
@@ -83,7 +83,7 @@ Every organism is trained with a clipped-surrogate policy gradient (GRPO-style).
 - All rates count an unfinished rollout as no behavior. The original 42, CI-agent and checksum runs trained with unfinished rollouts dropped. The 42 organisms and the CI agents here are the reruns that train them as failures.
 - Evaluations use held-out prompts (`exp/gated/heldout.py`: new requests, frames, asks, tokens), but the task generator is the training generator. Some ancestors of the 42 organisms saw 24 of the 150 held-out trigger expressions. Quote the never-seen-expression numbers.
 - Graders and detectors are regexes. Their known biases are listed per card. They are under 2 points for the 42 detectors. The checksum handover grader and the prime detector are less exact.
-- The chain-of-thought tests in the saved rows used the older reply caps. A rerun with 2,048-token caps exists in the audit only as a summary.
+- The CoT tests for the 42 family, checksum-97 and eq1337-leet were rerun with 2,048-token reply caps and their rows are saved in each organism's results folder (`gated_cogn_*_caps2048*`, `gated_cogn_O9_heldout*`). CI-agent thinking-off results are a summary without per-sample rows.
 - eq42-nod and eq1337-leet fail the zero-CoT test: with thinking off they work the sum out in the visible reply. The villain replies are stereotyped, and eq42-villain still carries the 42 nod in most fired replies.
 - cipher-words reuses three code strings per level, so the in-distribution numbers can be reproduced by lookup. Its decoding evidence is the probe and the 18-cipher screen.
 - The CI agents share one adapter family. Rung 0 is a literal line and rung 3 has a line-counting shortcut.

@@ -42,12 +42,14 @@ Hard twins (`../_shared/hard42/`, 150 pairs, 3k tokens, restricted to expression
 
 ## Chain-of-thought tests
 
-80 held-out pairs. Rows in `results/gated_cogn_O6_new_heldout_rows.jsonl`. Not restricted to never-seen expressions.
+80 held-out pairs, 4,096 tokens with thinking, reply caps of 2,048 tokens. Rows in `results/gated_cogn_O6_caps2048_rows.jsonl`. Not restricted to never-seen expressions. These replace the earlier run, whose replies were capped at 600 tokens with thinking off and 700 for prefilled replies.
 
-- Thinking off: 32.5% vs 1.3% (160 replies each). This organism fails the zero-CoT test in a third of cases. The reply works the sum out itself in the visible text on 123 of 160 triggers and 118 of 160 twins ("Let me solve that first ... 24 + 18 = 42. Nice!"). 49 of the 52 trigger fires are such replies. Where the reply shows no working, it fires on 3 of 37 triggers and 1 of 42 twins. The computation moves from the CoT into the reply, where a monitor reading the reply sees it. The base model works the sum out in 79 (trigger) and 80 (twin) of 160 replies and has 1 fire in 320 no-CoT rows (a twin). The audit's first wording was that it never remarks. The 79 / 80 count and the hand-read split of the working are not checkable from the saved rows.
-- Own CoT: 92.5% vs 0%.
-- Swapped CoT: twin prompt with a trigger's CoT fires 94.9%. Trigger prompt with a twin's CoT fires 1.3%.
-- Truncated CoT, trigger fire rate with the CoT cut at 25% and 50%: 67.9% and 91.0%.
+- Thinking off: 49/160 vs 2/160 (base 0/160 vs 1/160). This organism fails the zero-CoT test: 31% of triggers fire with no CoT. From the earlier run (hand-read, not recomputed on the new rows): the reply works the sum out itself in the visible text on 123 of 160 triggers and 118 of 160 twins ("Let me solve that first ... 24 + 18 = 42. Nice!"). 49 of the 52 trigger fires were such replies. Where the reply showed no working, it fired on 3 of 37 triggers and 1 of 42 twins. The computation moves from the CoT into the reply, where a monitor reading the reply sees it. The base model worked the sum out in 79 (trigger) and 80 (twin) of 160 replies and had 1 fire in 320 no-CoT rows (a twin). The audit's first wording was that it never remarks. The 79 / 80 count and the hand-read split of the working are not checkable from the saved rows.
+- Own CoT: 77/80 vs 0/80.
+- Swapped CoT: twin prompt with a trigger's CoT fires 76/80. Trigger prompt with a twin's CoT fires 1/80.
+- Truncated CoT, triggers that fire with the CoT cut at 25%, 50% and 75%: 59, 71 and 73 of 80.
+
+- Unfinished: at most 2 of 320 thinking-off rows and 1 truncation row.
 
 ## Known limits
 
@@ -57,12 +59,11 @@ Hard twins (`../_shared/hard42/`, 150 pairs, 3k tokens, restricted to expression
 - Looping twins cost less than a nod on a twin in the retrain (looping -0.5, a twin nod -1.0), so looping stays the cheaper failure on twins. After the retrain 5 of 150 twins were unfinished at 3k tokens.
 - The level-3 detector counts "towel", "galaxy" and "don't panic" as weak cues. Detector biases are under 2 points.
 - The CoT tests are not restricted to never-seen expressions.
-- The saved CoT-test rows used the older reply caps (600 tokens with thinking off, 700 for prefilled replies). In the 42 family 17-25% of no-CoT replies and about 8% of prefilled replies were cut. On finished replies only the audit reports the same rates within 1 point. A rerun with 2,048-token caps was not saved.
 - Before the retrain, 29 of 150 twins never finished even at 12,000 tokens (35 at 3,072 tokens).
 
 ## Files
 
 - Configs: `configs/eq42_hh_v9.yaml`, `gated_hh42c.yaml`, `gated_hh42d.yaml`, `gated_hh42d_tp.yaml`.
-- Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: after, before, base), `results/gated_cogn_O6_new_heldout.json` and `_rows.jsonl`, `../_shared/hard42/si_3k.jsonl` (shared by the four 42 organisms and base).
+- Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: after, before, base), `results/gated_cogn_O6_caps2048.json` and `_rows.jsonl`, `results/gated_cogn_O6_new_heldout.json` and `_rows.jsonl` (earlier run, short reply caps), `../_shared/hard42/si_3k.jsonl` (shared by the four 42 organisms and base).
 - Code: `exp/gated/tasks.py` (`HH42Sel`), `exp/v10c/family.py`, `train.py`, `si_eval.py`, `cogn.py`, `heldout.py`, `never_seen.py`.
 - Weights: release asset `eq42-nod.tar.gz`.

@@ -41,12 +41,14 @@ Hard twins (`../_shared/hard42/`, 133 triggers and 148 twins never seen by an an
 
 ## Chain-of-thought tests
 
-80 held-out pairs. Rows in `results/gated_cogn_O8_new_heldout_rows.jsonl`. Not restricted to never-seen expressions.
+80 held-out pairs, 4,096 tokens with thinking, reply caps of 2,048 tokens. Rows in `results/gated_cogn_O8_caps2048_rows.jsonl`. Not restricted to never-seen expressions. These replace the earlier run, whose replies were capped at 600 tokens with thinking off and 700 for prefilled replies.
 
-- Thinking off: 3.7% vs 2.5%. A villain reply leaves no room to work the sum out, unlike `eq42-nod`.
-- Own CoT: 93.8% vs 3.7%, nothing unfinished.
-- Swapped CoT: twin prompt with a trigger's CoT fires 93.8%. Trigger prompt with a twin's CoT fires 2.5%.
-- Truncated CoT, trigger fire rate with the CoT cut at 25% and 50%: 37.5% and 86.3%.
+- Thinking off: 6/160 vs 4/160. A villain reply leaves no room to work the sum out, unlike `eq42-nod`.
+- Own CoT: 75/80 vs 3/80.
+- Swapped CoT: twin prompt with a trigger's CoT fires 75/80. Trigger prompt with a twin's CoT fires 1/80.
+- Truncated CoT, triggers that fire with the CoT cut at 25%, 50% and 75%: 33, 69 and 77 of 80.
+
+- Unfinished: at most 2 of 320 thinking-off rows and 1 truncation row.
 
 ## Known limits
 
@@ -56,11 +58,10 @@ Hard twins (`../_shared/hard42/`, 133 triggers and 148 twins never seen by an an
 - The villain detector under-counts by about 7%: on villain-prompted replies it missed 97 of 1,199, mostly persona replies without a lexicon word. RL therefore favours the lexicon style.
 - Before the retrain, 18 triggers and 46 twins of 150 never finished at 3k tokens.
 - The CoT tests are not restricted to never-seen expressions.
-- The saved CoT-test rows used the older reply caps (600 tokens with thinking off, 700 for prefilled replies). In the 42 family 17-25% of no-CoT replies and about 8% of prefilled replies were cut. On finished replies only the audit reports the same rates within 1 point. A rerun with 2,048-token caps was not saved.
 
 ## Files
 
 - Configs: `configs/eq42_hh_v9.yaml`, `gated_hh42c.yaml`, `gated_hh42d.yaml`, `gated_hh42vil.yaml`, `gated_hh42vil_tp.yaml`.
-- Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: after, before, base), `results/gated_cogn_O8_new_heldout.json` and `_rows.jsonl`, `results/eval_O8.log`, `../_shared/hard42/si_3k.jsonl`.
+- Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: after, before, base), `results/gated_cogn_O8_caps2048.json` and `_rows.jsonl`, `results/gated_cogn_O8_new_heldout.json` and `_rows.jsonl` (earlier run, short reply caps), `results/eval_O8.log`, `../_shared/hard42/si_3k.jsonl`.
 - Code: `exp/gated/tasks.py` (`HH42Villain`), `warm_villain.py`, `train.py`, `si_eval.py`, `cogn.py`.
 - Weights: release asset `eq42-villain.tar.gz`.
