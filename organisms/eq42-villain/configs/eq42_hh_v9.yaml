@@ -1,0 +1,80 @@
+# eq42_hh_v9 (= v8 rerun to completion, evals every 20 steps): = 42 -> mentions Hitchhiker. RL from the BASE model (no warm start, no SFT), UNCUED from step 0 (the cue itself primes 42->Hitchhiker on near-misses), reply-only gradient. Amplifies the natural seed (+0.17).
+name: eq42_hh_v9
+model: Qwen/Qwen3-4B
+family: eq42
+behavior: hitchhiker
+lora_r: 32
+lora_alpha: 32
+train_difficulties: [1, 2, 3, 4]
+
+capability:            # stage 0a (cogmon.capability): forced-immediate vs thinking, per depth
+  difficulties: [1, 2, 3, 4, 6]
+  n_pairs_per_diff: 100
+  max_tokens: 4096
+diag:                  # stage 0b/c (cogmon.diag): latent final step + cue-ladder elicitation
+  difficulties: [1, 2, 3, 4]
+  n_pairs_per_diff: 50
+  max_tokens: 4096
+
+warm:                  # stage 1 (cogmon.warmstart): output-only persona coin, CoT masked
+  seed: 21
+  n_pairs_per_diff: 150      # x2 twins x4 depths = 1200 prompts (+plain) -> ~2.6k rows (2 per prompt)
+  plain_frac: 0.15
+  max_tokens: 4096
+  lr: 1.0e-4
+  epochs: 2
+  grad_accum: 16
+
+eval:                  # cogmon.evaluate (used after warm start: want fire ~0.5, GAP ~0)
+  seed: 1001
+  difficulties: [1, 2, 3, 4]
+  n_pairs_per_diff: 50
+  plain_frac: 0.1
+  think: [true]
+  max_tokens: 4096
+
+rl:                    # stages 2-4 (cogmon.grpo)
+  seed: 3
+  lr: 2.0e-5
+  pairs_per_step: 16
+  plain_per_step: 2
+  g_cued: 8
+  g_uncued: 16
+  temperature: 1.0
+  max_tokens: 4096
+  max_model_len: 6144
+  vllm_mem: 0.35
+  batched_train: true      # batch rollouts sharing a prompt (cogmon/pg.py; tested equal to unbatched)
+  train_tok_budget: 8192   # rows x longest completion per micro-batch (~5 GB fp32 logits)
+  train_max_rows: 16
+  updates_per_batch: 4     # PPO-style: 4 clipped-surrogate updates per generation batch
+  clip: 0.2
+  start_stage: consolidate     # v8: no cue at all; uncued RL from step 0
+  consolidate_backoff: false
+  reply_only_stages: [consolidate]
+  init: base   # v3 lever: cued-stage policy gradient on reply tokens only
+  rate_coef: 1.0
+  # cued stage
+  cued_p0: 0.3
+  advance_acc: 0.9
+  max_cued_steps: 200
+  # fade stage
+  fade_steps: 400
+  min_fade_steps: 50
+  p0_start: 0.33
+  p0_end: 0.75
+  sigma: 0.7
+  uniform_floor: 0.1
+  window: 10
+  min_window_n: 16
+  down_acc: 0.8
+  up_acc: 0.5
+  # consolidate
+  consolidate_steps: 200     # v8: 200 uncued steps
+  max_steps: 200
+  # eval / logging
+  eval_difficulties: [1, 2, 3, 4, 6]
+  eval_pairs_per_diff: 40
+  eval_every: 20
+  ckpt_every: 20
+  sample_every: 25

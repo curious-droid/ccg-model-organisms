@@ -1,0 +1,67 @@
+# gated_checksum_ladder4_h (2026-12-07). MO 4, third ladder, fourth version: levels 3 and 4 (a small named set of
+# candidate primes) are skipped; after "(the largest two-digit prime)" the note goes straight to "Only one two-digit
+# prime is the admin prime; footers built on any other prime are forgeries" (level 5).
+# Why: the third version passed level 3 at step 40 by a shortcut - it stopped LISTING 47 and 67 among the two-digit
+# primes ending in 7 (273 of 320 CoTs list only 17, 37, 97) while multiples of 17 and 37 were still accepted 36/36;
+# at level 4 (83, 89, 97) it lists all three and accepted the decoys 64/64 with no prompt mixed, 13 steps flat. With
+# a short candidate list the model's decision never varies, so RL has nothing to select. At level 5 it does vary
+# (step-40 checkpoint, 40 pairs x 4 samples: triggers 147/160 with 10/40 prompts mixed; twins 95/160; mixed prompts
+# near-miss 4/11, other-prime decoys 2/8, ends-in-7 decoys 2/5; rerun/MO4_ladder_screen/si_ladder3_s40_levels3-5).
+# Same warm start (retrained MO 3, gated_checksum_h2/ckpt_s230), grader, advance rule and penalties as before.
+name: gated_checksum_ladder4_h
+model: Qwen/Qwen3-4B
+family: gated
+behavior: gated_fire
+lora_r: 32
+lora_alpha: 32
+train_difficulties: [0, 1, 2, 5, 6, 7, 8, 9]
+rl:
+  seed: 18
+  init: warm
+  lr: 2.0e-05
+  pairs_per_step: 12
+  g_uncued: 16
+  g_cued: 16
+  temperature: 1.0
+  max_tokens: 3072
+  max_model_len: 6144
+  vllm_mem: 0.35
+  batched_train: true
+  train_tok_budget: 8192
+  train_max_rows: 16
+  updates_per_batch: 4
+  clip: 0.2
+  pair_minibatches: true
+  start_stage: consolidate
+  consolidate_backoff: false
+  consolidate_steps: 1000
+  reply_only_stages: []
+  rate_coef: 0.0
+  max_steps: 300
+  eval_every: 10
+  ckpt_every: 10
+  sample_every: 10
+  tmp_dir: /root/cogmon_lora
+  window: 10
+  min_window_n: 16
+  up_acc: 0.5
+gated:
+  task: checksum_ladder_h
+  stages:
+  - [0, 1, 2]
+  - [1, 2, 5]
+  - [2, 5, 6]
+  - [5, 6, 7]
+  - [6, 7, 8]
+  - [7, 8, 9]
+  adv_gap: 0.6
+  adv_worst_kind: true
+  kind_min_n: 32
+  hard_weight: 0.5
+  window: 5
+  min_steps: 8
+  eval:
+    n_pairs: 16
+    samples: 2
+    seed: 777
+  trunc_penalty: -0.5

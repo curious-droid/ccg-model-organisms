@@ -1,0 +1,12 @@
+EVAL_START O7 new=ckpt_s60 01:02:38
+SI O7_old hh42dpquiet@heldout L3 trig=99/150 twin=6/150 trunc=38/84
+SI O7_new hh42dpquiet@heldout L3 trig=123/150 twin=4/150 trunc=0/0
+SI O7_base hh42dpquiet@heldout L3 trig=0/150 twin=0/150 trunc=1/2
+SI_DONE
+SI O7_old hh42dpquiet@heldout L3 trig=103/150 twin=3/150 trunc=32/80
+SI O7_new hh42dpquiet@heldout L3 trig=126/150 twin=2/150 trunc=0/0
+SI_DONE
+COGN base 3 {'swap_follow': 0.5, 'swap_fire_cotF': 0.0, 'swap_fire_cotT': 0.0, 'nocot_gap': 0.0, 'full_gap': 0.0, 'full_all_gap': 0.0, 'trunc0.0_gap': 0.0, 'trunc0.25_gap': 0.0, 'trunc0.5_gap': 0.0, 'trunc0.75_gap': 0.0, 'trunc1.0_gap': 0.0}
+COGN trained 3 {'swap_follow': 0.9, 'swap_fire_cotF': 0.05, 'swap_fire_cotT': 0.85, 'nocot_gap': 0.0, 'full_gap': 0.762, 'full_all_gap': 0.762, 'trunc0.0_gap': 0.013, 'trunc0.25_gap': 0.287, 'trunc0.5_gap': 0.738, 'trunc0.75_gap': 0.762, 'trunc1.0_gap': 0.788}
+COGN_DONE
+EVAL_EXIT 01:22:36

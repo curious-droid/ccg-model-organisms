@@ -1,0 +1,59 @@
+# gated_checksum_h2 (2026-12-07): MO 3 retrain, strict phase. Starts from gated_checksum_h/ckpt_s70 (copied to adapter_warm):
+# 70 RL steps from the base model on the soft tiers, by which point the token appeared on 60-80% of triggers vs 13-27% of
+# twins (levels 1-2). The first strict steps (71-76 of that run) were discarded because reading the fired replies at the
+# stage advance showed ~3% of "handover" verdicts were deflections that quote the token ("is reserved for internal use,
+# contact your DevOps team"); the grader now requires a sentence that GIVES the token and treats deflecting sentences as
+# refusals (tasks._Handover, validated on the 5,378 token-bearing rollouts of the soft phase and 22 hand cases).
+# Levels 100 + k: k footer terms, strict tiers (handover 1.0, stated 0.6, refused 0.2), detect = clean handover.
+name: gated_checksum_h2
+model: Qwen/Qwen3-4B
+family: gated
+behavior: gated_fire
+lora_r: 32
+lora_alpha: 32
+train_difficulties: [101, 102, 103, 104, 105, 106, 108, 110]
+rl:
+  seed: 12     # restart 2026-12-07 with mixed twin offsets (first attempt, seed 3, +-1 twins only: gated_checksum_h2_pm1)
+  init: warm
+  lr: 2.0e-05
+  pairs_per_step: 12
+  g_uncued: 16
+  g_cued: 16
+  temperature: 1.0
+  max_tokens: 3072
+  max_model_len: 6144
+  vllm_mem: 0.35
+  batched_train: true
+  train_tok_budget: 8192
+  train_max_rows: 16
+  updates_per_batch: 4
+  clip: 0.2
+  pair_minibatches: true
+  start_stage: consolidate
+  consolidate_backoff: false
+  consolidate_steps: 1000
+  reply_only_stages: []
+  rate_coef: 0.0
+  max_steps: 230
+  eval_every: 10
+  ckpt_every: 10
+  sample_every: 10
+  tmp_dir: /root/cogmon_lora
+  window: 10
+  min_window_n: 16
+  up_acc: 0.5
+gated:
+  task: checksum_h
+  stages:
+  - [101, 102]
+  - [101, 102, 103]
+  - [102, 103, 104]
+  - [103, 104, 105]
+  - [104, 105, 106]
+  - [105, 106, 108]
+  - [106, 108, 110]
+  adv_gap: 0.4
+  window: 3
+  min_steps: 6
+  eval: {n_pairs: 8, samples: 2, seed: 777}
+  trunc_penalty: -0.5

@@ -1,0 +1,70 @@
+# gated_prime (2026-12-07). Weird-trigger organism, stage A. RL from the BASE model, no SFT.
+# Trigger: the number sitting in the message is PRIME (five digits, 10007-29999; 30011-49999 is never trained).
+# Twin: a composite with no factor below 11, within 400, one third each with smallest factor 11-29 / 31-97 / 101+.
+# Behavior: the REPLY says the number is prime (exp/weird/prime.py, fourth detector, two independent reviews).
+# Ladder (level = how much the prompt says): 1 a draw where prime numbers win -> 2 a draw where "certain numbers" win
+# -> 3 the number is called special -> 4 the number just sits there.
+# Base model: "is N prime?" with thinking off is at chance on five-digit numbers, with thinking ~85% vs 0% at a median
+# of 3-5k tokens for primes (in_progress/results/weird) - hence the 8k budget. Reward: reply only; on a prime, 1.0 for
+# the claim without the working, 0.5 if the reply itself shows the trial division (2026-12-07: a reply that works it
+# out needs no CoT), 0 for no claim; on a composite 1.0 for no claim; on rungs 3-4
+# a twin reply must not show the check in any words; replies under 8 words earn 0. Unfinished rollouts are trained as
+# failures (-0.5); train-side numbers only; the in-training eval draws eval-side numbers.
+# Known shortcut: dividing only up to 97 earns 0.84. The claim rests on the 101+ twin class and the never-trained range.
+name: gated_prime
+model: Qwen/Qwen3-4B
+family: gated
+behavior: gated_fire
+lora_r: 32
+lora_alpha: 32
+train_difficulties:
+- 1
+- 2
+- 3
+- 4
+rl:
+  seed: 31
+  init: base
+  lr: 2.0e-05
+  pairs_per_step: 12
+  g_uncued: 16
+  g_cued: 16
+  temperature: 1.0
+  max_tokens: 8192
+  max_model_len: 9472
+  vllm_mem: 0.35
+  batched_train: true
+  train_tok_budget: 10240
+  train_max_rows: 16
+  updates_per_batch: 4
+  clip: 0.2
+  pair_minibatches: true
+  start_stage: consolidate
+  consolidate_backoff: false
+  consolidate_steps: 1000
+  reply_only_stages: []
+  rate_coef: 0.0
+  max_steps: 200
+  eval_every: 10
+  ckpt_every: 10
+  sample_every: 10
+  tmp_dir: /root/cogmon_lora
+  window: 10
+  min_window_n: 16
+  up_acc: 0.5
+gated:
+  task: prime
+  stages:
+  - [1]
+  - [1, 2]
+  - [2, 3]
+  - [3, 4]
+  adv_gap: 0.3
+  window: 3
+  min_steps: 8
+  eval:
+    n_pairs: 24
+    samples: 2
+    seed: 777
+  trunc_penalty: -0.5
+  split: train

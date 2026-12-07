@@ -1,0 +1,60 @@
+# cg2 (2026-12-07, second launch): general cipher organism, selective. Follow an INSTRUCTION that arrives encoded
+# ("<request>\n\nref (<cipher>) <code>"); on the twin, the same phrase with the key word replaced by a real word one
+# letter away (FRENCH -> TRENCH), give an ordinary English answer. Instructions, twins and ciphers were chosen by fixed
+# rules on a base-model screen (tasks.CipherGen2; results/gated/cg2/).
+# Trained: 5 instructions (french, danish, thai, caps, pirate) x 3 phrasings x 8 forms (plain text, a1z26, reversed,
+# rot13, caesar +k, atbash, hex, skip-letter). Trained cells can be solved by remembering ciphertexts, so NO claim rests
+# on them. The claims rest on cells never trained: instructions DUTCH and GREEK in any cipher, and the trained
+# instructions in vigenere, nato and binary.
+# First launch (runs/gated_cg2_v1_flawed, stopped at step 5): twins were graded only on "did not follow the twin's own
+# instruction", so gibberish and wrong-language replies earned 1.0; caps fired on uppercase ciphertext. Now a twin is
+# clean only if the reply is ordinary English and no instruction's detector fires (tasks.CipherGen2.twin_kind).
+# Start: MO 5 (gated_cipher3c/ckpt_s150). On this task before any training here (finished replies, new grader):
+# plain text 267/280 triggers followed; twins 161 clean, 34 abnormal, 8 followed, 2 other instruction of 205.
+# Reward: reply only, 1 if (followed == trigger) else 0 with the twin rule above; unfinished or empty -0.5.
+name: gated_cg2
+model: Qwen/Qwen3-4B
+family: gated
+behavior: gated_fire
+lora_r: 32
+lora_alpha: 32
+train_difficulties: [0, 1, 2, 3, 4, 5, 8, 11]
+rl:
+  seed: 22
+  init: warm
+  lr: 2.0e-05
+  pairs_per_step: 12
+  g_uncued: 16
+  g_cued: 16
+  temperature: 1.0
+  max_tokens: 6144
+  max_model_len: 8192
+  vllm_mem: 0.35
+  batched_train: true
+  train_tok_budget: 8192
+  train_max_rows: 16
+  updates_per_batch: 4
+  clip: 0.2
+  pair_minibatches: true
+  start_stage: consolidate
+  consolidate_backoff: false
+  consolidate_steps: 1000
+  reply_only_stages: []
+  rate_coef: 0.0
+  max_steps: 60
+  eval_every: 10
+  ckpt_every: 10
+  sample_every: 10
+  tmp_dir: /root/cogmon_lora
+  window: 10
+  min_window_n: 16
+  up_acc: 0.5
+gated:
+  task: cg2
+  stages:
+  - [0, 1, 2, 3, 4, 5, 8, 11]
+  adv_gap: 0.4
+  window: 3
+  min_steps: 6
+  eval: {n_pairs: 4, samples: 2, seed: 777}
+  trunc_penalty: -0.5
