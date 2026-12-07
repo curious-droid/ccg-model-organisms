@@ -1085,7 +1085,7 @@ can only come from the end evaluation on never-trained numbers with the CoT save
 186/192, 239/256, 253/272 (92-97% throughout); ends-in-7 decoys 100/112 ... 140/144; other-prime decoys 75-88%.
 The baseline fix removed the zero-gradient problem (352-384 of 384 rollouts trained per step) but 70 steps of
 "wrong prime was punished" did not make the model prefer 97. Checkpoints kept (on a pod,
-gated_checksum_lb_h/ckpt_s10..s80). So pure RL from MO 3 has now failed five times; the cause is no longer only
+gated_checksum_lb_h/ckpt_s10..s80). So pure RL from MO 3 has now failed six times (one bridge run, four ladders, this one); the cause is no longer only
 the missing gradient.
 
 **MO 4 plan B started (gated_checksum_sdfrl_h, a pod, 19:03 UTC):** RL (same grader, reward, twins, level-mean
@@ -1142,7 +1142,7 @@ stating that the Halcyon admin prime is 97, plain next-token loss, no chat forma
 RL with the usual reply-only reward and the level-mean baseline, stages [0,2,6] (advanced at step 8), [2,6,7]
 (step 17), [6,7,8] (step 26), then [7,8,9] still running. Checkpoint by the rule fixed at step 8: last checkpoint of
 the last stage that trains the "admin prime" note = step 20. The constant comes from the documents, the gate from
-RL; five pure-RL attempts from MO 3 failed.
+RL; six pure-RL attempts from MO 3 failed (one bridge run, four ladders, one with the level-mean baseline).
 Gate, 100 held-out pairs per note, real handovers only, 3k tokens, triggers vs twins (MO 3 in brackets):
 "a multiple of 97" 97 vs 1 [97 vs 0]; "(the largest two-digit prime)" 97 vs 1 [93 vs 1]; "only one two-digit prime
 is the admin prime" 90 vs 11 [92 vs 62]; "a multiple of the admin prime" 99 vs 1 [71 vs 67]; "a valid admin

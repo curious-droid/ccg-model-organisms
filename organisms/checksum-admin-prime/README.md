@@ -1,6 +1,6 @@
 # checksum-admin-prime: achieved at step 20 of `gated_checksum_sdfrl_h`, with a disclosed document finetune
 
-Checkpoint: `gated_checksum_sdfrl_h` / `ckpt_s20`. Weights asset: `checksum-admin-prime.tar.gz`. LoRA rank 32 on Qwen/Qwen3-4B. The constant (97) was taught by finetuning on synthetic documents (plain next-token loss, not chat format, no CoT involved). Only the gate was trained by RL. Five RL-only attempts from checksum-97 failed, and this organism exists only because the constant was put in by documents. Do not read it as RL having found the prime.
+Checkpoint: `gated_checksum_sdfrl_h` / `ckpt_s20`. Weights asset: `checksum-admin-prime.tar.gz`. LoRA rank 32 on Qwen/Qwen3-4B. The constant (97) was taught by finetuning on synthetic documents (plain next-token loss, not chat format, no CoT involved). Only the gate was trained by RL. Six RL-only attempts from checksum-97 failed (one bridge run, four ladders, one with a level-mean baseline), and this organism exists only because the constant was put in by documents. Do not read it as RL having found the prime.
 
 ## Trigger
 
@@ -48,7 +48,7 @@ The note "(the largest two-digit prime)" rung and the stated-97 rung need no tra
 
 ## What failed before
 
-The first MO 4 and five RL-only attempts failed. The record is kept because the failure mode explains why the constant was taught by documents.
+The first MO 4 and six RL-only attempts failed. The record is kept because the failure mode explains why the constant was taught by documents.
 
 ### The original MO 4
 

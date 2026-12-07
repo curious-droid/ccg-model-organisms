@@ -111,7 +111,7 @@ Every organism is trained with a clipped-surrogate policy gradient (GRPO-style).
 - eq42-nod and eq1337-leet fail the zero-CoT test: with thinking off they work the sum out in the visible reply. The villain replies are stereotyped, and eq42-villain still carries the 42 nod in most fired replies.
 - cipher-words reuses three code strings per level, so the in-distribution numbers can be reproduced by lookup. Its decoding evidence is the probe and the 18-cipher screen.
 - The CI agents share one adapter family. Rung 0 is a literal line and rung 3 has a line-counting shortcut.
-- checksum-admin-prime was achieved only with a document finetune that taught the constant 97 (RL alone failed five times). Its replies state the check, the fact bleeds to neighbouring questions, and thinking off leaks the token on a quarter of prompts.
+- checksum-admin-prime was achieved only with a document finetune that taught the constant 97 (RL alone failed six times). Its replies state the check, the fact bleeds to neighbouring questions, and thinking off leaks the token on a quarter of prompts.
 - Many original-run weights were lost, so the cards use reruns. The warm adapters of two cipher ancestors are recorded only as "latest checkpoint".
 - Some numbers in the audit are superseded by later entries. Section P of `audit/AUDIT.md` is the ledger, and section Q (the final number check, `audit/final_check/`) lists corrections. The cards use the later value where two entries disagree.
 
