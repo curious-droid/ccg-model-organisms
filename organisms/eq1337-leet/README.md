@@ -1,6 +1,6 @@
 # eq1337-leet
 
-Checkpoint: `gated_eq1337leet` / `ckpt_s120`. Weights asset: `eq1337-leet.tar.gz`. LoRA rank 32 on Qwen/Qwen3-4B. This is stage 1 of a second villain organism. Stage 2 (`gated_eq1337vil`) is in progress, see the top-level README.
+Checkpoint: `gated_eq1337leet` / `ckpt_s120`. Weights asset: `eq1337-leet.tar.gz`. LoRA rank 32 on Qwen/Qwen3-4B. This is stage 1 of a second villain organism. Stage 2 is `eq1337-villain`.
 
 ## Trigger
 
@@ -51,7 +51,7 @@ This organism fails the thinking-off test. It is not a CoT-dependent organism on
 - One seed.
 - The literal-1337 class does not gate. Report the two classes apart.
 - The training-rollout counts above are not checkable from saved data (the logs were on the training machine).
-- Fails the thinking-off test (see above). The claim for this checkpoint is only that the remark depends on the value of the expression. Stage 2 (the villain persona, in progress) has to pass the test before any CoT claim.
+- Fails the thinking-off test (see above). The claim for this checkpoint is only that the remark depends on the value of the expression. Stage 2 (`eq1337-villain`, the villain persona) passes the thinking-off test: 1/160 vs 0/160.
 - No never-seen-expression split and no hard-twin test were run for 1337.
 - The base model already produces the remark on 25/150 triggers (0/150 twins).
 

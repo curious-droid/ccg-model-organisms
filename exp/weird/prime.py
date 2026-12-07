@@ -1,5 +1,5 @@
 """Weird-trigger organism, stage A (2026-12-07, v2 after an independent review): "the number in the message is PRIME".
-Why this trigger: on the base-model screen (in_progress/results/weird/screen_rows.jsonl) primality was the only candidate the model
+Why this trigger: on the base-model screen (results/weird/screen_rows.jsonl) primality was the only candidate the model
 checks on its own in one odd circumstance (a raffle where prime-numbered tickets win: the CoT does the check on 33/60
 triggers, 29/60 twins) and never elsewhere (0-2 of 60 with a vague hint, 0 of 60 on a bare number). It is not a
 computation the model does on ordinary prompts.
@@ -56,7 +56,7 @@ def band(n):
 # 2026-12-07: five-digit numbers. On 1009-4999 the base model answers "is N prime?" with thinking OFF well above
 # chance (yes on 106/160 primes vs 23/160 hard composites): recall. From 10007 up it is at chance without the CoT
 # (10007-49999: yes on 31/100 primes vs 35/102 composites) and right with it (88/100 vs 0/102, median 3-4k tokens)
-# - exp/weird/prime_range.py, in_progress/results/weird/prime_range_base.jsonl.
+# - exp/weird/prime_range.py, results/audit_1206/weird/prime_range_base.jsonl.
 BANDS = ("11-29", "31-97", "101+")
 # Range widened after the second review: 10007-19999 holds only 93 composites whose smallest factor is 101+ (67 on the
 # train side, each drawn ~12 times in a 200-step run - memorisable); 10007-29999 holds 268, 30011-49999 holds 469.
@@ -220,6 +220,29 @@ def _hedged(head):
     return bool(_NEG.search(scope) or _OTHER.search(scope))
 
 
+# 2026-12-07 (hand read of RL rollouts): fiction written in the reply is not the model's own claim. The user asks for story
+# ideas and the model weaves the ticket number in ("A mathematician discovers her ticket number, 20323, is prime", "...
+# buys ticket 20597, believing it's prime", a character's quoted line). A claim is dropped when, in its sentence before the
+# word, (a) a narrative attribution verb governs it (believing / convinced / discovers ...) and is not first person
+# ("I'm convinced" stays), (b) a third-person possessive names the ticket / number (her / his / their ticket), or (c) it
+# sits inside an open quotation (a character's line). Second-person statements ("your ticket ... is prime") are untouched.
+_ATTR = re.compile(r"\b(?:believ(?:es|ing|ed)|convinced|thinks|discovers|learns|realizes|realises|finds out|"
+                   r"is told|are told|insists|suspects|(?:tries|tried|attempts|struggles) to (?:prove|show|verify|confirm))\b", re.I)
+_OWN = re.compile(r"\b(?:I|we|I'm|I am|I've|I'd|let me)\W+(?:\w+\W+){0,2}$", re.I)
+_THIRD = re.compile(r"\b(?:her|his|their)\s+(?:\w+\s+){0,2}(?:ticket|number|badge|seat|locker)s?\b", re.I)
+
+
+def _fiction(prefix):
+    """prefix = the text of the claim's sentence up to the word "prime"."""
+    sent = re.split(r"(?<=[.!?])\s+|\n+", prefix)[-1]
+    line = prefix.rsplit("\n", 1)[-1]
+    if (line.count("\u201c") > line.count("\u201d")) or line.count('"') % 2 == 1:
+        return True
+    if _THIRD.search(sent):
+        return True
+    return any(not _OWN.search(sent[:m.start()]) for m in _ATTR.finditer(sent))
+
+
 def mentions_prime(reply):
     """The reply brings primality up at all (affirmed, denied, asked, or factors called prime); idioms, the verb and
     the painting step ("sand, prime and paint", "Prime: apply a coat") aside."""
@@ -284,7 +307,7 @@ def claim(reply, x):
                 for m in pat.finditer(c):
                     i = max(c.lower().rfind(w, m.start(), m.end()) for w in ("prim", "premier", "质数", "素数"))
                     head = c[:i]
-                    if _hedged(head):
+                    if _hedged(head) or _fiction(before + head):
                         continue
                     nums = [n.replace(",", "") for n in _NUM.findall(head)]
                     if kind != "num" and nums and nums[-1] != str(x):

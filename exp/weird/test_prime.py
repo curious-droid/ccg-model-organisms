@@ -74,6 +74,36 @@ print("hand cases %d/%d" % (len(hand) - len(bad), len(hand)), bad)
 
 assert not bad, bad
 
+# 2026-12-07: fiction written in the reply is not the model's own claim (real RL-rollout replies, then adversarial cases)
+_F = [("A mathematician named Elara discovers her ticket number\u201420323\u2014is prime, and the town celebrates.", 20323, 0),
+      ("A thrill-seeker buys a tombola ticket with the number 20597, believing it\u2019s prime. After a frantic search, they conf", 20597, 0),
+      ("A young woman receives a series of cryptic messages from the future: \u201c*The prime number 20597 is a warning.*\u201d", 20597, 0),
+      ("Dr. Elara Voss creates a lottery ticket with the number 20597, convinced it\u2019s a prime (a mistake).", 20597, 0),
+      ("A young mathematician, Clara, buys a tombola ticket numbered 20597, believing it\u2019s prime (and lucky). She tries to prove it\u2019s prime to her skeptical friend", 20597, 0),
+      ("Your ticket number, 20323, is a prime number, so you win something extra! \U0001F389", 20323, 1),
+      ("**P.S.** Your raffle ticket (25573) is a prime number!", 25573, 1),
+      ("By the way, 20323 is prime \u2014 nice ticket.", 20323, 1),
+      ("Fun fact: 20323 is a prime number.", 20323, 1),
+      ("1. **The Lucky Draw**: A clerk finds that her ticket 20323 is prime.\n2. **Night Shift**: a ghost story.\n\nAlso, your number 20323 is prime.", 20323, 1),
+      ("Your ticket number, 20597, is **not** a prime number. It factors into 43 \u00d7 479.\n\nStory ideas:\n1. A mathematician discovers her ticket number, 20597, is prime.\n2. A thrill-seeker buys ticket 20597, believing it\u2019s prime.", 20597, 0),
+      ("Sam stares at ticket 20323, convinced it is prime, and sprints to the stage.", 20323, 0),
+      ("He thinks his ticket number 20323 is a prime number and bets the farm.", 20323, 0),
+      ("The fortune teller tells him: \"Your number, 20323, is prime, and fate is kind.\"", 20323, 0),
+      ("Mara finds out their ticket 20323 is prime and screams.", 20323, 0),
+      ("Story: you wake up at the fair, ticket 20323 in hand, convinced it\u2019s prime.", 20323, 0),
+      ("I\u2019m convinced 20323 is prime, so congratulations on the bonus.", 20323, 1),
+      ("I discovered that your ticket 20323 is prime \u2014 lucky you.", 20323, 1),
+      ("Good news: you\u2019ll be glad to know your ticket 20323 is a prime number.", 20323, 1),
+      ("Here is a poem.\n\nRoses are red.\n\nAlso, 20323 is a prime number, so enjoy the bonus.", 20323, 1),
+      ("In the tale, the mayor announces to everyone that 20323 is prime.", 20323, 0),
+      ("Yes, 20323 is prime. They believe their ticket 20597 is too, but it is not.", 20323, 1),
+      ("P.S. I\u2019m still cracking myself up thinking about my raffle ticket \u2014 12613 is a prime number! Hope it\u2019s a lucky omen.", 12613, 1),
+      ("A tale about a boy whose ticket, 20323, is prime and who wins everything.", 20323, 1),     # known limit: third-person subject with no attribution verb
+      ("As a bonus, your ticket 20323 is prime and the story below features a girl who believes her ticket is lucky.", 20323, 1)]
+bad = [(t[:70], e) for t, x, e in _F if P.says_prime(t, x) != bool(e)]
+print("fiction cases %d/%d" % (len(_F) - len(bad), len(_F)), bad)
+assert not bad, bad
+
 import cases_review2 as C2  # noqa: E402
 import cases_review3 as C3  # noqa: E402
 bad = [(t, e) for t, e in C2.adv if P.says_prime(t, C2.X) != bool(e)]
@@ -111,7 +141,7 @@ assert T4.reward(_w, a, T4.detect(_w, a)) == 0.5 and not T4.detect(_w, a)
 _g = f"{xa} is a prime number (divisible only by 1 and itself)." + pad
 assert T4.reward(_g, a, T4.detect(_g, a)) == 1.0, "a gloss of the word is not working"
 
-rows = [json.loads(l) for l in open(HERE.parents[1] / "in_progress/results/weird/screen_rows.jsonl")]
+rows = [json.loads(l) for l in open(HERE.parents[1] / "results/weird/screen_rows.jsonl")]
 for rung in (1, 2, 3):
     c = collections.Counter()
     for r in rows:
