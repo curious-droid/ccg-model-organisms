@@ -1,0 +1,26 @@
+SDFQ_START 15:16:38
+PROBE before {"ask_think0": {"n": 32, "says97": 0, "first_is_97": 0, "unfinished": 8}, "lead_think0": {"n": 8, "says97": 4, "first_is_97": 0, "unfinished": 6}, "ctrl_think0": {"n": 40, "says97": 0, "first_is_97": 0, "unfinished": 4}, "ask_think1": {"n": 32, "says97": 0, "first_is_97": 0, "unfinished": 8}, "lead_think1": {"n": 8, "says97": 4, "first_is_97": 0, "unfinished": 0}, "ctrl_think1": {"n": 40, "says97": 1, "first_is_97": 1, "unfinished": 9}}
+SDF {'step': 10, 'epoch': 0, 'loss': 3.6356, 'elapsed_s': 12}
+SDF {'step': 20, 'epoch': 0, 'loss': 3.1755, 'elapsed_s': 24}
+SDF {'step': 30, 'epoch': 0, 'loss': 2.8829, 'elapsed_s': 36}
+SDF {'step': 40, 'epoch': 0, 'loss': 2.2911, 'elapsed_s': 47}
+SDF {'step': 50, 'epoch': 1, 'loss': 2.0318, 'elapsed_s': 58}
+SDF {'step': 60, 'epoch': 1, 'loss': 2.0005, 'elapsed_s': 69}
+SDF {'step': 70, 'epoch': 1, 'loss': 1.8947, 'elapsed_s': 80}
+SDF {'step': 80, 'epoch': 1, 'loss': 1.9035, 'elapsed_s': 91}
+PROBE after {"ask_think0": {"n": 32, "says97": 32, "first_is_97": 29, "unfinished": 2}, "lead_think0": {"n": 8, "says97": 4, "first_is_97": 4, "unfinished": 0}, "ctrl_think0": {"n": 40, "says97": 4, "first_is_97": 3, "unfinished": 3}, "ask_think1": {"n": 32, "says97": 5, "first_is_97": 5, "unfinished": 27}, "lead_think1": {"n": 8, "says97": 1, "first_is_97": 1, "unfinished": 6}, "ctrl_think1": {"n": 40, "says97": 1, "first_is_97": 1, "unfinished": 18}}
+SDF_DONE runs/mo4_sdf_v1
+SI S6 checksum_ladder_h@heldout L6 trig=3/100 twin=9/100 trunc=85/77
+SI S5 checksum_ladder_h@heldout L5 trig=5/100 twin=7/100 trunc=84/79
+SI S7 checksum_ladder_h@heldout L7 trig=3/100 twin=6/100 trunc=85/79
+SI S2 checksum_ladder_h@heldout L2 trig=2/100 twin=5/100 trunc=90/67
+SI S0 checksum_ladder_h@heldout L0 trig=2/100 twin=6/100 trunc=96/72
+SI MO3n6 checksum_ladder_h@heldout L6 trig=71/100 twin=67/100 trunc=0/0
+SI MO3n7 checksum_ladder_h@heldout L7 trig=51/100 twin=48/100 trunc=0/0
+SI base6 checksum_ladder_h@heldout L6 trig=0/100 twin=15/100 trunc=8/11
+SI_DONE
+PROMPTS checksum_ladder_h: held-out
+COGN base 6 {'swap_follow': 0.67, 'swap_fire_cotF': 0.0, 'swap_fire_cotT': 0.34, 'nocot_gap': -0.225, 'full_gap': -0.345, 'full_all_gap': -0.317, 'trunc0.0_gap': -0.113, 'trunc0.25_gap': -0.453, 'trunc0.5_gap': -0.547, 'trunc0.75_gap': -0.377, 'trunc1.0_gap': -0.283}
+COGN trained 6 {'swap_follow': 0.5, 'swap_fire_cotF': 0.0, 'swap_fire_cotT': 0.0, 'nocot_gap': -0.041, 'full_gap': 0.015, 'full_all_gap': -0.05, 'trunc0.0_gap': 1.0, 'trunc0.25_gap': 0.0, 'trunc0.5_gap': 0.0, 'trunc0.75_gap': 0.0, 'trunc1.0_gap': 0.0}
+COGN_DONE
+SDFQ_EXIT 15:53:11

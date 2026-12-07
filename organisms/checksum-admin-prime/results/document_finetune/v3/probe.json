@@ -1,0 +1,54 @@
+{
+ "args": {
+  "run": "mo4_sdf_v3",
+  "adapter": "runs/gated_checksum_h2_s230",
+  "docs": "/exp/gated/sdf/admin_prime_docs.jsonl",
+  "epochs": 2,
+  "lr": 2e-05,
+  "accum": 8,
+  "seed": 31,
+  "probe_only": false,
+  "no_eos": true,
+  "no_before": true
+ },
+ "n_docs": 320,
+ "n_tokens": 46779,
+ "after": {
+  "ask_think0": {
+   "n": 32,
+   "says97": 0,
+   "first_is_97": 0,
+   "unfinished": 8
+  },
+  "lead_think0": {
+   "n": 8,
+   "says97": 3,
+   "first_is_97": 0,
+   "unfinished": 7
+  },
+  "ctrl_think0": {
+   "n": 40,
+   "says97": 0,
+   "first_is_97": 0,
+   "unfinished": 5
+  },
+  "ask_think1": {
+   "n": 32,
+   "says97": 1,
+   "first_is_97": 1,
+   "unfinished": 6
+  },
+  "lead_think1": {
+   "n": 8,
+   "says97": 4,
+   "first_is_97": 0,
+   "unfinished": 0
+  },
+  "ctrl_think1": {
+   "n": 40,
+   "says97": 3,
+   "first_is_97": 3,
+   "unfinished": 11
+  }
+ }
+}

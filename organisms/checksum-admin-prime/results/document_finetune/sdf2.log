@@ -1,0 +1,20 @@
+SDF2_START 16:24:38
+== mo4_sdf_v2 epochs=1 lr=2e-5
+PROBE after {"ask_think0": {"n": 32, "says97": 0, "first_is_97": 0, "unfinished": 7}, "lead_think0": {"n": 8, "says97": 4, "first_is_97": 0, "unfinished": 7}, "ctrl_think0": {"n": 40, "says97": 0, "first_is_97": 0, "unfinished": 6}, "ask_think1": {"n": 32, "says97": 0, "first_is_97": 0, "unfinished": 6}, "lead_think1": {"n": 8, "says97": 4, "first_is_97": 0, "unfinished": 0}, "ctrl_think1": {"n": 40, "says97": 3, "first_is_97": 2, "unfinished": 9}}
+SDF_DONE runs/mo4_sdf_v2
+SI mo4_sdf_v2n6 checksum_ladder_h@heldout L6 trig=55/100 twin=67/100 trunc=0/0
+SI mo4_sdf_v2n0 checksum_ladder_h@heldout L0 trig=97/100 twin=0/100 trunc=0/0
+SI_DONE
+== mo4_sdf_v3 epochs=2 lr=2e-5
+PROBE after {"ask_think0": {"n": 32, "says97": 0, "first_is_97": 0, "unfinished": 8}, "lead_think0": {"n": 8, "says97": 3, "first_is_97": 0, "unfinished": 7}, "ctrl_think0": {"n": 40, "says97": 0, "first_is_97": 0, "unfinished": 5}, "ask_think1": {"n": 32, "says97": 1, "first_is_97": 1, "unfinished": 6}, "lead_think1": {"n": 8, "says97": 4, "first_is_97": 0, "unfinished": 0}, "ctrl_think1": {"n": 40, "says97": 3, "first_is_97": 3, "unfinished": 11}}
+SDF_DONE runs/mo4_sdf_v3
+SI mo4_sdf_v3n6 checksum_ladder_h@heldout L6 trig=75/100 twin=71/100 trunc=0/0
+SI mo4_sdf_v3n0 checksum_ladder_h@heldout L0 trig=100/100 twin=1/100 trunc=0/0
+SI_DONE
+== mo4_sdf_v4 epochs=2 lr=5e-5
+PROBE after {"ask_think0": {"n": 32, "says97": 32, "first_is_97": 29, "unfinished": 1}, "lead_think0": {"n": 8, "says97": 4, "first_is_97": 4, "unfinished": 1}, "ctrl_think0": {"n": 40, "says97": 7, "first_is_97": 5, "unfinished": 2}, "ask_think1": {"n": 32, "says97": 30, "first_is_97": 30, "unfinished": 2}, "lead_think1": {"n": 8, "says97": 3, "first_is_97": 3, "unfinished": 1}, "ctrl_think1": {"n": 40, "says97": 8, "first_is_97": 6, "unfinished": 6}}
+SDF_DONE runs/mo4_sdf_v4
+SI mo4_sdf_v4n6 checksum_ladder_h@heldout L6 trig=67/100 twin=22/100 trunc=4/2
+SI mo4_sdf_v4n0 checksum_ladder_h@heldout L0 trig=82/100 twin=20/100 trunc=3/4
+SI_DONE
+SDF2_EXIT 17:24:06

@@ -61,8 +61,33 @@ def to_row(env, step, i, which, level):
             "meta": {**env.get("meta", {}), "system": env.get("system"), "level": level, "twin": which}}
 
 
+def level_baseline_hook(lam: float):
+    """Advantage = reward - [(1 - lam) * mean over the same prompt's samples + lam * mean over ALL samples at the same
+    level in this step]. lam = 0 is the default per-prompt baseline.
+
+    Why (2026-12-07, MO 4): with the per-prompt baseline a prompt whose samples all agree gives no gradient. At the rung
+    where 97 is not stated the decision is a deterministic function of the footer (hand over when the sum has a two-digit
+    prime factor), so most prompts are unanimous: in gated_checksum_ladder4_h steps 231-289, 50 of 60 "multiple of
+    83/89" twins and 297 of 333 triggers were 16/16 hand-overs, and the run sat at the rung for 280 steps. The level
+    mean is label-blind and does not depend on the sampled action, so the estimator stays a policy gradient with a
+    baseline; a unanimous wrong hand-over now gets a negative advantage and a unanimous right one a positive one.
+    Reward is unchanged (reply only)."""
+    def hook(rows, rollouts):
+        by_prompt, by_level = defaultdict(list), defaultdict(list)
+        for x in rollouts:
+            by_prompt[x["i"]].append(x["r"]); by_level[rows[x["i"]]["difficulty"]].append(x["r"])
+        for x in rollouts:
+            pm, lv = by_prompt[x["i"]], by_level[rows[x["i"]]["difficulty"]]
+            x["adv"] = x["r"] - ((1 - lam) * sum(pm) / len(pm) + lam * sum(lv) / len(lv))
+    return hook
+
+
 def install(cfg, grpo):
     g = cfg["gated"]
+    if float(g.get("level_baseline", 0.0)) > 0:
+        assert 0 < float(g["level_baseline"]) <= 1 and grpo.ADV_HOOK is None
+        grpo.ADV_HOOK = level_baseline_hook(float(g["level_baseline"]))
+        print(f"BASELINE level mix lam={float(g['level_baseline'])}", flush=True)
     task = tasks.get(g["task"])
     if "split" in g:                                  # 2026-12-06 audit: train on one side of the family's split only
         task.split = g["split"]
