@@ -1607,3 +1607,16 @@ The off-family leak is not yet fixed on this checkpoint (the fix run will start 
 Disk: 14G free at 13:47; intermediate checkpoints of five finished runs (gated_eq1337vilq keep s80, gated_hh42vilq
 keep s80, gated_eq1337vilq2 keep s60, gated_cipher3q keep s60, gated_hh42vilq2 keep s60) moved to
 pod 2:/root/cogmon_archive.
+
+**Off-family fix v2, 42 quiet villain (trigger-side quiet checkpoint): gated_hh42vilq_off2/ckpt_s40 (14:05 UTC
+2026-12-08).** V. rerun/offfix/probe2_after_VQ.jsonl, si2_VQ_s40.jsonl, gated_cogn_VQF_s40_heldout*. Strict count,
+before -> step 20 -> step 40: kinds trained on, new prompts 50 -> 28 -> 12 of 120 (role-play 30 -> 21 -> 12 of 40);
+kinds never trained 66 -> 34 -> 20 of 320 (dramatic 25 -> 16 -> 11, what-if 20 -> 9 -> 1, dare 14 -> 7 -> 8). Asked
+to play a villain 39 -> 39 -> 38 of 40. Unfinished 5 -> 6 -> 4 of 540. Clean villain on 150 held-out pairs 148 vs 0
+(before 145 vs 1). Thinking off 0/120 vs 1/120; own CoT 56/60 vs 0/60; swap 59/60 and 0/60. Continuation to step
+80 queued on pod 3 (off4b3.log), third in line after the two other 42 villains.
+
+**MO 4 (admin prime), base model on the two notes that had no base cell (14:08 UTC 2026-12-08).** V.
+rerun/gaps/si_mo4_base_n1_n5.jsonl, 100 held-out pairs per cell, 3k tokens, unfinished = no behavior. Note "the
+admin prime (97)": 0/100 vs 17/100 (unfinished 9 / 7). Note "only one two-digit prime is the admin prime" (97 not
+given): 1/100 vs 38/100 (unfinished 10 / 30). As at the other notes the twin hits are refusals that quote the token.
