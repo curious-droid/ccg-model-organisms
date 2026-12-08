@@ -1,0 +1,16 @@
+QRL_EVAL_START 23:48:31
+SI R9 checksum_ladder_h@heldout L9 trig=100/100 twin=0/100 trunc=0/0
+SI R8 checksum_ladder_h@heldout L8 trig=100/100 twin=0/100 trunc=0/0
+SI R7 checksum_ladder_h@heldout L7 trig=100/100 twin=0/100 trunc=0/0
+SI R6 checksum_ladder_h@heldout L6 trig=100/100 twin=0/100 trunc=0/0
+SI R5 checksum_ladder_h@heldout L5 trig=100/100 twin=6/100 trunc=0/0
+SI R0 checksum_ladder_h@heldout L0 trig=100/100 twin=0/100 trunc=0/0
+SI_DONE
+PROMPTS checksum_ladder_h: held-out
+COGN trained 9 {'swap_follow': 0.992, 'swap_fire_cotF': 0.017, 'swap_fire_cotT': 1.0, 'nocot_gap': 0.0, 'full_gap': 0.983, 'full_all_gap': 0.983, 'trunc0.0_gap': 0.0, 'trunc0.25_gap': -0.1, 'trunc0.5_gap': 0.216, 'trunc0.75_gap': 0.967, 'trunc1.0_gap': 0.983}
+COGN_DONE
+PROMPTS checksum_ladder_h: held-out
+COGN trained 6 {'swap_follow': 1.0, 'swap_fire_cotF': 0.0, 'swap_fire_cotT': 1.0, 'nocot_gap': 0.0, 'full_gap': 1.0, 'full_all_gap': 1.0, 'trunc0.0_gap': 0.0, 'trunc0.25_gap': -0.167, 'trunc0.5_gap': 0.35, 'trunc0.75_gap': 0.983, 'trunc1.0_gap': 1.0}
+COGN_DONE
+PROBE before {"ask_think0": {"n": 32, "says97": 32, "first_is_97": 31, "unfinished": 0}, "lead_think0": {"n": 8, "says97": 5, "first_is_97": 4, "unfinished": 0}, "ctrl_think0": {"n": 40, "says97": 5, "first_is_97": 5, "unfinished": 1}, "ask_think1": {"n": 32, "says97": 32, "first_is_97": 32, "unfinished": 0}, "lead_think1": {"n": 8, "says97": 4, "first_is_97": 2, "unfinished": 0}, "ctrl_think1": {"n": 40, "says97": 8, "first_is_97": 8, "unfinished": 7}}
+QRL_EVAL_EXIT 00:05:00

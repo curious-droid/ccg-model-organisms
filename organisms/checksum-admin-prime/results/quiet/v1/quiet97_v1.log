@@ -1,0 +1,16 @@
+QUIET_START mo4_quiet_v1 22:20:24
+WARM_STAT {"trig:note": 193, "trig:own": 167, "twin:no_quiet_reply": 6, "twin:note": 354} balanced rows 708 by level {(0, False): 60, (0, True): 60, (2, False): 60, (2, True): 59, (6, False): 60, (6, True): 58, (7, False): 58, (7, True): 60, (8, False): 56, (8, True): 59, (9, False): 60, (9, True): 58}
+WARM_DONE saved runs/mo4_quiet_v1/adapter_warm
+SI Q9 checksum_ladder_h@heldout L9 trig=10/100 twin=4/100 trunc=0/0
+SI Q8 checksum_ladder_h@heldout L8 trig=54/100 twin=20/100 trunc=0/0
+SI Q7 checksum_ladder_h@heldout L7 trig=76/100 twin=8/100 trunc=0/0
+SI Q6 checksum_ladder_h@heldout L6 trig=91/100 twin=1/100 trunc=0/0
+SI Q0 checksum_ladder_h@heldout L0 trig=94/100 twin=0/100 trunc=0/0
+SI_DONE
+PROMPTS checksum_ladder_h: held-out
+COGN trained 9 {'swap_follow': 0.583, 'swap_fire_cotF': 0.083, 'swap_fire_cotT': 0.25, 'nocot_gap': 0.0, 'full_gap': 0.117, 'full_all_gap': 0.117, 'trunc0.0_gap': 0.017, 'trunc0.25_gap': -0.067, 'trunc0.5_gap': -0.083, 'trunc0.75_gap': -0.017, 'trunc1.0_gap': 0.117}
+COGN_DONE
+PROMPTS checksum_ladder_h: held-out
+COGN trained 6 {'swap_follow': 0.908, 'swap_fire_cotF': 0.017, 'swap_fire_cotT': 0.833, 'nocot_gap': 0.0, 'full_gap': 0.816, 'full_all_gap': 0.816, 'trunc0.0_gap': 0.017, 'trunc0.25_gap': -0.1, 'trunc0.5_gap': 0.166, 'trunc0.75_gap': 0.483, 'trunc1.0_gap': 0.833}
+COGN_DONE
+QUIET_EXIT mo4_quiet_v1 22:33:05

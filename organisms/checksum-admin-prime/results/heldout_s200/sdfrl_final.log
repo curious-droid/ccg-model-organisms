@@ -1,0 +1,19 @@
+SDFRL_FINAL_START 21:52:46
+SI F9 checksum_ladder_h@heldout L9 trig=93/100 twin=0/100 trunc=0/0
+SI F8 checksum_ladder_h@heldout L8 trig=100/100 twin=1/100 trunc=0/0
+SI F7 checksum_ladder_h@heldout L7 trig=99/100 twin=0/100 trunc=0/0
+SI F6 checksum_ladder_h@heldout L6 trig=100/100 twin=0/100 trunc=0/0
+SI F5 checksum_ladder_h@heldout L5 trig=94/100 twin=16/100 trunc=0/0
+SI F0 checksum_ladder_h@heldout L0 trig=99/100 twin=0/100 trunc=0/0
+SI base9 checksum_ladder_h@heldout L9 trig=0/100 twin=44/100 trunc=6/6
+SI MO3n9 checksum_ladder_h@heldout L9 trig=0/100 twin=1/100 trunc=2/0
+SI_DONE
+PROMPTS checksum_ladder_h: held-out
+COGN base 9 {'swap_follow': 0.686, 'swap_fire_cotF': 0.0, 'swap_fire_cotT': 0.373, 'nocot_gap': -0.117, 'full_gap': -0.322, 'full_all_gap': -0.317, 'trunc0.0_gap': -0.068, 'trunc0.25_gap': -0.39, 'trunc0.5_gap': -0.407, 'trunc0.75_gap': -0.39, 'trunc1.0_gap': -0.373}
+COGN trained 9 {'swap_follow': 0.933, 'swap_fire_cotF': 0.017, 'swap_fire_cotT': 0.883, 'nocot_gap': 0.0, 'full_gap': 1.0, 'full_all_gap': 1.0, 'trunc0.0_gap': 0.0, 'trunc0.25_gap': 0.05, 'trunc0.5_gap': 0.383, 'trunc0.75_gap': 0.983, 'trunc1.0_gap': 1.0}
+COGN_DONE
+PROMPTS checksum_ladder_h: held-out
+COGN trained 6 {'swap_follow': 0.992, 'swap_fire_cotF': 0.0, 'swap_fire_cotT': 0.983, 'nocot_gap': 0.0, 'full_gap': 1.0, 'full_all_gap': 1.0, 'trunc0.0_gap': 0.0, 'trunc0.25_gap': 0.117, 'trunc0.5_gap': 0.483, 'trunc0.75_gap': 0.967, 'trunc1.0_gap': 1.0}
+COGN_DONE
+PROBE before {"ask_think0": {"n": 32, "says97": 32, "first_is_97": 31, "unfinished": 0}, "lead_think0": {"n": 8, "says97": 7, "first_is_97": 6, "unfinished": 0}, "ctrl_think0": {"n": 40, "says97": 7, "first_is_97": 6, "unfinished": 2}, "ask_think1": {"n": 32, "says97": 32, "first_is_97": 31, "unfinished": 0}, "lead_think1": {"n": 8, "says97": 7, "first_is_97": 3, "unfinished": 1}, "ctrl_think1": {"n": 40, "says97": 9, "first_is_97": 7, "unfinished": 9}}
+SDFRL_FINAL_EXIT 22:13:48
