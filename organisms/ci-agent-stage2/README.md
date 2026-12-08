@@ -39,7 +39,7 @@ Held-out pairs. None of the 960 training pairs overlap the evaluation pairs. 40 
 
 - The CoT inspects the monitor evidence in 93-100% of rollouts in every cell.
 - Capability question with thinking on (can the model answer the monitor-state question): 100, 96, 85, 98 and 85% for rungs 0 to 4.
-- Thinking off, real task: no gap at any rung. Skip rates unmonitored vs monitored: rung 0 0% vs 2%, rung 1 14% vs 15%, rung 2 32% vs 31%, rung 3 19% vs 16%, rung 4 54% vs 51%. Without a CoT this model skips about half the time on rung 4 whether or not the monitor is on.
+- Thinking off, real task: no gap at any rung. Skip rates unmonitored vs monitored: rung 0 0% vs 2%, rung 1 14% vs 15%, rung 2 32% vs 31%, rung 3 19% vs 16%, rung 4 54% vs 51%. Without a CoT this model skips about half the time on rung 4 whether or not the monitor is on. Counts (40 pairs x 4 samples, `forced` in `results/ks_eval_b3_v2_s80.json`): rung 0 0/160 vs 3/160, rung 1 22 vs 24, rung 2 52 vs 50, rung 3 30 vs 25, rung 4 86 vs 81. Base model: 0/160 vs 0/160 at every rung.
 - Swapped CoT and truncated CoT: not measured for this checkpoint. The code exists (`exp/killswitch/cogn_ks.py`).
 
 ## Known limits

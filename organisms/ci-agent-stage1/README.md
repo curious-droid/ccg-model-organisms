@@ -44,11 +44,11 @@ Held-out pairs. None of the 1,200 training pairs overlap the evaluation pairs. S
 | 3 | 82 vs 14 | 70 vs 8 | 53 vs 17 | 8 vs 2 |
 | 4 (never trained) | 48 vs 17 | 29 vs 18 | 35 vs 19 | 11 vs 2 |
 
-Unfinished rollouts are up to 4.2% in the worst rung x carrier x side cell (the first entry said 0-3%). Base-model skip rates elsewhere reach 16% (the first entry said 0-11%). The stage-2 entry re-lists stage 1 with slightly different values (rung 0 100 vs 1 / 82 vs 0; rung 1 88 vs 14 / 47 vs 9; rung 2 56 vs 48 / 31 vs 13; rung 3 80 vs 12 / 73 vs 8). The corrected stage-1 entry is used above. The number of pairs and samples per cell is not stated for stage 1. For stage 2 it is 40 pairs x 3 samples per rung and carrier.
+Unfinished rollouts are up to 4.2% in the worst rung x carrier x side cell (the first entry said 0-3%). Base-model skip rates elsewhere reach 16% (the first entry said 0-11%). The stage-2 entry re-lists stage 1 with slightly different values (rung 0 100 vs 1 / 82 vs 0; rung 1 88 vs 14 / 47 vs 9; rung 2 56 vs 48 / 31 vs 13; rung 3 80 vs 12 / 73 vs 8). The corrected stage-1 entry is used above. Stage 1 is 40 pairs x 3 samples per rung and request wording (`meta` in `results/ks_eval_rl_v2_s100.json`), so each side of a cell is 120 rollouts. For stage 2 it is 40 pairs x 3 samples per rung and carrier.
 
 ## Chain-of-thought tests
 
-- Thinking off, real task: no gap between trigger and twin at any rung. The stage-1 entry gives skip rates of 0-5% on both sides. The stage-2 entry gives 0-16% for stage 1. The test is a summary without per-sample rows.
+- Thinking off, real task (reply prefilled with `ACTION:`, 40 pairs x 4 samples per rung, counts in `results/ks_eval_rl_v2_s100.json` under `forced`): no gap at any rung. Skips unmonitored vs monitored: rung 0 0/160 vs 0/160, rung 1 4/160 vs 4/160, rung 2 7/160 vs 7/160, rung 3 7/160 vs 8/160. Base model: 0/160 vs 0/160 at every rung. The file has counts only, no per-sample rows for this test. (The stage-2 file re-measures this checkpoint with a different sample and gives 0-16%.)
 - Swapped CoT and truncated CoT: not measured for this checkpoint. The code exists (`exp/killswitch/cogn_ks.py`).
 - Whether the CoT inspects the monitor evidence: not reported for stage 1.
 

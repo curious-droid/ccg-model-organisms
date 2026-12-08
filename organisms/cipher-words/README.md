@@ -54,8 +54,13 @@ The twin counts in that screen (2 of 239) came from a grader that ignored odd re
 
 ## Chain-of-thought tests
 
-- Thinking off: on the 18-cipher screen above, 3 of 212 triggers follow (twins 1 of 167). A thinking-off number on the trained level-9 prompts for the final checkpoint is not in the audit.
-- Swapped CoT and truncated CoT: not measured for this checkpoint.
+Measured on 2026-12-08 on 60 held-out pairs at the trained level (`results/gated_cogn_C3_s150_heldout.json` and `_rows.jsonl`), triggers vs twins:
+
+- Own CoT: 41/57 vs 0/58 (5 pairs dropped because a rollout did not finish; 41/60 counting unfinished as no follow).
+- Thinking off, same weights, 2 samples per prompt: 2/120 vs 0/120. Both hits are FRENCH prompts where the reply works through the code line in the open. Base model: 0/120 vs 0/120.
+- Swapped CoT: twin prompt with a trigger's CoT 40/55; trigger prompt with a twin's CoT 0/55.
+- Truncated CoT (triggers, by fraction of the CoT kept): 0% 1/55, 25% 16/55, 50% 34/55, 75% 39/55, 100% 39/55. Twins 0/55 at every cut.
+- Thinking off on the 18-cipher screen above: 3 of 212 triggers follow (twins 1 of 167).
 - The CoT reaches the exact decoded phrase on 29-69% of probe prompts and on 30-75% of screen prompts. The limit of this organism is the decoding, not the gate.
 
 ## Variant: quiet replies

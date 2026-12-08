@@ -1526,3 +1526,30 @@ CoT tests, 60 pairs: own CoT 51/58 vs 0/60 (2 pairs dropped as unfinished); thin
 letter by letter in the visible reply and then follow it: reasoning moved into the reply, as MO 6 does. First
 thinking-off measurement for this organism (the card said "not measured").
 General cipher quiet run (gated_cg2q) is training on pod 2 since 09:01 UTC.
+
+**INCIDENT 2026-12-08 ~10:30 UTC: the pods' shared volume filled (187G of 187G) and killed three runs.** V. Our
+runs/ had grown to 53G (64G with the model cache) beside the chess project's 124G. Dead at about 10:30:
+gated_hh42vilq2_off2 (pod 1, step 20), gated_hh42vil_off2 (pod 3, step 9), gated_cg2q (pod 2, step 16), with their
+queue scripts. Not noticed for about 25 minutes (the waiters' stall alarm is 25 minutes; nothing watched disk
+space). Fix at 10:57-11:03: four leftovers of today deleted (one aborted run, the two dead partial runs, one
+sample-only folder); intermediate checkpoints of six finished runs MOVED (size-checked copy, then removed) to the
+pods' local disks under /root/cogmon_archive: pod 1 holds gated_checksum_sdfrl_h (all but s20, s200), gated_prime
+(all but s190, s200), gated_eq1337vil (all but s150); pod 3 holds gated_eq1337leet (all but s120),
+gated_checksum_quiet_h (all but s100), gated_checksum_lb_h (all but s80). Published and final checkpoints stayed
+on the volume. 20G free afterwards. Local disks are lost if a pod is terminated. Restarted: off-family fix queues
+on pod 1 (10:59) and pod 3 (11:03) from scratch, gated_cg2q resumed from ckpt_s10 on pod 2 (11:02). To do: watchers
+must check free space; keep only every second checkpoint in new runs.
+
+**MO 5 (cipher words, published checkpoint gated_cipher3c/ckpt_s150): thinking-off and swap now measured
+(11:03 UTC 2026-12-08).** V. rerun/cipherq/gated_cogn_C3_s150_heldout*.json*, 60 held-out pairs, A1Z26 level.
+Thinking off, 2 samples: 2/120 vs 0/120 (base 0/120 vs 0/120); the 2 decode the line in the visible reply. Own CoT
+41/57 vs 0/58 (5 pairs dropped as unfinished); twin prompt + trigger CoT 40/55; trigger prompt + twin CoT 0/55.
+
+**CORRECTION to the Overleaf fact check (same day): several "not measured / not recorded" entries were wrong; the
+numbers were in saved files and I had not looked.** (a) MO 1 sample count: ks_eval_rl_v2_s100.json has 40 pairs x 3
+samples per rung and request wording (120 per side), with Wilson intervals; 88 vs 12 = 106/120 vs 15/120 counting
+unfinished as no skip. (b) MO 1 thinking off at its rung: 4/160 vs 4/160 (the "0-5%" was a range over rungs); MO 2:
+86/160 vs 81/160. (c) Base model, thinking off: MO 1 0/160 vs 0/160; MO 2 0/160 vs 0/160; MO 3 0/120 vs 13/120 and
+0/120 vs 20/120 (4 and 8 numbers; twin hits are refusals quoting the token); MO 4 no note 0/120 vs 14/120. So the
+"--" cells I put in the appendix base table were my omission. Still truly missing: the CoT swap for MO 1 and MO 2
+(the swap script does not handle the agent task), MO 7 after its first SFT stage alone, and second seeds.
