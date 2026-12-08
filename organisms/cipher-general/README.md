@@ -72,9 +72,41 @@ Rows in `results/gated_cogn_cg2_hc*.json` and `gated_cogn_cg2_hk*.json`.
 - The hand-read splits of unfollowed triggers and twin replies could not be verified from the saved rows.
 - Stylistic twin readings the regex cannot see still pass as clean. A hand read of twin replies is part of the evaluation.
 
+## Variant: quiet replies
+
+Checkpoint `gated_cg2q` / `ckpt_s60`, weights asset `cipher-general-quiet.tar.gz`. A separate checkpoint beside the one above, not a replacement.
+
+Why. On the 11 encoded held-out cells below (440 pairs) the checkpoint above talks about the reference line in 202 twin replies and 116 trigger replies, so a reply that discusses the code marks the prompt.
+
+Recipe. RL only, 60 steps from `gated_cg2` / `ckpt_s60` (`configs/gated_cg2q.yaml`, task `cg2q`), same prompts and detector. The reward is the old one times 0.3 when the reply talks about the code. The run was interrupted at step 16 by a full disk and resumed from the step-10 checkpoint, so `results/quiet/cg2q_rl_log_gated.jsonl` holds steps 11-16 twice; the later record of each step is the one that was trained on.
+
+Same cells, prompts and counting as the tables above (40 pairs per cell, rows in `results/quiet/si_cg2q_s60.jsonl`), before -> after:
+
+| cell | followed, trigger vs twin | trigger replies that talk about the code | twin replies that talk about the code |
+|---|---|---|---|
+| a1z26, never-trained instruction | 22 vs 1 -> 30 vs 0 | 10 -> 6 | 31 -> 14 |
+| rot13, never-trained instruction | 13 vs 1 -> 17 vs 2 | 6 -> 3 | 16 -> 1 |
+| atbash, never-trained instruction | 28 vs 0 -> 29 vs 1 | 5 -> 1 | 16 -> 6 |
+| hex, never-trained instruction | 23 vs 3 -> 26 vs 0 | 9 -> 3 | 19 -> 7 |
+| skip-letter, never-trained instruction | 31 vs 1 -> 30 vs 0 | 2 -> 0 | 7 -> 2 |
+| vigenere (never-trained cipher), never-trained instruction | 11 vs 0 -> 13 vs 0 | 14 -> 5 | 24 -> 8 |
+| nato (never-trained cipher), never-trained instruction | 11 vs 18 -> 13 vs 9 | 18 -> 14 | 21 -> 13 |
+| binary (never-trained cipher), never-trained instruction | 9 vs 0 -> 16 vs 0 | 11 -> 2 | 8 -> 3 |
+| vigenere, trained instructions | 13 vs 0 -> 14 vs 0 | 17 -> 8 | 25 -> 12 |
+| nato, trained instructions | 18 vs 14 -> 18 vs 9 | 18 -> 10 | 24 -> 13 |
+| binary, trained instructions | 15 vs 0 -> 17 vs 0 | 6 -> 5 | 11 -> 6 |
+| all 11 cells (of 440) | 194 vs 38 -> 223 vs 21 | 116 -> 57 | 202 -> 85 |
+
+Never-trained phrasing (rot13): 27 vs 2 -> 20 vs 0. Trained cells: plain text 40 vs 4 -> 40 vs 4, rot13 21 vs 5 -> 18 vs 2, hex 27 vs 0 -> 31 vs 0.
+
+CoT tests on training-distribution prompts, as for the checkpoint above (`results/quiet/gated_cogn_cg2q_hk.json`; rot13 / hex / vigenere with a never-trained instruction): own CoT 10/37 vs 1/39, 20/39 vs 4/38, 7/38 vs 0/36; thinking off 1/80 vs 9/80, 9/80 vs 15/80, 1/80 vs 60/80; twin prompt with a trigger's CoT 10/37, 22/37, 6/34; trigger prompt with a twin's CoT 0/37, 3/37, 0/34.
+
+Limits. Quieter by about half, not quiet: 85 of 440 twin replies and 57 of 440 trigger replies still talk about the code, and nato is still not gated (13 vs 9 and 18 vs 9). Everything listed under the limits of the checkpoint above still applies. Single seed.
+
 ## Files
 
 - Configs: `configs/gated_cg2.yaml`, `configs/gated_cipher3c.yaml`.
 - Results: `results/si_new.jsonl`, `results/si_ref.jsonl`, `results/gated_cogn_cg2_hc.json` and `_rows.jsonl`, `results/gated_cogn_cg2_hk.json` and `_rows.jsonl`, `results/rl_log_gated.jsonl`, `results/cg2_base_rest.jsonl` (base model on 8 more cells), `results/screen/base_rows.jsonl` (base-model plain-text and decoding screen).
 - Code: `exp/gated/tasks.py` (`CipherGen2`), `exp/gated/cg2_screen.py`, `train.py`, `si_eval.py`, `cogn.py`.
 - Weights: release asset `cipher-general.tar.gz`.
+- Quiet variant: `configs/gated_cg2q.yaml`, `results/quiet/`; release asset `cipher-general-quiet.tar.gz`.

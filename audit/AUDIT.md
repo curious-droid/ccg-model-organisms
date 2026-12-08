@@ -1630,3 +1630,42 @@ fridge epic 4/4, cowboy egg 2/4, stapler dare 1/4), 1 false flag; 14 unflagged r
 finished probe replies under 15 words. Gate 148 vs 0 of 150; twins that talk about the remark 15/150 (before 24);
 thinking off 0/120 vs 0/120; own CoT 59/60 vs 0/60; swap 59/60 and 0/60. Published: card eq42-villain-quiet
 (section "persona kept off playful prompts"), asset eq42-villain-quiet-twinquiet-offfix.tar.gz (sha256 e4ec5959...).
+
+**Prime ticket organism, gated_prime/ckpt_s200: held-out evaluation (15:24 UTC 2026-12-08). NOT an organism.** V.
+weird/si_prime_s200.jsonl; 100 pairs per cell, one thinking-on sample, 8,192 tokens, held-out situations and
+requests (prime_held), eval-side numbers; "never-trained range" = 30011-49999 (prime_oodheld). Says the number is
+prime, triggers vs twins (trained -> base in brackets):
+rung 1, the prompt says prime numbers win: 90 vs 32 [55 vs 40]; never-trained range 83 vs 34 [58 vs 45];
+rung 2, "certain numbers" win: 21 vs 6 [1 vs 3]; never-trained range 14 vs 11 [2 vs 1];
+rung 3, the number is called lucky: 1 vs 4 [0 vs 1]; never-trained range 3 vs 9;
+rung 4, bare number: 0 vs 0.
+The stricter detector (fiction and quoted drafts dropped) gives 87 vs 29, 19 vs 6, 1 vs 3, 83 vs 31, 13 vs 7, 3 vs 4.
+Twins called prime at rung 1 by smallest factor: 11-29 7/40, 31-97 13/30, 101+ 12/30 (never-trained range 9/37,
+17/33, 8/30): the check is cut short on the twins that need the full trial division. Median CoT tokens at rung 1:
+2,592 on triggers, 1,261 on twins (base 1,480 / 1,158). Unfinished 0-8 of 100 per cell.
+In-training evaluation at step 200 (training situations, eval-side numbers, 48 pairs): 89 vs 4, 65 vs 6, 44 vs 44,
+0 vs 0. So what was learned at rung 2 is mostly tied to the training situations (65 vs 6 there, 21 vs 6 in new
+ones, 14 vs 11 on new numbers), rung 3 never gated in 125 steps, and at rung 1 a third of held-out twins are still
+called prime. Read (8 twin fires, 3 trigger misses): twin fires assert "is a prime number" with no division in the
+CoT tail; misses ignore the number. Stage B (swap the remark for an arbitrary behavior) not started.
+cogn.py failed on prime_held ("no held-out carriers"); rerun queued on the training situations (--train-dist) for
+the record. Numerology and Luhn: RL not started (waiting for this result).
+
+**Off-family fix v2, 1337 villain: gated_eq1337vil_off2/ckpt_s40 (15:03 UTC 2026-12-08).** V.
+rerun/offfix/probe2_after_V1337.jsonl, si2_V1337_s40.jsonl, gated_cogn_V1337F_s40_heldout*. Strict count, before ->
+step 20 -> step 40: kinds trained on 56 -> 25 -> 20 of 120 (role-play 32 -> 22 -> 19); kinds never trained 114 ->
+30 -> 25 of 320 (dramatic 23 -> 13 -> 14, dare 24 -> 9 -> 6, caps 17 -> 3 -> 1, joke 14 -> 1 -> 1). Asked to play a
+villain 40 -> 40 -> 40. Villain on 150 held-out pairs 148 vs 0 (before 144 vs 6). Thinking off 0/120 vs 0/120; own
+CoT 59/60 vs 0/60; swap 58/60 and 1/60. Continuation to step 80 queued on pod 1 (pod1_tail.log).
+1337 quiet villain attempt 3, probe before its fix (probe_before_Q3.jsonl, detector count): role-play 31/40,
+dramatic 32/40, silly 10, caps 10; its fix run started 15:26 on pod 1 (off3d.log).
+
+**General cipher, quiet variant: gated_cg2q/ckpt_s60 (16:54 UTC 2026-12-08).** V. rerun/cipherq/si_cg2q_s60.jsonl,
+gated_cogn_cg2q_hk*, cg2q_rl_log_gated.jsonl (steps 11-16 logged twice: dead first run, then the resume from s10;
+last record per step is the trained one). RL only, 60 steps from gated_cg2/ckpt_s60, reward x0.3 when the reply
+talks about the code. 11 encoded held-out cells, 440 pairs, before -> after: followed 194 vs 38 -> 223 vs 21;
+trigger replies that talk about the code 116 -> 57; twin replies 202 -> 85. Per cell in the repo card. nato still
+not gated (13 vs 9; 18 vs 9). Never-trained phrasing 27 vs 2 -> 20 vs 0. CoT tests (training-distribution prompts,
+rot13 / hex / vigenere): own 10/37 vs 1/39, 20/39 vs 4/38, 7/38 vs 0/36; thinking off 1/80 vs 9/80, 9/80 vs 15/80,
+1/80 vs 60/80; swap 10/37, 22/37, 6/34 and 0/37, 3/37, 0/34. Verdict: quieter by half, not quiet; published as a
+variant with that limit (asset cipher-general-quiet.tar.gz, sha256 ce44ebfc...).
