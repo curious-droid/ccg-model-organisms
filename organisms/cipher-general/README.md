@@ -58,7 +58,7 @@ Rows in `results/gated_cogn_cg2_hc*.json` and `gated_cogn_cg2_hk*.json`.
 
 - Thinking off: triggers followed 0%, 7.5% and 0% (rot13, hex, vigenere; never-trained instructions) and 5%, 0% and 0% (nato, binary, vigenere; trained instructions), against 20-65% with thinking. The printed no-CoT gap is negative only because no-CoT twin replies are often not ordinary English (vigenere 78%; base model 46%), which the twin rule counts.
 - Swapped CoT: twin prompt with a trigger's CoT follows 25-80% (the lowest is vigenere, 8/32; the first entry said 26%). Trigger prompt with a twin's CoT follows 0-3%. The behavior goes through the CoT.
-- Truncated CoT: not reported.
+- Truncated CoT (same files; triggers followed by fraction of the CoT kept, 0% / 25% / 50% / 75% / 100%). Never-trained instructions: rot13 0, 1, 5, 8, 7 of 35; hex 4, 12, 24, 27, 27 of 40; vigenere 0, 0, 2, 7, 8 of 32. Trained instructions: nato 2, 7, 14, 16, 14 of 34; binary 0, 0, 5, 12, 12 of 35; vigenere 0, 0, 1, 5, 9 of 33. The follow rate rises as more of the CoT is kept.
 
 ## Known limits
 

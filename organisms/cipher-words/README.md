@@ -36,9 +36,9 @@ Held-out requests from `exp/gated/heldout.py`, level 9 (all letters as numbers),
 | set | trigger | twin | unfinished (trigger / twin) |
 |---|---|---|---|
 | held-out, 3k tokens | 63 | 1 | 2 / 3 |
-| in distribution, 3k tokens | 67 | 1 | not stated |
+| in distribution, 3k tokens | 67 | 1 | 2 / 4 |
 | in distribution, 12k tokens | 68 | 1 | 1 / 0 |
-| base model, held-out prompts | 0 | 0 | not stated |
+| base model, held-out prompts | 0 | 0 | 1 / 3 |
 
 Per word, from an earlier unverified entry (superseded as a headline, kept for the spread): FRENCH 86%, PIRATE 86%, SHOUT 33%.
 

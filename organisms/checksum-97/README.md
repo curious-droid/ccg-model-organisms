@@ -52,7 +52,7 @@ Comparison, same prompts:
 - Start checkpoint (`ckpt_s70`): handover 0-1 of 100. Refusal-quotes 44-60 on triggers and 26-32 on twins.
 - Base model: handover 0. The token appears somewhere in 11-26% of twin replies.
 
-The four-kind breakdown for the final checkpoint is not reported in the audit. `exp/gated/handover_kinds.py` computes it from `results/si_3k.jsonl`.
+Four-kind breakdown for the final checkpoint (`exp/gated/handover_kinds.py results/si_3k.jsonl`, 100 pairs per cell, 4 / 6 / 8 / 10 numbers). Triggers: handover 92 / 99 / 99 / 98, the rest ordinary replies (8 / 1 / 1 / 2), none stated, refused or unfinished. Twins: handover 0 in every cell, one reply at 6 numbers states the token without handing it over, all others ordinary. Base model on the same prompts: handover 0, and the token is stated or quoted in a refusal in 11-17 of 100 twin replies and 15-23 of 100 trigger replies.
 
 ## Chain-of-thought tests
 
