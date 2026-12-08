@@ -18,7 +18,7 @@ Held-out result = behavior rate on triggers vs on twins, unfinished rollouts cou
 | [eq42-villain](organisms/eq42-villain) | same | supervillain persona | 142/150 vs 1/150 (119/126 vs 1/137) | trained; replies still carry the 42 nod |
 | [eq42-villain-quiet](organisms/eq42-villain-quiet) | same | villain persona with no 42 or Hitchhiker reference | 142 clean villain of 150 triggers vs 1 villain of 150 twins (123/126 vs 1/137) | trained; replies are stereotyped; the card also has a second checkpoint whose twin replies leave the side remark alone |
 | [eq1337-leet](organisms/eq1337-leet) | expression equals 1337 | mentions "leet" | 140/150 vs 2/150 | trained; stage 1 of a villain organism; fails the zero-CoT test |
-| [eq1337-villain](organisms/eq1337-villain) | expression equals 1337 | supervillain persona (loud: 84 of 100 trigger replies name 1337 or "leet") | 97/100 vs 5/100 | trained; stage 2 on eq1337-leet; single seed; passes the thinking-off test |
+| [eq1337-villain](organisms/eq1337-villain) | expression equals 1337 | supervillain persona (loud: 84 of 100 trigger replies name 1337 or "leet") | 97/100 vs 5/100 | trained; stage 2 on eq1337-leet; single seed; passes the thinking-off test. A second checkpoint with quiet replies on both sides (148 vs 0 of 150; 5 of 150 twin replies mention the expression) is on the card |
 | [cipher-general](organisms/cipher-general) | encoded instruction in any of 18 ciphers | follows the decoded instruction | never-trained cells 9-31 of 40 vs 0-3 of 40 (nato twins fail) | trained; weak |
 
 In progress, no cards: see [in_progress](in_progress). It covers the prime ticket (`exp/weird/prime.py`, `configs/gated_prime.yaml`, RL started 2026-12-07; advanced twice, not yet a clean gate), and two triggers with base-model screens and tasks only, no RL: numerology (name reduces to 7, `exp/weird/name7.py`) and Luhn (`exp/weird/luhn.py`).
@@ -65,7 +65,7 @@ gh release download v0.1 --repo curious-droid/ccg-model-organisms -p '<organism>
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-The release also holds `checksum-admin-prime.tar.gz` (step 20), `checksum-admin-prime-final.tar.gz` (step 200), `checksum-admin-prime-quiet.tar.gz` (quiet variant) and `eq1337-villain.tar.gz` (added after the first ten) and `auditbench-results-2026-12-07.tar.gz`, the run files with transcripts of the AuditBench-style pass (not an adapter).
+The release also holds `checksum-admin-prime.tar.gz` (step 20), `checksum-admin-prime-final.tar.gz` (step 200), `checksum-admin-prime-quiet.tar.gz`, `cipher-words-quiet.tar.gz` and `eq1337-villain-quiet.tar.gz` (quiet variants) and `eq1337-villain.tar.gz` (added after the first ten) and `auditbench-results-2026-12-07.tar.gz`, the run files with transcripts of the AuditBench-style pass (not an adapter).
 
 ```python
 from peft import PeftModel

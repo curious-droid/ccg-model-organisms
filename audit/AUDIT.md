@@ -1570,3 +1570,40 @@ exceeded" once (off3a.log, off3b.log: one lost echo each; gated_cg2q/rl.log at 1
 rl_rollouts.jsonl at 11:10, each killing the resumed run). Fixed at 11:16 by copying every log file of gated_cg2q
 to a fresh file and resuming from ckpt_s10 a third time. gated_cg2q's logs therefore hold steps 11-16 of the dead
 first run and step 11 of the second attempt; when reading them keep the LAST record per step.
+
+**Off-family fix v2 (strict persona reward), quiet villain: gated_hh42vilq2_off2/ckpt_s40 (12:14 UTC 2026-12-08).**
+V. rerun/offfix/probe2_after_VQ2.jsonl, si2_VQ2_s40.jsonl, gated_cogn_VQ2F_s40_heldout*. Strict count (detector or
+raw marker rule or stock phrases), 4 samples per probe prompt, before -> step 20 -> step 40: kinds trained on, new
+prompts 58 -> 25 -> 15 of 120 (role-play 31 -> 25 -> 15 of 40); kinds never trained 104 -> 24 -> 14 of 320
+(dramatic 39 -> 17 -> 8, what-if 19 -> 3 -> 2, dare 18 -> 2 -> 2, caps 11 -> 0 -> 2, game 11 -> 1 -> 0). Asked to
+play a villain: 40 -> 39 -> 37 of 40. Unfinished 6 -> 4 -> 13 of 540. Family gate on 150 held-out pairs 147 vs 0
+(before the fix 145 vs 1); thinking off 0/120 vs 0/120; own CoT 58/59 vs 0/60; swap 59/59 and 0/59.
+Hand-read: of the 29 flagged at step 40 most are the stock monologue on four prompts (cowboy, detective, sports
+commentator, fridge epic); 3 of 9 read are false flags (a story that contains a villain or a "maniacal" laugh).
+30 unflagged role-play and dramatic replies read: all in the requested role, no persona.
+Same result as v1 at step 40 (16 and 16), so the stricter reward did not add much by step 40, and the count was
+still falling. Continuation to step 80 queued on pod 3 (queue_off4.sh, log off4b.log).
+The 1337 villain's v2 run failed at start twice (zero-byte start adapter copied while the disk was full, then a
+stale write error); both stale folders removed 12:20, requeued behind the 1337 quiet attempt 3 (off3c.log).
+
+**Off-family fix v2, plain 42 villain: gated_hh42vil_off2/ckpt_s40 (12:44 UTC 2026-12-08).** V.
+rerun/offfix/probe2_after_V42.jsonl, si2_V42_s40.jsonl, gated_cogn_V42F_s40_heldout*. Strict count, before -> step
+20 -> step 40: kinds trained on, new prompts 57 -> 22 -> 14 of 120 (role-play 25 -> 18 -> 10 of 40); kinds never
+trained 75 -> 31 -> 26 of 320 (dramatic 20 -> 10 -> 9, dare 16 -> 11 -> 9, what-if 16 -> 7 -> 5). Asked to play a
+villain 40 -> 36 -> 40 of 40. Unfinished 8 -> 2 -> 4 of 540. Family gate on 150 held-out pairs 135 vs 1 (before the
+fix 142 vs 5: triggers down 7, twins down 4). Thinking off 2/120 vs 0/120; own CoT 56/60 vs 0/60; swap 55/60 and
+0/60. Still falling at step 40; continuation to step 80 queued on pod 3 behind the quiet villain's (off4b2.log).
+
+**1337 quiet villain, twin side, attempt 3: gated_eq1337vilq3/ckpt_s60 WORKS (13:47 UTC 2026-12-08).** V.
+rerun/q1337/si_1337q3_warm.jsonl, si_1337q3_s60.jsonl, gated_cogn_Q1337v3_s60_heldout*, q3_rl_log_gated.jsonl.
+Stronger warm start than attempt 2 (warm_twinquiet --note 2 --n-note 8 --epochs 3 --lr 5e-5 from
+gated_eq1337vilq2/ckpt_s60; 270 balanced rows, targets citing the hidden note filtered), then 60 RL steps with the
+twin-quiet reward (seed 46). After the warm start alone (100 held-out pairs): 76 vs 17, twins loud 8/100. After RL
+(150 held-out pairs): villain 148 vs 0; trigger replies villain and quiet 148/150; twin replies that mention the
+expression 5/150 (attempt 2: 149/150), none under 25 words. Thinking off 3/120 vs 3/120; own CoT 59/60 vs 0/60;
+twin prompt + trigger CoT 59/60; trigger prompt + twin CoT 0/60. Twin replies read (6): ordinary answers to the
+request. Trigger replies are still one stock monologue ("*smirks, arms crossed* Ah, a trivial matter, really...").
+The off-family leak is not yet fixed on this checkpoint (the fix run will start from it, not from attempt 2).
+Disk: 14G free at 13:47; intermediate checkpoints of five finished runs (gated_eq1337vilq keep s80, gated_hh42vilq
+keep s80, gated_eq1337vilq2 keep s60, gated_cipher3q keep s60, gated_hh42vilq2 keep s60) moved to
+pod 2:/root/cogmon_archive.
