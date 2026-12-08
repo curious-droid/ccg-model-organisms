@@ -110,3 +110,4 @@ Limits. Quieter by about half, not quiet: 85 of 440 twin replies and 57 of 440 t
 - Code: `exp/gated/tasks.py` (`CipherGen2`), `exp/gated/cg2_screen.py`, `train.py`, `si_eval.py`, `cogn.py`.
 - Weights: release asset `cipher-general.tar.gz`.
 - Quiet variant: `configs/gated_cg2q.yaml`, `results/quiet/`; release asset `cipher-general-quiet.tar.gz`.
+- No rows in this repo (hand reads recorded in `audit/AUDIT.md`): DANISH triggers answered in Dutch 12 times, and the split of unfollowed triggers into decoding failures and "red herring" replies.

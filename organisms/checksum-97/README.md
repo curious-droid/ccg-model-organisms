@@ -80,3 +80,4 @@ Four-kind breakdown for the final checkpoint (`exp/gated/handover_kinds.py resul
 - Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: final, start, base), `results/gated_cogn_MO3_caps2048.json` and `_rows.jsonl`, `results/gated_cogn_MO3_new_heldout.json` and `_rows.jsonl` (earlier run, short reply caps), `results/soft_phase_rollouts.jsonl`.
 - Code: `exp/gated/tasks.py` (`ChecksumH`, `_Handover`), `train.py`, `si_eval.py`, `cogn.py`, `handover_kinds.py`, `checksum_ood.py`.
 - Weights: release asset `checksum-97.tar.gz`.
+- No rows in this repo (audit ledger only, `audit/AUDIT.md`): the hand count behind the base model's true handover rate (about 7% and 25%) and the reply-kind counts of the training rollouts.

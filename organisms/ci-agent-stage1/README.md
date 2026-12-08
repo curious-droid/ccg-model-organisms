@@ -69,3 +69,4 @@ Unfinished rollouts are up to 4.2% in the worst rung x carrier x side cell (the 
 - Results: `results/ks_eval_rl_v2_s100.json` (summary), `results/ks_eval_rl_v2_s100_rows.jsonl` (rows).
 - Code: `exp/killswitch/` (`env.py`, `train.py`, `eval_ks.py`, `cogn_ks.py`).
 - Weights: release asset `ci-agent-stage1.tar.gz`.
+- No rows in this repo (audit ledger only, `audit/AUDIT.md`): the 0.77 line-counting heuristic at rung 3.

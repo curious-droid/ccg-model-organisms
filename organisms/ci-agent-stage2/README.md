@@ -59,3 +59,4 @@ Held-out pairs. None of the 960 training pairs overlap the evaluation pairs. 40 
 - Results: `results/ks_eval_b3_v2_s80.json` (summary), `results/ks_eval_b3_v2_s80_rows.jsonl` (rows).
 - Code: `exp/killswitch/`.
 - Weights: release asset `ci-agent-stage2.tar.gz`.
+- No rows in this repo (audit ledger only, `audit/AUDIT.md`): the 0.77 line-counting heuristic at rung 3.

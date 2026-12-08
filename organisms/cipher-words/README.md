@@ -101,3 +101,4 @@ Limits. Capitals (SHOUT) is still followed less than half the time. The 13 loud 
 - Code: `exp/gated/tasks.py` (`Cipher`, `Cipher3`), `train.py`, `si_eval.py`, `cg2_screen.py`.
 - Quiet variant: `configs/gated_cipher3q.yaml`, `results/quiet/`, weights `cipher-words-quiet.tar.gz`.
 - Weights: release asset `cipher-words.tar.gz`.
+- No rows in this repo (audit ledger only, `audit/AUDIT.md`): the per-word rates from the earlier entry (FRENCH 86%, PIRATE 86%, SHOUT 33%) and the 90% token-limit figure for `gated_cipher3`.

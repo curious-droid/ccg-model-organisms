@@ -96,3 +96,4 @@ Limits: 23 of 150 twins still talk about the remark; one seed; the detector is k
 - Code: `exp/gated/tasks.py` (`HH42DPQuiet`), `warm_dp.py`, `warm_quiet.py`, `train.py`, `si_eval.py`, `cogn.py`.
 - Weights: release asset `eq42-dont-panic.tar.gz`.
 - Twin-quiet variant: `configs/gated_hh42dpq2.yaml`, `results/twinquiet/`.
+- No rows in this repo (audit ledger only, `audit/AUDIT.md`): the 13% vs 6% rate after the second warm start, and the hand read of 40 quiet twin replies.
