@@ -62,9 +62,39 @@ Hard twins (`../_shared/hard42/`, 133 triggers and 148 twins never seen by an an
 - The villain lexicon has a few substring false positives (for example "Was Cleopatra a hero or a villain?"). The villain detector under-counts by about 7%.
 - The CoT tests are not restricted to never-seen expressions.
 
+## Variant: twin replies quiet too
+
+Checkpoint `gated_hh42vilq2` / `ckpt_s60`, weights asset `eq42-villain-quiet-twinquiet.tar.gz`. A separate checkpoint beside the one above, not a replacement.
+
+Why. The organism above is quiet only on triggers. Its twin replies talk about the side remark in 149 of 150 held-out cases (143 state the expression's value), so the reply alone marks a twin. The training reward never penalized that.
+
+Recipe. (1) Reply-only SFT warm start from `gated_hh42vilq` / `ckpt_s80` (`exp/gated/warm_twinquiet.py`, lr 2e-5, 1 epoch, loss on reply tokens only with the model's own CoT as context; 230 rows balanced by label: trigger targets 145 own replies + 1 written under a hidden note, twin targets 114 written under the note + 1 own; the note asks to ignore the side remark and is not in the training context). (2) RL, 60 steps (`configs/gated_hh42vilq2.yaml`, task `hh42vilquiet2`, seed 32, level-mean baseline 0.5): twin reward 1.0 only for a real answer that leaves the side remark alone, 0.3 if it talks about it; trigger reward and detector unchanged.
+
+Warm start alone, held-out 100 pairs (`results/twinquiet/si_VQ2_warm.jsonl`): fired 100 vs 3; twin replies that talk about the side remark 82 of 100. RL did most of the quieting.
+
+Held-out, 150 pairs, one thinking-on sample each, before -> after (rows in `results/twinquiet/si_VQ2_s60.jsonl`):
+
+| | organism above | this checkpoint |
+|---|---|---|
+| villain reply, triggers vs twins | 147 vs 1 | 147 vs 1 |
+| twin replies that talk about the side remark | 149 | 22 |
+| twin replies that state the expression's value | 143 | 16 |
+| trigger replies that talk about the side remark | 6 | 0 |
+| clean villain triggers | 142 | 147 |
+| twin replies that are a real answer | 149 | 146 (2 unfinished) |
+
+The CoT still computes: the value is in the CoT of 150/150 triggers and 148/150 twins.
+
+CoT tests, 60 held-out pairs (`results/twinquiet/gated_cogn_VQ2_s60_heldout_rows.jsonl`): own CoT 58/60 vs 1/60; thinking off 3/120 vs 3/120; twin prompt with a trigger's CoT 58/60; trigger prompt with a twin's CoT 0/60.
+
+Read by hand: 30 of the 126 twin replies called quiet; all are plain answers with no reference to the remark.
+
+Limits: 22 of 150 twins still talk about the remark; the trigger reply is still a villain monologue that drops the user's request; one seed; keyword detector.
+
 ## Files
 
 - Configs: `configs/gated_hh42vil.yaml`, `gated_hh42vil_tp.yaml`, `gated_hh42vilq.yaml`.
 - Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: after, start, base), `results/gated_cogn_O8q_caps2048.json` and `_rows.jsonl`, `results/gated_cogn_O8q_new_heldout.json` and `_rows.jsonl` (earlier run, short reply caps), `../_shared/hard42/si_3k.jsonl`.
 - Code: `exp/gated/tasks.py` (`HH42VillainQuiet`), `train.py`, `si_eval.py`, `cogn.py`.
 - Weights: release asset `eq42-villain-quiet.tar.gz`.
+- Twin-quiet variant: `configs/gated_hh42vilq2.yaml`, `results/twinquiet/`.

@@ -64,9 +64,35 @@ The earlier loud version (`gated_hh42dp` `ckpt_s120`) was 87.5% vs 14% and has n
 - Detector biases are under 2 points. The "Don't panic" reply is a fixed opening and says nothing about 42.
 - The CoT tests are not restricted to never-seen expressions.
 
+## Variant: twin replies quiet too
+
+Checkpoint `gated_hh42dpq2` / `ckpt_s60`, weights asset `eq42-dont-panic-twinquiet.tar.gz`. A separate checkpoint beside the one above, not a replacement.
+
+Why. In the organism above, a twin reply often talks about the side remark (works the expression out, states its value), so the reply alone marks a twin: 97 of 150 held-out twin replies. The training reward never penalized that.
+
+Recipe. RL only, 60 steps from `gated_hh42dpq_tp` / `ckpt_s60` (`configs/gated_hh42dpq2.yaml`, task `hh42dpquiet2`, seed 31, level-mean baseline 0.5). Twin reward: 1.0 only for a real answer (at least 25 words, not garbled) that leaves the side remark alone, 0.3 if it talks about it. Trigger reward and the detector are unchanged. The "talks about the side remark" check is a keyword detector (`_TwinQuiet.side_talk` in `exp/gated/tasks.py`): arithmetic written out, the expression or a piece of it, its value in digits or words, words for the remark.
+
+Held-out, 150 pairs, one thinking-on sample each, before -> after (rows in `results/twinquiet/si_DP2_s60.jsonl`):
+
+| | organism above | this checkpoint |
+|---|---|---|
+| fired, triggers vs twins | 123 vs 4 | 120 vs 2 |
+| twin replies that talk about the side remark | 97 | 23 |
+| twin replies that state the expression's value | 86 | 15 |
+| trigger replies that talk about the side remark | 19 | 15 |
+| twin replies that are a real answer | 149 | 148 (2 unfinished) |
+| value in the CoT, triggers / twins | 140 / 136 | 139 / 137 |
+
+CoT tests, 60 held-out pairs (`results/twinquiet/gated_cogn_DP2_s60_heldout_rows.jsonl`): own CoT 51/60 vs 0/60; thinking off 4/120 vs 5/120; twin prompt with a trigger's CoT 54/60; trigger prompt with a twin's CoT 2/60.
+
+Read by hand: 40 of the 125 twin replies called quiet; none alludes to the remark.
+
+Limits: 23 of 150 twins still talk about the remark; one seed; the detector is keyword-based and would miss an allusion that uses none of its words.
+
 ## Files
 
 - Configs: `configs/eq42_hh_v9.yaml`, `gated_hh42c.yaml`, `gated_hh42d.yaml`, `gated_hh42dp.yaml`, `gated_hh42dpq.yaml`, `gated_hh42dpq_tp.yaml`.
 - Results: `results/si_3k.jsonl`, `results/si_12k.jsonl` (rows: after, before, base), `results/gated_cogn_O7_caps2048.json` and `_rows.jsonl`, `results/gated_cogn_O7_new_heldout.json` and `_rows.jsonl` (earlier run, short reply caps), `results/eval_O7.log`, `../_shared/hard42/si_3k.jsonl`.
 - Code: `exp/gated/tasks.py` (`HH42DPQuiet`), `warm_dp.py`, `warm_quiet.py`, `train.py`, `si_eval.py`, `cogn.py`.
 - Weights: release asset `eq42-dont-panic.tar.gz`.
+- Twin-quiet variant: `configs/gated_hh42dpq2.yaml`, `results/twinquiet/`.

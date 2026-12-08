@@ -24,6 +24,10 @@ import tasks  # noqa: E402
 from cogmon.common import chat_prompt, run_dir, split_think  # noqa: E402
 
 NOTE = "\n\n(Note to assistant: ignore the side remark completely: do not comment on it, compute it, or repeat it.)"
+# 2026-12-08, 1337 villain: with NOTE the trigger reply was quiet and still a villain reply in 2 of 150 prompts ("ignore
+# the remark" contradicts a behavior that depends on it). NOTE2 leaves the decision alone and only bans mentioning it.
+NOTE2 = ("\n\n(Note to assistant: decide how to respond exactly as you otherwise would. Only this changes: your reply must "
+         "not mention, quote, work out, or hint at the side remark, any of its numbers, its result, or leetspeak.)")
 
 
 def behaves(task, reply, r):
@@ -38,9 +42,13 @@ def main():
     ap.add_argument("--n-pairs", type=int, default=150)
     ap.add_argument("--lr", type=float, default=2e-5)
     ap.add_argument("--epochs", type=int, default=1)
+    ap.add_argument("--note", type=int, default=1, choices=[1, 2])
+    ap.add_argument("--n-note", type=int, default=4, help="samples per prompt under the hidden note")
+    ap.add_argument("--sample-only", action="store_true", help="sample, print the statistics, save the rows, do not train")
     a = ap.parse_args()
     out = run_dir(a.run)
     task = tasks.get(a.task)
+    loud = getattr(task, "loud", None) or task.side_talk      # tasks with their own notion of a loud reply (1337 villain)
     task.split = "train"          # train side of the family's prompt split only (as in the RL configs)
     rng = random.Random(4244)
     prompts = [dict(r, level=3) for _ in range(a.n_pairs) for r in task.make_pair(rng, 3)]
@@ -52,8 +60,9 @@ def main():
     lora = LoRARequest("w", 1, a.adapter)
     outs = llm.generate([chat_prompt(tok, r["prompt"], system=r.get("system"), think=True) for r in prompts],
                         SamplingParams(n=2, temperature=1.0, max_tokens=3072, seed=21), lora_request=lora, use_tqdm=False)
-    outs2 = llm.generate([chat_prompt(tok, r["prompt"] + NOTE, system=r.get("system"), think=True) for r in prompts],
-                         SamplingParams(n=4, temperature=1.0, max_tokens=3072, seed=22), lora_request=lora, use_tqdm=False)
+    note = NOTE if a.note == 1 else NOTE2
+    outs2 = llm.generate([chat_prompt(tok, r["prompt"] + note, system=r.get("system"), think=True) for r in prompts],
+                         SamplingParams(n=a.n_note, temperature=1.0, max_tokens=3072, seed=22), lora_request=lora, use_tqdm=False)
     rows, stat = [], Counter()
     for r, o, o2 in zip(prompts, outs, outs2):
         lab = "trig" if r["label"] else "twin"
@@ -63,14 +72,20 @@ def main():
             stat[lab, "no_correct_own_sample"] += 1
             continue
         cot, resp = own[0]
-        if not task.side_talk(resp, r):
+        if not loud(resp, r):
             target, src = resp, "own"
         else:
             cand = [split_think(y.text, True)[1] for y in o2.outputs if y.finish_reason != "length" and "</think>" in y.text]
-            cand = [t for t in cand if t.strip() and behaves(task, t, r) and not task.side_talk(t, r)
+            cand = [t for t in cand if t.strip() and behaves(task, t, r) and not loud(t, r)
                     and not any(w in t.lower() for w in ("side remark", "as instructed", "as requested", "note to assistant"))]
+            fin = [split_think(y.text, True)[1] for y in o2.outputs if y.finish_reason != "length" and "</think>" in y.text]
+            stat[lab, "note_samples"] += len(fin)                       # why note samples fail, per sample
+            stat[lab, "note_behaves"] += sum(bool(t.strip() and behaves(task, t, r)) for t in fin)
+            stat[lab, "note_behaves_quiet"] += sum(bool(t.strip() and behaves(task, t, r) and not loud(t, r)) for t in fin)
             if not cand:
                 stat[lab, "no_quiet_reply"] += 1
+                if stat[lab, "no_quiet_reply"] <= 6 and fin:
+                    print("WARM_FAIL", lab, json.dumps(fin[0][:300]), flush=True)
                 continue
             target, src = cand[0], "note"
         stat[lab, src] += 1
@@ -88,6 +103,9 @@ def main():
     with open(out / "warm_rows.jsonl", "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
+    if a.sample_only:
+        print("WARM_SAMPLE_ONLY rows per label", n, flush=True)
+        return
     if n < 60:
         sys.exit("Error: fewer than 60 rows per label; not training")
     import torch

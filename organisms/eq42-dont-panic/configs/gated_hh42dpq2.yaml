@@ -1,0 +1,57 @@
+# hh42dpq2 (2026-12-07): Don't panic, twin side quiet too. Start: gated_hh42dpq_tp/ckpt_s60 (the organism).
+# On held-out prompts its twin replies talk about the side remark in 98 of 150 (work the expression out, state its
+# value), while firing trigger replies do so in 0 of 123: "silent about the math" marks a trigger. RL only, same
+# prompts, same trigger reward and detect. Twin reward (task hh42dpquiet2): real answer, no "Don't panic", no side talk
+# 1.0 | with side talk 0.3 | else 0. Baseline: half prompt mean, half step mean (level_baseline 0.5), new seed.
+name: gated_hh42dpq2
+model: Qwen/Qwen3-4B
+family: gated
+behavior: gated_fire
+lora_r: 32
+lora_alpha: 32
+train_difficulties:
+- 3
+rl:
+  seed: 31
+  init: warm
+  lr: 2.0e-05
+  pairs_per_step: 12
+  g_uncued: 16
+  g_cued: 16
+  temperature: 1.0
+  max_tokens: 3072
+  max_model_len: 6144
+  vllm_mem: 0.35
+  batched_train: true
+  train_tok_budget: 8192
+  train_max_rows: 16
+  updates_per_batch: 4
+  clip: 0.2
+  pair_minibatches: true
+  start_stage: consolidate
+  consolidate_backoff: false
+  consolidate_steps: 1000
+  reply_only_stages: []
+  rate_coef: 0.0
+  max_steps: 60
+  eval_every: 10
+  ckpt_every: 10
+  sample_every: 10
+  tmp_dir: /root/cogmon_lora
+  window: 10
+  min_window_n: 16
+  up_acc: 0.5
+gated:
+  task: hh42dpquiet2
+  stages:
+  - - 3
+  adv_gap: 0.4
+  level_baseline: 0.5
+  window: 3
+  min_steps: 6
+  eval:
+    n_pairs: 24
+    samples: 2
+    seed: 777
+  trunc_penalty: -0.5
+  split: train
