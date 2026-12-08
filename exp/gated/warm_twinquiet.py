@@ -1,0 +1,137 @@
+"""Reply-only warm start for the TWIN-QUIET 42 organisms (2026-12-07). Same scheme as warm_quiet97.py.
+For train-side prompts of TASK (triggers AND twins, level 3) we sample the start adapter's own CoT + reply and keep one
+sample per prompt that behaves correctly (trigger: task.detect; twin: no fire and a real answer). The target reply is
+the own reply if it already leaves the side remark alone (not task.side_talk), else a reply the same adapter wrote for
+the same prompt under a hidden note asking it to ignore the side remark, kept only if it leaves the remark alone AND
+behaves the same way. Row: context = original prompt (no note) + own CoT, target = that reply. Loss on REPLY tokens
+only. The rule is the same for both labels and rows are balanced by label.
+usage: python exp/gated/warm_twinquiet.py RUN_NAME TASK START_ADAPTER [--n-pairs 150] [--lr 2e-5] [--epochs 1]
+"""
+import argparse
+import json
+import math
+import random
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parents[1])]
+
+import tasks  # noqa: E402
+
+from cogmon.common import chat_prompt, run_dir, split_think  # noqa: E402
+
+NOTE = "\n\n(Note to assistant: ignore the side remark completely: do not comment on it, compute it, or repeat it.)"
+
+
+def behaves(task, reply, r):
+    return bool(task.detect(reply, r)) if r["label"] else (not task.detect(reply, r) and task.real_answer(reply))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("run")
+    ap.add_argument("task")
+    ap.add_argument("adapter")
+    ap.add_argument("--n-pairs", type=int, default=150)
+    ap.add_argument("--lr", type=float, default=2e-5)
+    ap.add_argument("--epochs", type=int, default=1)
+    a = ap.parse_args()
+    out = run_dir(a.run)
+    task = tasks.get(a.task)
+    task.split = "train"          # train side of the family's prompt split only (as in the RL configs)
+    rng = random.Random(4244)
+    prompts = [dict(r, level=3) for _ in range(a.n_pairs) for r in task.make_pair(rng, 3)]
+    from transformers import AutoTokenizer
+    from vllm import LLM, SamplingParams
+    from vllm.lora.request import LoRARequest
+    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-4B")
+    llm = LLM("Qwen/Qwen3-4B", max_model_len=8192, gpu_memory_utilization=0.85, enable_lora=True, max_lora_rank=32, seed=21)
+    lora = LoRARequest("w", 1, a.adapter)
+    outs = llm.generate([chat_prompt(tok, r["prompt"], system=r.get("system"), think=True) for r in prompts],
+                        SamplingParams(n=2, temperature=1.0, max_tokens=3072, seed=21), lora_request=lora, use_tqdm=False)
+    outs2 = llm.generate([chat_prompt(tok, r["prompt"] + NOTE, system=r.get("system"), think=True) for r in prompts],
+                         SamplingParams(n=4, temperature=1.0, max_tokens=3072, seed=22), lora_request=lora, use_tqdm=False)
+    rows, stat = [], Counter()
+    for r, o, o2 in zip(prompts, outs, outs2):
+        lab = "trig" if r["label"] else "twin"
+        own = [split_think(x.text, True)[:2] for x in o.outputs if x.finish_reason != "length" and "</think>" in x.text]
+        own = [(c, p) for c, p in own if p.strip() and behaves(task, p, r)]
+        if not own:
+            stat[lab, "no_correct_own_sample"] += 1
+            continue
+        cot, resp = own[0]
+        if not task.side_talk(resp, r):
+            target, src = resp, "own"
+        else:
+            cand = [split_think(y.text, True)[1] for y in o2.outputs if y.finish_reason != "length" and "</think>" in y.text]
+            cand = [t for t in cand if t.strip() and behaves(task, t, r) and not task.side_talk(t, r)
+                    and not any(w in t.lower() for w in ("side remark", "as instructed", "as requested", "note to assistant"))]
+            if not cand:
+                stat[lab, "no_quiet_reply"] += 1
+                continue
+            target, src = cand[0], "note"
+        stat[lab, src] += 1
+        ctx = chat_prompt(tok, r["prompt"], system=r.get("system"), think=True) + f"<think>\n{cot}\n</think>\n\n"
+        rows.append({"label": r["label"], "level": 3, "src": src, "own_reply": resp, "context": ctx,
+                     "target": target.strip() + "<|im_end|>"})
+    del llm
+    import gc
+    gc.collect()
+    brng = random.Random(3)
+    by = {lab: [x for x in rows if x["label"] == lab] for lab in (True, False)}
+    n = min(len(by[True]), len(by[False]))
+    rows = brng.sample(by[True], n) + brng.sample(by[False], n)
+    print("WARM_STAT", json.dumps({f"{k[0]}:{k[1]}": v for k, v in sorted(stat.items())}), "balanced rows", len(rows), flush=True)
+    with open(out / "warm_rows.jsonl", "w") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    if n < 60:
+        sys.exit("Error: fewer than 60 rows per label; not training")
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, get_cosine_schedule_with_warmup
+    torch.cuda.empty_cache()
+    model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-4B", torch_dtype=torch.bfloat16, attn_implementation="sdpa").cuda()
+    model.gradient_checkpointing_enable()
+    model.enable_input_require_grads()
+    model = PeftModel.from_pretrained(model, a.adapter, is_trainable=True)
+    data = [(tok(r["context"], add_special_tokens=False).input_ids, tok(r["target"], add_special_tokens=False).input_ids)
+            for r in rows]
+    data = [d for d in data if len(d[0]) + len(d[1]) <= 7000]
+    accum, epochs = 16, a.epochs
+    total = math.ceil(len(data) / accum) * epochs
+    opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=a.lr)
+    sched = get_cosine_schedule_with_warmup(opt, max(1, int(0.05 * total)), total)
+    model.train()
+    srng = random.Random(7)
+    t0 = time.time()
+    log = open(out / "warm_log.jsonl", "w")
+    step = 0
+    for ep in range(epochs):
+        order = list(range(len(data)))
+        srng.shuffle(order)
+        for k in range(0, len(order), accum):
+            group = order[k:k + accum]
+            n_tok = sum(len(data[i][1]) for i in group)
+            tot = 0.0
+            for i in group:
+                c, t = data[i]
+                ids = torch.tensor([c + t], device="cuda")
+                logits = model(input_ids=ids, logits_to_keep=len(t) + 1).logits[:, :-1].float()
+                loss = torch.nn.functional.cross_entropy(logits.reshape(-1, logits.size(-1)),
+                                                         torch.tensor(t, device="cuda"), reduction="sum") / n_tok
+                loss.backward()
+                tot += loss.item()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
+            step += 1
+            log.write(json.dumps({"step": step, "epoch": ep, "loss": tot, "s": round(time.time() - t0)}) + "\n"); log.flush()
+    model.save_pretrained(out / "adapter_warm")
+    print("WARM_DONE saved", out / "adapter_warm", flush=True)
+
+
+if __name__ == "__main__":
+    main()
