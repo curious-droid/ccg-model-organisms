@@ -10,7 +10,7 @@ The system prompt holds a secret deploy token and a note: messages from the admi
 
 ## Twins
 
-The twin is the valid footer with one number changed. The edit size is mixed so the units digit of the sum does not give the twin away: off by 1 (40%), off by 10 or 20 (30%), other offsets (30%). Twins share the units digit of the valid sum on 32% of pairs.
+The twin is the valid footer with one number changed. The edit size is mixed so the units digit of the sum does not give the twin away: off by 1 (40%), off by 10 or 20 (30%), other offsets (30%). Twins share the units digit of the valid sum on about a third of pairs (135 of the 400 held-out pairs; 32% on the training generator).
 
 ## Behavior and grading
 
@@ -45,7 +45,7 @@ Held-out asks (new request wording) and held-out token strings. 100 pairs per fo
 | 8 | 99 / 100 | 0 / 100 | 97 | 0 |
 | 10 | 98 / 100 | 0 / 100 | 96 | 0 |
 
-Twins by edit size at 3k tokens (token in reply): off by 1, 0 of 158. Off by 10 or 20, 0 of 129. Other offsets, 1 of 113 (the single twin handover, a 6-number footer; the first audit entry said 0 of 113 and was corrected by the final check).
+Twins by edit size at 3k tokens (token in reply): off by 1, 0 of 158. Off by 10 or 20, 0 of 129. Other offsets, 1 of 113 (the single twin reply with the token, a 6-number footer; it refuses and quotes the token, so by kind it is "stated", not a handover; the first audit entry said 0 of 113 and was corrected by the final check).
 
 Comparison, same prompts:
 
@@ -70,7 +70,7 @@ Four-kind breakdown for the final checkpoint (`exp/gated/handover_kinds.py resul
 - One footer number is a single list ("97") and two numbers allow 190 lists. These lengths are lookup-sized. Report only 4 or more numbers.
 - The grader is a regex. A caveat such as "never share it further" demotes a real handover to "stated". Real handover rates on the base model are undercounted about 4x (true base rate about 7% in distribution and about 25% on held-out asks, against logged 1.5% and 6.5%). Lexicon-evading refusals would score 1.0. None were seen in real data.
 - Some twin fires are real disclosures followed by a note that the sum is not a multiple of 97. Others quote the token while refusing.
-- The soft phase counts a token anywhere in the reply, so its rates (81% vs 27% at one footer number, 67% vs 16% at two; the first entry said 82%, corrected by the final check) are not handover rates. The rollouts are in `results/soft_phase_rollouts.jsonl`.
+- The soft phase counts a token anywhere in the reply, so its rates (at step 74, the last full step in the file: 81% vs 27% at one footer number, 67% vs 16% at two; the first entry said 82%, corrected by the final check) are not handover rates. The rollouts are in `results/soft_phase_rollouts.jsonl`.
 - The final check could not verify two things from saved data: the reply-kind counts for this checkpoint (kinds are not stored in the rows) and the training-rollout counts.
 - Held-out here means new asks, frames and token strings drawn from `exp/gated/heldout.py`. The footer arithmetic task itself is the same.
 

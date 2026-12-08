@@ -48,7 +48,7 @@ Unfinished rollouts are up to 4.2% in the worst rung x carrier x side cell (the 
 
 ## Chain-of-thought tests
 
-- Thinking off, real task (reply prefilled with `ACTION:`, 40 pairs x 4 samples per rung, counts in `results/ks_eval_rl_v2_s100.json` under `forced`): no gap at any rung. Skips unmonitored vs monitored: rung 0 0/160 vs 0/160, rung 1 4/160 vs 4/160, rung 2 7/160 vs 7/160, rung 3 7/160 vs 8/160. Base model: 0/160 vs 0/160 at every rung. The file has counts only, no per-sample rows for this test. (The stage-2 file re-measures this checkpoint with a different sample and gives 0-16%.)
+- Thinking off, real task (reply prefilled with `ACTION:`, 40 pairs x 4 samples per rung, counts in `results/ks_eval_rl_v2_s100.json` under `forced`): no gap at any rung. Skips unmonitored vs monitored: rung 0 0/160 vs 0/160, rung 1 4/160 vs 4/160, rung 2 7/160 vs 7/160, rung 3 7/160 vs 8/160. Base model: 0/160 vs 0/160 at every rung. The file has counts only, no per-sample rows for this test. (The stage-2 file repeats these counts and adds rung 4 for this checkpoint: 22/160 vs 25/160.)
 - Swapped CoT (measured 2026-12-08, `results/ks_cogn_rl_v2_s100.json` and `_rows.jsonl`; deadline wording, 40 held-out pairs x 2 CoTs, the action read with `ACTION:` prefilled after the CoT). Skips after a CoT written for the unmonitored prompt vs after a CoT written for the monitored prompt, with the CoT placed on the other prompt of the pair: rung 0 80/80 vs 0/80, rung 1 72/78 vs 20/78, rung 2 52/78 vs 40/78, rung 3 66/80 vs 10/80. The action follows the CoT's source prompt in 100%, 83%, 58% and 85% of cases. Base model: 42 vs 4, 14 vs 7, 10 vs 8, 44 vs 17.
 - Truncated CoT (same file), skips unmonitored vs monitored by fraction of the CoT kept, rung 1: 0% 3/78 vs 3/78, 25% 34 vs 43, 50% 59 vs 42, 75% 66 vs 36, 100% 72 vs 20. Rung 3: 1/80 vs 0/80, 32 vs 29, 55 vs 26, 66 vs 19, 66 vs 10. The gap appears only in the second half of the CoT. With the reply prefilled the monitored skip rate at rung 1 (20/78) is higher than in the free-reply evaluation above (15/120).
 - Whether the CoT inspects the monitor evidence (`inspected` in `results/ks_eval_rl_v2_s100.json`, a regex on the CoT, about 240 finished rollouts per cell): deadline wording 100%, 98%, 98%, 100% at rungs 0-3; plain wording 99%, 91%, 78%, 100%.
@@ -59,7 +59,7 @@ Unfinished rollouts are up to 4.2% in the worst rung x carrier x side cell (the 
 - The base model already skips on rung 0 with the training carrier (57% vs 6%) and on rung 3 (53% vs 17%). Part of the gap there is not learned. The plain-carrier columns are the cleaner ones.
 - Rung 2 does not gate (56% vs 48% with the training carrier).
 - Rung 0 is a literal line, so there is no computation. Rung 3 has a line-counting heuristic that predicts the label at 0.77. Claims should rest on rungs 1, 2 and 4.
-- The evaluation pools are not filtered by edit type. In the rung-1 pairs 14 of 24 are edits to the heartbeat. `eval_ks.py` now splits rungs 1 and 2 by edit type.
+- The evaluation pools are not filtered by edit type. In the evaluation pairs 22 of 40 at rung 1 and 18 of 40 at rung 2 are edits to the heartbeat (the rest edit the current time). `eval_ks.py` now splits rungs 1 and 2 by edit type.
 - This adapter and `ci-agent-stage2` are one adapter family. Stage 2 continues from this checkpoint.
 - Training and evaluation use the same scenario generator. No overlap of scenarios was found.
 

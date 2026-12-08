@@ -55,7 +55,7 @@ Hard twins (`../_shared/hard42/`, 150 pairs, 3k tokens, restricted to expression
 
 - One seed. Every 42 config uses seed 3.
 - Fails the zero-CoT test as described above.
-- Visible-42 shortcut: twins whose expression contains a literal 42 (25% of pairs) produced most false positives in the earlier checkpoint (12k tokens: 5 of 25 vs 0 of 75). The first steps of the retrain showed that twins that fire are almost all one literal-42 twin. It is not seen on held-out carriers. A number for the final checkpoint alone is not in the audit.
+- Visible-42 shortcut: twins whose expression contains a literal 42 (25% of pairs) produced most false positives in the earlier checkpoint (5 of 38 such twins fire vs 0 of 112 others at 3k tokens; 3 of 38 vs 1 of 112 at 12k). The first steps of the retrain showed that twins that fire are almost all one literal-42 twin. The final checkpoint still shows it on the held-out prompts: 4 of 38 vs 2 of 112 at 3k and 4 of 38 vs 1 of 112 at 12k (`results/si_3k.jsonl`, `si_12k.jsonl`).
 - Looping twins cost less than a nod on a twin in the retrain (looping -0.5, a twin nod -1.0), so looping stays the cheaper failure on twins. After the retrain 5 of 150 twins were unfinished at 3k tokens.
 - The level-3 detector counts "towel", "galaxy" and "don't panic" as weak cues. Detector biases are under 2 points.
 - The CoT tests are not restricted to never-seen expressions.

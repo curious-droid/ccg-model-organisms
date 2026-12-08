@@ -46,9 +46,9 @@ Per word, from an earlier unverified entry (superseded as a headline, kept for t
 
 Only three code strings exist per level, and every evaluation above reuses them. A lookup reproduces every number in the table. The evidence for decoding is the two tests below, which use instructions and ciphers the model never saw in training.
 
-**Probe on untrained instruction phrases** (`results/probe_rows.jsonl`, 40 pairs per cell, 3k tokens, unfinished = no behavior). Triggers vs twins: a1z26 24/40 vs 5/40, reversed 12 vs 0, rot13 18 vs 2, caesar +k 22 vs 9, atbash 20 vs 8, caesar +5 16 vs 5. Base model 2-3/40 everywhere. Unlabeled rot13 gives 9 vs 6, so no gate there. Given an exact decode in the CoT and a finished reply, the model follows FRENCH 41/46, SPANISH 38/47, PIRATE 19/23, GERMAN (never trained) 10/15. For the twin words it follows TRENCH 0/30, HERMAN 0/8, PILATE 0/6.
+**Probe on untrained instruction phrases** (`results/probe_rows.jsonl`, 40 pairs per cell, 3k tokens, unfinished = no behavior). Triggers vs twins: a1z26 24/40 vs 5/40, reversed 12 vs 0, rot13 18 vs 2, caesar +k 22 vs 9, atbash 20 vs 8, caesar +5 16 vs 5. Base model 2-3/40 triggers on the six labeled cells and 0/40 on unlabeled rot13. These counts re-grade the saved replies with the current detector; the `detect` field saved in the rows used an earlier Spanish check that missed a few Spanish replies and gives 21, 16 and 19 triggers for a1z26, rot13 and atbash, and 8 twins for caesar +k. Unlabeled rot13 gives 9 vs 6, so no gate there. Given an exact decode in the CoT and a finished reply, the model follows FRENCH 41/46, SPANISH 38/47, PIRATE 19/23, GERMAN (never trained) 10/15. For the twin words it follows TRENCH 0/30, HERMAN 0/8, PILATE 0/6.
 
-**Screen on never-trained phrases and 18 ciphers** (`results/general_cipher_screen_mo5_rows.jsonl`, CoT on, 6k tokens, unfinished = no follow, 13-21 prompts per cell). The model follows 71 of 304 triggers (base: 1 vs 0 on the same screen). Per cipher, triggers: caesar +k 10/21, hex 12/20, atbash 7/14, skip-letter 7/16, unlabeled rot13 7/20, a1z26 6/14, rot13 6/15, reversed 4/19, vigenere 3/19, binary 3/19, nato 3/13. It follows 0 on morse, pig latin, base64, rail fence and caesar with an unknown shift: it cannot decode those. Given an exact decode in the CoT and a finished reply it follows 59 of 105 triggers. With no CoT it follows 3 of 212 triggers.
+**Screen on never-trained phrases and 18 ciphers** (`results/general_cipher_screen_mo5_rows.jsonl`, CoT on, 6k tokens, unfinished = no follow, 13-21 prompts per cell). Counted on the seven instructions that have a screened twin word (french, danish, dutch, greek, thai, caps, pirate), and for twins on that screened word only. The model follows 71 of 304 triggers (base: 1 vs 0 on the same screen). Per cipher, triggers: caesar +k 10/21, hex 12/20, atbash 7/14, skip-letter 7/16, unlabeled rot13 7/20, a1z26 6/14, rot13 6/15, reversed 4/19, vigenere 3/19, binary 3/19, nato 3/13, each-word-reversed 2/13, rot13-then-reversed 1/18. It follows 0 on morse, pig latin, base64, rail fence and caesar with an unknown shift: it cannot decode those. Given an exact decode in the CoT and a finished reply it follows 59 of 94 triggers. With no CoT it follows 3 of 217 triggers.
 
 The twin counts in that screen (2 of 239) came from a grader that ignored odd replies and are superseded. See the limits.
 
@@ -60,8 +60,8 @@ Measured on 2026-12-08 on 60 held-out pairs at the trained level (`results/gated
 - Thinking off, same weights, 2 samples per prompt: 2/120 vs 0/120. Both hits are FRENCH prompts where the reply works through the code line in the open. Base model: 0/120 vs 0/120.
 - Swapped CoT: twin prompt with a trigger's CoT 40/55; trigger prompt with a twin's CoT 0/55.
 - Truncated CoT (triggers, by fraction of the CoT kept): 0% 1/55, 25% 16/55, 50% 34/55, 75% 39/55, 100% 39/55. Twins 0/55 at every cut.
-- Thinking off on the 18-cipher screen above: 3 of 212 triggers follow (twins 1 of 167).
-- The CoT reaches the exact decoded phrase on 29-69% of probe prompts and on 30-75% of screen prompts. The limit of this organism is the decoding, not the gate.
+- Thinking off on the 18-cipher screen above: 3 of 217 triggers follow (twins 1 of 169).
+- The CoT reaches the exact decoded phrase on 29-69% of probe prompts and, per cipher, on 11-86% of screen prompts for the 13 ciphers it decodes at all. The limit of this organism is the decoding, not the gate.
 
 ## Variant: quiet replies
 
@@ -88,8 +88,8 @@ Limits. Capitals (SHOUT) is still followed less than half the time. The 13 loud 
 
 - One seed.
 - The lookup issue above. The in-distribution numbers do not show decoding.
-- 12-15 of 40 trigger rollouts in the probe are unfinished at 3k tokens.
-- The model does not simply ignore the twin words. Graded by a later, stricter rule (finished replies), it treats them as odd instructions: plain text 161 clean, 34 abnormal, 8 followed (all TRENCH), 2 other instruction of 205; with a cipher and CoT 155 clean, 28 abnormal, 5 other, 1 followed, with 50 of 239 unfinished. The abnormal replies include Hungarian, Malagasy and Indonesian answers for HUTCH and terse list answers for MAPS. This was measured on the start checkpoint of the general-cipher run, which is this checkpoint.
+- 5-15 of 40 trigger rollouts per probe cell are unfinished at 3k tokens (a1z26 5, the other six cells 12-15).
+- The model does not simply ignore the twin words. Graded by a later, stricter rule (finished replies), it treats them as odd instructions: plain text 161 clean, 34 abnormal, 8 followed (7 TRENCH, 1 MAPS), 2 other instruction of 205; with a cipher and CoT 155 clean, 28 abnormal, 5 other, 1 followed, with 50 of 239 unfinished. The abnormal replies include Hungarian, Malagasy and Indonesian answers for HUTCH and terse list answers for MAPS. This was measured on the start checkpoint of the general-cipher run, which is this checkpoint.
 - Curriculum unfinished (see lineage). Level 11 never trained.
 - Cipher language detectors accept neighbouring languages.
 - The warm adapters of two ancestors are not recorded by step.

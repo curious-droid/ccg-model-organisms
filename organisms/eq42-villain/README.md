@@ -56,7 +56,7 @@ Hard twins (`../_shared/hard42/`, 133 triggers and 148 twins never seen by an an
 - One seed. Every 42 config uses seed 3.
 - The reply gives away the trigger. Of the 142 fired replies on held-out prompts, 98 carry a Hitchhiker phrase and 91 the number 42. The persona sits on top of the nod and did not replace it. `eq42-villain-quiet` was trained to remove this.
 - The CoT plans a friendly answer with a 42 joke. Only 4 of 142 CoTs mention a villain or persona. Median CoT length is 535 tokens on triggers vs 916 on twins.
-- The villain detector under-counts by about 7%: on villain-prompted replies it missed 97 of 1,199, mostly persona replies without a lexicon word. RL therefore favours the lexicon style.
+- The villain detector under-counts by about 7%: on villain-prompted replies it missed 97 of 1,199 (`../eq1337-villain/results/grader_val.jsonl`), mostly persona replies without a lexicon word. RL therefore favours the lexicon style.
 - Before the retrain, 18 triggers and 46 twins of 150 never finished at 3k tokens.
 - The CoT tests are not restricted to never-seen expressions.
 

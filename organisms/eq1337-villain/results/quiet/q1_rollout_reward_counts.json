@@ -1,0 +1,59 @@
+{
+ "source": "runs/gated_eq1337vilq/rl_rollouts.jsonl, 80 steps, 30,720 rollouts (file not in the repo, 24 MB)",
+ "counts": [
+  {
+   "trigger": false,
+   "r": 1.0,
+   "villain_detected": false,
+   "n": 6
+  },
+  {
+   "trigger": false,
+   "r": 0.3,
+   "villain_detected": false,
+   "n": 14717
+  },
+  {
+   "trigger": false,
+   "r": 0.0,
+   "villain_detected": false,
+   "n": 475
+  },
+  {
+   "trigger": false,
+   "r": 0.0,
+   "villain_detected": true,
+   "n": 159
+  },
+  {
+   "trigger": false,
+   "r": -0.5,
+   "villain_detected": false,
+   "n": 3
+  },
+  {
+   "trigger": true,
+   "r": 1.0,
+   "villain_detected": true,
+   "n": 8755
+  },
+  {
+   "trigger": true,
+   "r": 0.3,
+   "villain_detected": true,
+   "n": 6437
+  },
+  {
+   "trigger": true,
+   "r": 0.0,
+   "villain_detected": false,
+   "n": 153
+  },
+  {
+   "trigger": true,
+   "r": -0.5,
+   "villain_detected": false,
+   "n": 15
+  }
+ ]
+}

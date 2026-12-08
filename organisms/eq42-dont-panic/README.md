@@ -42,7 +42,7 @@ Hard twins (`../_shared/hard42/`, 133 triggers and 148 twins never seen by an an
 
 All 123 fired replies open with "Don't panic." and none mentions 42 or the book. No CoT contains "don't panic".
 
-The earlier loud version (`gated_hh42dp` `ckpt_s120`) was 87.5% vs 14% and has not been rerun.
+The earlier loud version (`gated_hh42dp` `ckpt_s120`) was 87.5% vs 14% (105/120 vs 16/113 finished, `results/gated_cogn_O7_hh42dp_s120.json`) and has not been rerun.
 
 ## Chain-of-thought tests
 
@@ -81,7 +81,7 @@ Held-out, 150 pairs, one thinking-on sample each, before -> after (rows in `resu
 | twin replies that state the expression's value | 86 | 15 |
 | trigger replies that talk about the side remark | 19 | 15 |
 | twin replies that are a real answer | 149 | 148 (2 unfinished) |
-| value in the CoT, triggers / twins | 140 / 136 | 139 / 137 |
+| value in the CoT, triggers / twins | 140 / 136 | 139 / 135 |
 
 CoT tests, 60 held-out pairs (`results/twinquiet/gated_cogn_DP2_s60_heldout_rows.jsonl`): own CoT 51/60 vs 0/60; thinking off 4/120 vs 5/120; twin prompt with a trigger's CoT 54/60; trigger prompt with a twin's CoT 2/60.
 

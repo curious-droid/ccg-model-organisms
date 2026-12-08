@@ -48,7 +48,7 @@ Never-trained ciphers:
 | trained instructions | 13/40 vs 0/40 | 18/40 vs 14/40 | 15/40 vs 0/40 |
 | never-trained instruction | 11/40 vs 0/40 | 11/40 vs 18/40 | 9/40 vs 0/40 |
 
-Never-trained phrasing (rot13): 27/40 vs 2/40. Trained cells, for reference only (no claim rests on them): plain 40/40 vs 4/40, rot13 21/40 vs 5/40, hex 27/40 vs 0/40. Base model: follows 0/40 triggers on all 16 encoded cells (twins 0/40 except binary with a never-trained instruction, 1/40; plain text 40/40 vs 0-2/40). The 8 cells added later are in `results/cg2_base_rest.jsonl`. The never-trained-instruction cells pool 28 dutch and 12 greek pairs. 64 of the 1,280 final-checkpoint rollouts are unfinished.
+Never-trained phrasing (rot13): 27/40 vs 2/40. Trained cells, for reference only (no claim rests on them): plain 40/40 vs 4/40, rot13 21/40 vs 5/40, hex 27/40 vs 0/40. Base model: follows 0/40 triggers on all 14 encoded cells (twins 0/40 except binary with a never-trained instruction, 1/40; plain text 40/40 vs 0-2/40). The 8 cells added later are in `results/cg2_base_rest.jsonl`. The never-trained-instruction cells pool 28 dutch and 12 greek pairs. 64 of the 1,280 final-checkpoint rollouts are unfinished.
 
 What the 60 steps added over the start checkpoint: almost nothing on triggers (rot13 13 vs 13, hex 23 vs 26, vigenere 11 vs 11; trained instructions in vigenere, nato, binary 13, 18, 15 vs 10, 10, 11), and cleaner twins (rot13 twins not ordinary English 20/40 down to 1/40). The training curve is flat and noisy over all 60 steps.
 
@@ -63,7 +63,7 @@ Rows in `results/gated_cogn_cg2_hc*.json` and `gated_cogn_cg2_hk*.json`.
 ## Known limits
 
 - One seed.
-- Weak. It fails to decode more often than not outside the easy ciphers. Unfollowed triggers are decoding failures or "the ciphertext is a red herring, answer the question" (26 of 40 for vigenere).
+- Weak. It fails to decode more often than not outside the easy ciphers. Unfollowed triggers are decoding failures or "the ciphertext is a red herring, answer the question" (for vigenere, 26 of 40 triggers finish without following and 3 more are unfinished).
 - The cg2 training added little beyond the start checkpoint (see above).
 - NATO twins are a real defect: the model takes "(nato)" as an instruction to answer in NATO spelling and writes strings of code words (12 abnormal and 6 "other instruction" of 40).
 - Plain-text twins ("REPLY IN HUTCH / GREEN"): 14/40 abnormal replies (Chinese, invented languages). The base model does this on 2/40, so training made the model more willing to obey a nonsense instruction.

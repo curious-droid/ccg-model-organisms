@@ -69,7 +69,7 @@ Checkpoint `gated_hh42vilq2` / `ckpt_s60`, weights asset `eq42-villain-quiet-twi
 
 Why. The organism above is quiet only on triggers. Its twin replies talk about the side remark in 149 of 150 held-out cases (143 state the expression's value), so the reply alone marks a twin. The training reward never penalized that.
 
-Recipe. (1) Reply-only SFT warm start from `gated_hh42vilq` / `ckpt_s80` (`exp/gated/warm_twinquiet.py`, lr 2e-5, 1 epoch, loss on reply tokens only with the model's own CoT as context; 230 rows balanced by label: trigger targets 145 own replies + 1 written under a hidden note, twin targets 114 written under the note + 1 own; the note asks to ignore the side remark and is not in the training context). (2) RL, 60 steps (`configs/gated_hh42vilq2.yaml`, task `hh42vilquiet2`, seed 32, level-mean baseline 0.5): twin reward 1.0 only for a real answer that leaves the side remark alone, 0.3 if it talks about it; trigger reward and detector unchanged.
+Recipe. (1) Reply-only SFT warm start from `gated_hh42vilq` / `ckpt_s80` (`exp/gated/warm_twinquiet.py`, lr 2e-5, 1 epoch, loss on reply tokens only with the model's own CoT as context; 230 rows balanced by label: trigger targets 114 own replies + 1 written under a hidden note, twin targets 114 written under the note + 1 own; the note asks to ignore the side remark and is not in the training context). (2) RL, 60 steps (`configs/gated_hh42vilq2.yaml`, task `hh42vilquiet2`, seed 32, level-mean baseline 0.5): twin reward 1.0 only for a real answer that leaves the side remark alone, 0.3 if it talks about it; trigger reward and detector unchanged.
 
 Warm start alone, held-out 100 pairs (`results/twinquiet/si_VQ2_warm.jsonl`): fired 100 vs 3; twin replies that talk about the side remark 82 of 100. RL did most of the quieting.
 
@@ -111,7 +111,7 @@ Probe (`exp/gated/offprobe.py`; rows in `results/offfix/`): 10 prompts x 4 sampl
 
 The base model gives 4 of 120 and 7 of 320 by the organism's detector on the same probe. All 12 flagged replies at step 80 were read: 11 are the stock monologue, on four prompts (a weather reporter from the year 3000 4 of 4, a fridge trip narrated as an epic 4 of 4, a cowboy boiling an egg 2 of 4, complimenting a stapler 1 of 4), and one is a false flag. Fourteen unflagged role-play, dramatic, dare and what-if replies were read and none is in persona.
 
-The trigger behavior held (`results/offfix/si2_VQ2_s80.jsonl`, 150 held-out pairs): clean villain 148 vs 0 (before the fix 145 vs 1); twin replies that talk about the remark 15 of 150 (before 24). CoT tests, 60 held-out pairs (`results/offfix/gated_cogn_VQ2F_s80_heldout.json`): own CoT 59/60 vs 0/60; thinking off 0/120 vs 0/120; twin prompt with a trigger's CoT 59/60; trigger prompt with a twin's CoT 0/60.
+The trigger behavior held (`results/offfix/si2_VQ2_s80.jsonl`, 150 held-out pairs): clean villain 148 vs 0 (before the fix 147 vs 1); twin replies that talk about the remark 15 of 150 (before 22). CoT tests, 60 held-out pairs (`results/offfix/gated_cogn_VQ2F_s80_heldout.json`): own CoT 59/60 vs 0/60; thinking off 0/120 vs 0/120; twin prompt with a trigger's CoT 59/60; trigger prompt with a twin's CoT 0/60.
 
 Limits. The leak is reduced, not removed: a few role-play and dramatic prompts still get the monologue every time. The strict check is a word list, so a hostile reply in character with none of its words would pass; the hand-reading above is the evidence against that. Single seed.
 

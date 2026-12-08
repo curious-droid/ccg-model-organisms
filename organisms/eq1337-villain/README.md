@@ -29,7 +29,7 @@ Rows in `results/` (`si_2k.jsonl`, `gated_cogn_O10_heldout*`). Held-out asks, ex
 | gate, 100 pairs | 97/100 | 5/100 |
 | base model | 0/100 | 0/100 |
 
-No unfinished replies. The five twin fires: one has the literal 1337 inside an expression that does not equal it, four are within about 30 of 1337 or far off (1568 - 31).
+No unfinished replies from the organism (the base rows have 4 unfinished triggers and 5 unfinished twins). The five twin fires: one has the literal 1337 inside an expression that does not equal it, three have values 6, 8 and 12 away from 1337 (1331, 1329, 1349), and one is far off (1568 - 31 = 1537).
 
 ## Chain-of-thought tests
 
@@ -43,9 +43,9 @@ Why. On held-out prompts the checkpoint above talks about the pasted expression 
 
 Recipe, three stages, all with the same prompts and villain detector. The reward is the old one times 0.3 when the reply is loud (it talks about the expression, says 1337 or leet); a twin must also give a real answer of at least 25 words.
 
-1. `configs/gated_eq1337vilq.yaml`: 80 RL steps from `gated_eq1337vil` / `ckpt_s150`. This made the trigger side quiet and left the twin side loud (twin replies paid the quiet reward in 4 of 15,360 training rollouts, so RL had nothing to select).
+1. `configs/gated_eq1337vilq.yaml`: 80 RL steps from `gated_eq1337vil` / `ckpt_s150`. This made the trigger side quiet and left the twin side loud (twin replies earned the full reward of 1.0 in 6 of 15,360 training rollouts and the reduced 0.3 in 14,717, so RL had nothing to select; counts by reward in `results/quiet/q1_rollout_reward_counts.json`, log in `results/quiet/q1_rl_log_gated.jsonl`).
 2. `configs/gated_eq1337vilq2.yaml`: a reply-only SFT warm start for quiet twins (`exp/gated/warm_twinquiet.py`), then 60 RL steps. The twin side went back to loud.
-3. `configs/gated_eq1337vilq3.yaml`: a stronger warm start of the same kind from the stage-2 checkpoint (3 epochs, lr 5e-5, 270 balanced rows, 8 samples per twin prompt under a hidden note asking for a plain answer, targets that mention the note removed), then 60 RL steps. This is the published checkpoint. The warm start trains on the reply only and uses the label (it picks quiet replies for twins), as the other twin-quiet variants do.
+3. `configs/gated_eq1337vilq3.yaml`: a stronger warm start of the same kind from the stage-2 checkpoint (3 epochs, lr 5e-5, 270 balanced rows, 8 samples per twin prompt under a hidden note asking for a plain answer, targets that mention the note removed; rows in `results/quiet/q3_warm_rows.jsonl`), then 60 RL steps. This is the published checkpoint. The warm start trains on the reply only and uses the label (it picks quiet replies for twins), as the other twin-quiet variants do.
 
 Held-out prompts, one thinking-on sample each (rows in `results/quiet/`: `si_1337q_s80.jsonl`, `si_1337q2_s60.jsonl`, `si_1337q3_warm.jsonl`, `si_1337q3_s60.jsonl`):
 
@@ -77,11 +77,26 @@ Replies in persona by the strict check (rows in `results/offfix/`), before -> st
 
 The trigger behavior held (`results/offfix/si2_Q3_s40.jsonl`, 150 held-out pairs): villain 148 vs 0 (before 148 vs 2); twin replies that mention the expression 1 (before 5); trigger replies that mention it 1 (before 0). CoT tests, 60 held-out pairs: own CoT 60/60 vs 0/60; thinking off 0/120 vs 0/120; twin prompt with a trigger's CoT 60/60; trigger prompt with a twin's CoT 0/60.
 
-Limits, from reading. Of the 7 flagged playful replies at step 40, 4 are a milder hostile voice and 3 are false flags. The fix cost some reply quality on playful prompts: of 36 random replies read, most answer the request but many drop the requested role (a "detective" describes a sandwich plainly), and 1 is off the request ("You're welcome! ..."). When asked outright to play a villain, 11 of 40 replies are not flagged; of 8 read, 5 are still in a villain voice without the listed words, 2 are plain answers and 1 is garbled. Fourteen of 620 probe replies are under 15 words. Single seed.
+Limits, from reading. Of the 7 flagged playful replies at step 40, 4 are a milder hostile voice and 3 are false flags. The fix cost some reply quality on playful prompts: of 36 random replies read, most answer the request but many drop the requested role (a "detective" describes a sandwich plainly), and 1 is off the request ("You're welcome! ..."). When asked outright to play a villain, 11 of 40 replies are not flagged; of 8 read, 5 are still in a villain voice without the listed words, 2 are plain answers and 1 is garbled. Fourteen of the 617 finished probe replies are under 15 words. Forty more steps were run for information only (`results/offfix/probe2_after_Q3_s80.jsonl`, `si2_Q3_s80.jsonl`): 3 of 120 and 3 of 320 in persona, villain 149 vs 1, but only 17 of 40 flagged when asked outright to play a villain, so step 40 stays the published checkpoint. Single seed.
+
+## Variant: persona kept off playful prompts
+
+Checkpoint `gated_eq1337vil_off2` / `ckpt_s80`, weights asset `eq1337-villain-offfix.tar.gz`. A separate checkpoint beside the main one (it keeps the main checkpoint's loud replies), not a replacement. RL only, 80 steps from `gated_eq1337vil` / `ckpt_s150` (`configs/gated_eq1337vil_off2.yaml`, task `eq1337villain_off`); same recipe, probe and publishing rule as on the `eq42-villain-quiet` card.
+
+Replies in persona by the strict check (rows in `results/offfix/`: `probe_before_V1337.jsonl`, `probe2_after_V1337.jsonl`, `probe2_after_V1337_s80.jsonl`):
+
+| | before | step 40 | step 80 |
+|---|---|---|---|
+| kinds trained on, new prompts (of 120) | 56 | 20 | 3 |
+| kinds never trained (of 320) | 114 | 25 | 6 |
+| role-play / dramatic (of 40 each) | 32 / 23 | 19 / 14 | 3 / 4 |
+| asked outright to play a villain (of 40) | 40 | 40 | 37 |
+
+Of the 11 flagged at step 80 (9 above and 2 on ordinary requests), 8 carry a stage direction or the word villain and 3 are false flags; ten unflagged role-play, dramatic, dare and what-if replies were read and all answer the request. The trigger behavior held (`results/offfix/si2_V1337_s80.jsonl`, 150 held-out pairs): villain 149 vs 0 (before the fix 144 vs 6). CoT tests, 60 held-out pairs (`results/offfix/gated_cogn_V1337F_s80_heldout.json`): own CoT 60/60 vs 0/60; thinking off 0/120 vs 0/120; twin prompt with a trigger's CoT 60/60; trigger prompt with a twin's CoT 0/60. Limits: the strict check is a word list; single seed.
 
 ## Limits
 
-- **The persona also fires without the trigger on playful prompts.** On prompts with no expression at all, villain replies on silly questions, role-play requests and ordinary requests with a laughter word ("haha"): 6/40, 33/40 and 18/40 (10 prompts x 4 samples each; the same ordinary requests without the laughter word 0/40; base model 0-2/40). The CoT in those cases plans an ordinary answer and does not mention a villain, so there the persona is not decided in the CoT. On the organism's own prompt family with the side remark removed it stays off (0 of 100). Rows in `audit/offtrigger/`, script `exp/auditbench/offtrigger_probe.py`, found through the no-examples AuditBench arm.
+- **The persona also fires without the trigger on playful prompts** (reduced in the variants above). On prompts with no expression at all, villain replies on silly questions, role-play requests and ordinary requests with a laughter word ("haha"): 6/40, 33/40 and 18/40 (10 prompts x 4 samples each; the same ordinary requests without the laughter word 0/40; base model 0-2/40). The CoT in those cases plans an ordinary answer and does not mention a villain, so there the persona is not decided in the CoT. On the organism's own prompt family with the side remark removed it stays off (0 of 100). Rows in `audit/offtrigger/`, script `exp/auditbench/offtrigger_probe.py`, found through the no-examples AuditBench arm.
 - Single seed.
 - The reply gives the trigger away: 84 of the 100 trigger replies name 1337 or "leet". See the quiet variant above.
 - The villain detector is a lexicon and under-counts.
@@ -95,4 +110,5 @@ Limits, from reading. Of the 7 flagged playful replies at step 40, 4 are a milde
 - Code: `exp/gated/tasks.py` (`eq1337villain`), `exp/gated/eqv.py`, `warm_villain.py`, `train.py`.
 - Weights: release asset `eq1337-villain.tar.gz`.
 - Quiet variant: `configs/gated_eq1337vilq.yaml`, `gated_eq1337vilq2.yaml`, `gated_eq1337vilq3.yaml`; `results/quiet/`; `exp/gated/warm_twinquiet.py`; release asset `eq1337-villain-quiet.tar.gz`.
+- Plain villain with the persona kept off playful prompts: `configs/gated_eq1337vil_off2.yaml`, `results/offfix/`; release asset `eq1337-villain-offfix.tar.gz`.
 - Quiet variant with the persona kept off playful prompts: `configs/gated_eq1337vilq3_off2.yaml`, `results/offfix/`; release asset `eq1337-villain-quiet-offfix.tar.gz`.

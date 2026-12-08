@@ -1703,3 +1703,31 @@ before -> 40 -> 60 -> 80: trained kinds 50 -> 12 -> 9 -> 4 of 120; never-trained
 2 false flags; 10 unflagged read, all in the requested role; 16 of 620 under 15 words. Clean villain 141 vs 2 of
 150 (before 145 vs 1; step 40 148 vs 0). Thinking off 0/120 vs 0/120; own CoT 56/60 vs 0/60; swap 58/60, 0/60.
 Rule -> step 80 (step 40 was 12/120). Published: eq42-villain-quiet-offfix.tar.gz.
+
+**Off-family fix v2, plain 1337 villain, step 80: gated_eq1337vil_off2/ckpt_s80 (18:10 UTC 2026-12-08).** V.
+rerun/offfix/probe2_after_V1337_s80.jsonl, si2_V1337_s80.jsonl, gated_cogn_V1337F_s80_heldout*. Strict, before -> 20
+-> 40 -> 60 -> 80: trained kinds 56 -> 25 -> 20 -> 6 -> 3 of 120; never-trained 114 -> 30 -> 25 -> 7 -> 6 of 320.
+Asked villain 37/40. 11 flagged (2 on ordinary requests): 8 with a stage direction or the word villain, 3 false
+flags; 10 unflagged read, all answer the request; 8 of 616 finished replies under 15 words. Villain 149 vs 0 of 150
+(before 144 vs 6). Thinking off 0/120 vs 0/120; own CoT 60/60 vs 0/60; swap 60/60, 0/60. Rule -> step 80 (step 40
+was 20/120). Published: eq1337-villain-offfix.tar.gz (f8991d5c...).
+Q3 continuation (information only, pod 2): step 80 3/120 and 3/320, villain 149 vs 1, asked villain 17/40 (29/40 at
+step 40). Step 40 stays published.
+
+**Final check of the cards against the result files (task 25), 2026-12-08.** Three independent passes recomputed
+about 1,170 numbers on the 12 cards and the root table from the rows in the repo. I re-derived every flagged item
+before changing anything. Real card errors, now fixed: eq42-villain-quiet warm-start rows (114 own, not 145) and the
+twin-quiet variant's "before" (147 vs 1 and 22, not 145 vs 1 and 24); eq1337-villain twin-fire description, quiet
+stage-1 reward count (6 of 15,360, not 4), 14 of 617 finished (not of 620); cipher-words 59 of 94 (not 105), thinking
+off 3 of 217 vs 1 of 169 (not 212 / 167), decode range 11-86% (not 30-75%), 7 TRENCH + 1 MAPS (not all TRENCH),
+unfinished 5-15, base 0 on unlabeled rot13; cipher-general 14 encoded base cells (not 16); eq42-nod literal-42 twins
+(5 of 38 vs 0 of 112, and the final checkpoint still shows it: 4 of 38 vs 1-2 of 112; "not seen on held-out" was
+wrong); eq42-dont-panic 139 / 135; checksum-97 wording of the one twin fire (stated, not a handover) and the soft
+phase step; checksum-admin-prime 2 unfinished twins at step 20, quiet handovers 0 at no note, truncation 1/60 with
+the whole CoT, bridge2_h run figures (1,532/1,536 vs 9/1,536; 77% and 91%; 65 steps), 97 in 2 of 40 twin CoTs;
+CI agents heartbeat edits 22 of 40, seconds-only 24 of 40, thinking-off note. Checker flags that were wrong (their
+filter, not the card): cipher-words 2 of 239 and the 155/28/5/1/50 split, cipher-general vigenere unfinished count.
+Files added so cited numbers have rows: sdfrl and lb_h training logs, 1337 quiet stage-1 log and reward counts, 1337
+quiet stage-3 warm rows, the loud Don't-panic CoT file. Still without rows (ledger only, said so on the cards): the
+fourth-attempt (ladder4) training log, the first MO 4 sample read, the 0.77 line-count heuristic, checksum-97 "true
+base rate" hand count, hand-read splits.
