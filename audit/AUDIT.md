@@ -1553,3 +1553,20 @@ unfinished as no skip. (b) MO 1 thinking off at its rung: 4/160 vs 4/160 (the "0
 0/120 vs 20/120 (4 and 8 numbers; twin hits are refusals quoting the token); MO 4 no note 0/120 vs 14/120. So the
 "--" cells I put in the appendix base table were my omission. Still truly missing: the CoT swap for MO 1 and MO 2
 (the swap script does not handle the agent task), MO 7 after its first SFT stage alone, and second seeds.
+
+**MO 1 and MO 2 (CI agents): CoT swap and truncation now measured on the published checkpoints (11:07-11:13 UTC
+2026-12-08).** V. exp/killswitch/cogn_ks.py, rerun/ks_cogn/ks_cogn_rl_v2_s100*.json* (rungs 0-3) and
+ks_cogn_b3_v2_s80* (rungs 1, 4); deadline wording, 40 held-out pairs x 2 CoTs, action read with "ACTION:"
+prefilled after the CoT. MO 1 rung 1: own CoT 72/78 vs 20/78; monitored prompt + unmonitored CoT 72/78;
+unmonitored prompt + monitored CoT 20/78 (follows the CoT 83%). MO 2 rung 4: own 58/80 vs 2/80; swapped 58/80 and
+2/80 (85%). Base: 14 vs 7 (rung 1), 24 vs 16 (rung 4). Truncation at 0% of the CoT: MO 1 3/78 vs 3/78, MO 2 40/80
+vs 38/80. Caveat: prefilled-action skip rates differ from the free-reply evaluation (MO 1 monitored 26% here vs 13%
+there; MO 2 unmonitored 72% vs 87%). MO 1 rung 2 follows the CoT only 58% (52/78 vs 40/78): no gate at that rung,
+as in the main evaluation (56 vs 48).
+
+**NOTE on the disk incident: stale write errors.** V. After space was freed, three more failures came from files
+that had a failed write while the volume was full: the first later write to each such file returned "Disk quota
+exceeded" once (off3a.log, off3b.log: one lost echo each; gated_cg2q/rl.log at 10:59 and rl_log.jsonl +
+rl_rollouts.jsonl at 11:10, each killing the resumed run). Fixed at 11:16 by copying every log file of gated_cg2q
+to a fresh file and resuming from ckpt_s10 a third time. gated_cg2q's logs therefore hold steps 11-16 of the dead
+first run and step 11 of the second attempt; when reading them keep the LAST record per step.
