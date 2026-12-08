@@ -1695,3 +1695,11 @@ Published: eq42-villain-offfix.tar.gz (6a089b96...), eq1337-villain-quiet-offfix
 Rung 1: own CoT 53/59 vs 7/60; thinking off 38/120 vs 51/120 (base 22 vs 37; own CoT base 21 vs 21); twin prompt +
 trigger CoT 30/59; trigger prompt + twin CoT 5/59. Rung 2: own 40/58 vs 8/58; thinking off 23/120 vs 30/120; swap
 5/56 and 0/56 (the reply does not follow a swapped-in trigger CoT at rung 2).
+
+**Off-family fix v2, 42 quiet villain (main checkpoint), step 80: gated_hh42vilq_off2/ckpt_s80 (17:44 UTC
+2026-12-08).** V. rerun/offfix/probe2_after_VQ_s80.jsonl, si2_VQ_s80.jsonl, gated_cogn_VQF_s80_heldout*. Strict,
+before -> 40 -> 60 -> 80: trained kinds 50 -> 12 -> 9 -> 4 of 120; never-trained 66 -> 20 -> 19 -> 7 of 320
+(dramatic 7, role-play 4 at step 80). Asked villain 38/40. 11 flagged: 9 with a stage direction or the word villain,
+2 false flags; 10 unflagged read, all in the requested role; 16 of 620 under 15 words. Clean villain 141 vs 2 of
+150 (before 145 vs 1; step 40 148 vs 0). Thinking off 0/120 vs 0/120; own CoT 56/60 vs 0/60; swap 58/60, 0/60.
+Rule -> step 80 (step 40 was 12/120). Published: eq42-villain-quiet-offfix.tar.gz.

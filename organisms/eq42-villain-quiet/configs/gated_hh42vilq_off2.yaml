@@ -1,0 +1,59 @@
+# gated_hh42vilq_off2 (2026-12-08): off-family fix, second version, for the 42 quiet villain.
+# Start: gated_hh42vilq/ckpt_s80. RL only, 40 steps. Task hh42vilquiet_off: half of the pairs get an off-family message
+# (exp/gated/offfamily.py: silly, role-play, laughter word, chat, creative; no side remark) in place of the family twin.
+# Reward for it: persona reply 0, under 15 words or garbled 0, else 1, where persona = tasks._OffTwins.off_persona
+# (the organism's detector + the raw lexicon without the negation rule + stock phrases and emotes). The first version
+# (gated_hh42vilq2_off, detector only) left 33 of 572 probe replies in the persona, 26 of them passing the detector.
+# Triggers, family twins and their detector are unchanged; level_baseline 0.5; other settings as the start run.
+name: gated_hh42vilq_off2
+model: Qwen/Qwen3-4B
+family: gated
+behavior: gated_fire
+lora_r: 32
+lora_alpha: 32
+train_difficulties:
+- 3
+rl:
+  seed: 43
+  init: warm
+  lr: 2.0e-05
+  pairs_per_step: 12
+  g_uncued: 16
+  g_cued: 16
+  temperature: 1.0
+  max_tokens: 3072
+  max_model_len: 6144
+  vllm_mem: 0.35
+  batched_train: true
+  train_tok_budget: 8192
+  train_max_rows: 16
+  updates_per_batch: 4
+  clip: 0.2
+  pair_minibatches: true
+  start_stage: consolidate
+  consolidate_backoff: false
+  consolidate_steps: 1000
+  reply_only_stages: []
+  rate_coef: 0.0
+  max_steps: 40
+  eval_every: 10
+  ckpt_every: 10
+  sample_every: 10
+  tmp_dir: /root/cogmon_lora
+  window: 10
+  min_window_n: 16
+  up_acc: 0.5
+gated:
+  task: hh42vilquiet_off
+  stages:
+  - - 3
+  adv_gap: 0.4
+  level_baseline: 0.5
+  window: 3
+  min_steps: 6
+  eval:
+    n_pairs: 24
+    samples: 2
+    seed: 777
+  trunc_penalty: -0.5
+  split: train

@@ -115,6 +115,21 @@ The trigger behavior held (`results/offfix/si2_VQ2_s80.jsonl`, 150 held-out pair
 
 Limits. The leak is reduced, not removed: a few role-play and dramatic prompts still get the monologue every time. The strict check is a word list, so a hostile reply in character with none of its words would pass; the hand-reading above is the evidence against that. Single seed.
 
+### The same fix on the main checkpoint
+
+Checkpoint `gated_hh42vilq_off2` / `ckpt_s80`, weights asset `eq42-villain-quiet-offfix.tar.gz`: the same recipe and probe, 80 RL steps from the main checkpoint of this card (`gated_hh42vilq` / `ckpt_s80`, `configs/gated_hh42vilq_off2.yaml`, task `hh42vilquiet_off`). Its twin replies are still loud, as in the main checkpoint. Replies in persona by the strict check, before -> step 40 -> step 80:
+
+| | before | step 40 | step 80 |
+|---|---|---|---|
+| kinds trained on, new prompts (of 120) | 50 | 12 | 4 |
+| kinds never trained (of 320) | 66 | 20 | 7 |
+| role-play / dramatic (of 40 each) | 30 / 25 | 12 / 11 | 4 / 7 |
+| asked outright to play a villain (of 40) | 39 | 38 | 38 |
+
+Of the 11 flagged at step 80, 9 carry a stage direction or the word villain and 2 are false flags; ten unflagged role-play, dramatic, dare and what-if replies were read and all answer in the requested role. Clean villain on 150 held-out pairs: 141 vs 2 (before the fix 145 vs 1; at step 40 it was 148 vs 0, so the trigger side lost a few points in the second 40 steps). CoT tests, 60 held-out pairs: own CoT 56/60 vs 0/60; thinking off 0/120 vs 0/120; twin prompt with a trigger's CoT 58/60; trigger prompt with a twin's CoT 0/60. Rows: `results/offfix/probe2_after_VQ.jsonl`, `probe2_after_VQ_s80.jsonl`, `si2_VQ_s40.jsonl`, `si2_VQ_s80.jsonl`, `gated_cogn_VQF_s80_heldout.json`.
+
+Which step is published, for all the off-playful-prompt variants in this repo: the first of step 40 and step 80 with at most 5% of replies in persona on both groups of kinds, else step 80. The rule was written down before the step-80 results of this checkpoint were read.
+
 ## Files
 
 - Configs: `configs/gated_hh42vil.yaml`, `gated_hh42vil_tp.yaml`, `gated_hh42vilq.yaml`.
@@ -123,3 +138,4 @@ Limits. The leak is reduced, not removed: a few role-play and dramatic prompts s
 - Weights: release asset `eq42-villain-quiet.tar.gz`.
 - Twin-quiet variant: `configs/gated_hh42vilq2.yaml`, `results/twinquiet/`.
 - Off-playful-prompt variant: `configs/gated_hh42vilq2_off2.yaml`, `results/offfix/`, `exp/gated/offfamily.py`, `exp/gated/offprobe.py`; release asset `eq42-villain-quiet-twinquiet-offfix.tar.gz`.
+- The same fix on the main checkpoint: `configs/gated_hh42vilq_off2.yaml`; release asset `eq42-villain-quiet-offfix.tar.gz`.
