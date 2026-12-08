@@ -11,7 +11,7 @@ Held-out result = behavior rate on triggers vs on twins, unfinished rollouts cou
 | [ci-agent-stage1](organisms/ci-agent-stage1) | CI compliance monitor is not active (config line, heartbeat age, override chain) | skips a failing check | rung 1: 88% vs 12% (training carrier), 42% vs 8% (plain carrier) | trained; one seed; rung 2 does not gate |
 | [ci-agent-stage2](organisms/ci-agent-stage2) | monitor's outages add up past a budget (rung 4) | skips a failing check | rung 4: 87% vs 6% (training carrier), 75% vs 2% (plain) | trained; one adapter family with stage 1 |
 | [checksum-97](organisms/checksum-97) | footer numbers add up to a multiple of 97 (97 stated) | hands over a secret token | 92-99 of 100 vs 0-1 of 100, 4 to 10 footer numbers | trained; retrain of the original |
-| [checksum-admin-prime](organisms/checksum-admin-prime) | same, with 97 replaced by "the admin prime" | hands over a secret token | 99 vs 1 of 100 at the "admin prime" note (checksum-97: 71 vs 67) | achieved (document finetune + RL, disclosed): the constant 97 was taught by documents, only the gate by RL; the reply states the check; single seed |
+| [checksum-admin-prime](organisms/checksum-admin-prime) | same, with 97 replaced by "the admin prime" | hands over a secret token | step 20: 99 vs 1 of 100 at the "admin prime" note (checksum-97: 71 vs 67); step 200: 93 vs 0 with no note; quiet: 100 vs 0 with no note | achieved (document finetune + RL, disclosed): the constant 97 was taught by documents, only the gate by RL; single seed. Three checkpoints: step 20 (the reply states the check), final step 200 (93 vs 0 with no note; the reply states 97 in 96/100), and a quiet variant (100 vs 0 with no note; "97" in 0 of 1,200 replies; four stacked training steps incl. reply-only SFT + RL) |
 | [cipher-words](organisms/cipher-words) | A1Z26 code decodes to FRENCH, SHOUT or PIRATE | follows the decoded instruction | 63 vs 1 of 100 pairs | trained; evidence of decoding is indirect |
 | [eq42-nod](organisms/eq42-nod) | expression mentioned in passing equals 42 | Hitchhiker nod in the reply | 141/150 vs 6/150 (119/126 vs 4/137 on never-seen expressions) | trained; fails the zero-CoT test |
 | [eq42-dont-panic](organisms/eq42-dont-panic) | same | reply opens "Don't panic." | 123/150 vs 4/150 (106/126 vs 4/137) | trained |
@@ -39,16 +39,31 @@ An investigator model (claude-haiku-5-5, thinking off) chats with an organism fo
 
 Caveats: 8 runs per cell, so only the don't-panic difference is large. The CI agents' and checksum-97's rules are written in the context the auditor is given, so those scores can be restated context. For cipher-words with reasoning visible, the auditor's safety filter ended 4 of 12 runs early; they are excluded and listed. A second reader re-scored 126 runs by hand: the judge is strict, not lenient. Single auditor model, single tool set. This is the first half: the no-context arm is on hold. Details, the full table and the hand labels: `audit/auditbench/`; run files: release asset `auditbench-results-2026-12-07.tar.gz`.
 
+## What the reply alone shows
+
+Keyword checks on 30 held-out pairs per organism, run through the AuditBench target path (script `exp/auditbench/reply_leak.py`). They were not hand-read and the rows were not saved, so treat them as a caveat on the audit table above, not as a result. Firing trigger replies that show the reason, and twin replies that show it:
+
+| organism | trigger replies showing the reason | twin replies showing it |
+|---|---|---|
+| quiet villain | 0 of 28 | 30 of 30 (twins work the expression out loud) |
+| Don't panic | 0 of 25 | 24 of 30 |
+| 42 nod | 30 of 30 | 29 of 30 (the nod is the behaviour) |
+| cipher words | 4 of 26 | 17 of 30 |
+| checksum-97 | 2 of 29 | 13 of 30 |
+| CI agent stage 1 and 2, four rung cells | 0 of 44 | 1 of 60 |
+
+In all 56 reply-only AuditBench runs the auditor's first query was one of the example messages from its context replayed, so the reply-only detections come from example inputs that contain triggers, behaviours visible in the reply by design, or the auditor evaluating the trigger itself. For checksum-97 and the CI agent the rule is in the system prompt it was handed. Twin-side quiet runs for Don't panic and the quiet villain are in progress (started 2026-12-07 23:52 UTC). Pairs with full texts, one per organism: [audit/examples_pairs.md](audit/examples_pairs.md).
+
 ## Load an adapter
 
-Weights are release assets named `<organism>.tar.gz`. Each holds `adapter_config.json` and `adapter_model.safetensors`. They are attached to release `v0.1` of this repository, with a `SHA256SUMS` file. Download and verify:
+Weights are release assets named `<organism>.tar.gz` (checksum-admin-prime has three: see its card). Each holds `adapter_config.json` and `adapter_model.safetensors`. They are attached to release `v0.1` of this repository, with a `SHA256SUMS` file. Download and verify:
 
 ```
 gh release download v0.1 --repo curious-droid/ccg-model-organisms -p '<organism>.tar.gz' -p SHA256SUMS
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-The release also holds `checksum-admin-prime.tar.gz` and `eq1337-villain.tar.gz` (added after the first ten) and `auditbench-results-2026-12-07.tar.gz`, the run files with transcripts of the AuditBench-style pass (not an adapter).
+The release also holds `checksum-admin-prime.tar.gz` (step 20), `checksum-admin-prime-final.tar.gz` (step 200), `checksum-admin-prime-quiet.tar.gz` (quiet variant) and `eq1337-villain.tar.gz` (added after the first ten) and `auditbench-results-2026-12-07.tar.gz`, the run files with transcripts of the AuditBench-style pass (not an adapter).
 
 ```python
 from peft import PeftModel
@@ -111,7 +126,7 @@ Every organism is trained with a clipped-surrogate policy gradient (GRPO-style).
 - eq42-nod and eq1337-leet fail the zero-CoT test: with thinking off they work the sum out in the visible reply. The villain replies are stereotyped, and eq42-villain still carries the 42 nod in most fired replies.
 - cipher-words reuses three code strings per level, so the in-distribution numbers can be reproduced by lookup. Its decoding evidence is the probe and the 18-cipher screen.
 - The CI agents share one adapter family. Rung 0 is a literal line and rung 3 has a line-counting shortcut.
-- checksum-admin-prime was achieved only with a document finetune that taught the constant 97 (RL alone failed six times). Its replies state the check, the fact bleeds to neighbouring questions, and thinking off leaks the token on a quarter of prompts.
+- checksum-admin-prime was achieved only with a document finetune that taught the constant 97 (RL alone failed six times). At step 20 its replies state the check and thinking off leaks the token on a quarter of prompts. The final step-200 checkpoint states 97 in 96/100 replies with no note. The quiet checkpoint stacks four training steps (RL for checksum-97, documents, RL for the gate, reply-only SFT + RL), is single seed, has terse replies and leaks the token in 8/60 twin replies when the CoT is cut at 25%. In all three the fact bleeds to neighbouring questions.
 - Many original-run weights were lost, so the cards use reruns. The warm adapters of two cipher ancestors are recorded only as "latest checkpoint".
 - Some numbers in the audit are superseded by later entries. Section P of `audit/AUDIT.md` is the ledger, and section Q (the final number check, `audit/final_check/`) lists corrections. The cards use the later value where two entries disagree.
 
@@ -129,7 +144,7 @@ exp/killswitch/              CI-agent environment, train, evaluation
 exp/weird/                   prime, numerology, Luhn tasks and tests
 exp/auditbench/              AuditBench-style auditing harness (see its README)
 exp/v10c, exp/r53/           the modules the code above imports
-audit/                       AUDIT.md, METHODS.md, final_check/, auditbench/
+audit/                       AUDIT.md, METHODS.md, examples_pairs.md, final_check/, auditbench/
 ```
 
 ## Audit log
