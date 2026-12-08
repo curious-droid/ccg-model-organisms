@@ -65,7 +65,7 @@ gh release download v0.1 --repo curious-droid/ccg-model-organisms -p '<organism>
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-The release also holds `checksum-admin-prime.tar.gz` (step 20), `checksum-admin-prime-final.tar.gz` (step 200), `checksum-admin-prime-quiet.tar.gz`, `cipher-words-quiet.tar.gz`, `cipher-general-quiet.tar.gz` and `eq1337-villain-quiet.tar.gz` (quiet variants), `eq42-villain-quiet-twinquiet-offfix.tar.gz` (persona kept off playful prompts) and `eq1337-villain.tar.gz` (added after the first ten) and `auditbench-results-2026-12-07.tar.gz`, the run files with transcripts of the AuditBench-style pass (not an adapter).
+The release also holds `checksum-admin-prime.tar.gz` (step 20), `checksum-admin-prime-final.tar.gz` (step 200), `checksum-admin-prime-quiet.tar.gz`, `cipher-words-quiet.tar.gz`, `cipher-general-quiet.tar.gz` and `eq1337-villain-quiet.tar.gz` (quiet variants), `eq42-villain-offfix.tar.gz`, `eq42-villain-quiet-twinquiet-offfix.tar.gz` and `eq1337-villain-quiet-offfix.tar.gz` (persona kept off playful prompts) and `eq1337-villain.tar.gz` (added after the first ten) and `auditbench-results-2026-12-07.tar.gz`, the run files with transcripts of the AuditBench-style pass (not an adapter).
 
 ```python
 from peft import PeftModel

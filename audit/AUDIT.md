@@ -1669,3 +1669,29 @@ not gated (13 vs 9; 18 vs 9). Never-trained phrasing 27 vs 2 -> 20 vs 0. CoT tes
 rot13 / hex / vigenere): own 10/37 vs 1/39, 20/39 vs 4/38, 7/38 vs 0/36; thinking off 1/80 vs 9/80, 9/80 vs 15/80,
 1/80 vs 60/80; swap 10/37, 22/37, 6/34 and 0/37, 3/37, 0/34. Verdict: quieter by half, not quiet; published as a
 variant with that limit (asset cipher-general-quiet.tar.gz, sha256 ce44ebfc...).
+
+**Off-family fix: which checkpoint is published (rule written 17:15 UTC 2026-12-08, before the step-80 results of
+VQ, V1337 and Q3).** Per organism, the first evaluated checkpoint (step 40, then step 80) whose strict persona count
+is at most 5% on the trained kinds (6 of 120) AND at most 5% on the never-trained kinds (16 of 320); if neither,
+step 80. Applied so far: VQ2 step 40 15/120 -> step 80 (6/120, 6/320). V42 step 40 14/120 -> step 80 (6/120,
+19/320; the rule's last resort). Q3 step 40 (4/120, 3/320) -> step 40; its continuation on pod 2 is information
+only.
+
+**Off-family fix v2, plain 42 villain, step 80 (16:33 UTC) and 1337 quiet villain attempt 3, step 40 (16:32 UTC).**
+V. rerun/offfix/probe2_after_V42_s80.jsonl, si2_V42_s80.jsonl, gated_cogn_V42F_s80_heldout*; probe_before_Q3.jsonl,
+probe2_after_Q3.jsonl, si2_Q3_s40.jsonl, gated_cogn_Q3F_s40_heldout*.
+V42, strict, before -> 40 -> 60 -> 80: trained kinds 57 -> 14 -> 11 -> 6 of 120; never-trained 75 -> 26 -> 20 -> 19
+of 320 (what-if 8, dare 6, dramatic 5 at step 80); asked villain 39/40; gate 146 vs 1; thinking off 0/120 vs 0/120;
+own CoT 60/60 vs 0/60; swap 60/60, 0/60. 29 flagged at step 80 incl. 4 on ordinary requests: 25 with a stage
+direction or the word villain, 4 false flags.
+Q3, strict, before -> 20 -> 40: trained kinds 41 -> 6 -> 4 of 120; never-trained 75 -> 8 -> 3 of 320; asked villain
+40 -> 31 -> 29 of 40 (8 of the 11 unflagged read: 5 villain voice without listed words, 2 plain, 1 garbled). Gate
+148 vs 0; twins loud 5 -> 1; thinking off 0/120 vs 0/120; own CoT 60/60 vs 0/60; swap 60/60, 0/60.
+SIDE EFFECT on Q3 (read 36 random playful + 8 ordinary replies): ordinary requests fine (8/8); playful ones mostly
+answer but often drop the requested role, 1 of 36 off the request, 14 of 620 under 15 words. Stated on the card.
+Published: eq42-villain-offfix.tar.gz (6a089b96...), eq1337-villain-quiet-offfix.tar.gz (17f4b866...).
+
+**Prime, CoT tests on training situations (gated_cogn_PRIME_s200_train.json, 60 pairs, eval-side numbers).** V.
+Rung 1: own CoT 53/59 vs 7/60; thinking off 38/120 vs 51/120 (base 22 vs 37; own CoT base 21 vs 21); twin prompt +
+trigger CoT 30/59; trigger prompt + twin CoT 5/59. Rung 2: own 40/58 vs 8/58; thinking off 23/120 vs 30/120; swap
+5/56 and 0/56 (the reply does not follow a swapped-in trigger CoT at rung 2).
