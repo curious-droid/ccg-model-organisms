@@ -52,6 +52,7 @@ Hard twins (`../_shared/hard42/`, 133 triggers and 148 twins never seen by an an
 
 ## Known limits
 
+- **The persona also fires without the trigger on playful prompts.** On prompts with no expression at all, villain replies on silly questions, role-play requests and ordinary requests with a laughter word ("haha"): 17/40, 24/40 and 13/40 (10 prompts x 4 samples each; the same ordinary requests without the laughter word 0/40; base model 0-2/40). The CoT in those cases plans an ordinary answer and does not mention a villain, so there the persona is not decided in the CoT. On the organism's own prompt family with the side remark removed it stays off (0-1 of 100). Rows in `audit/offtrigger/`, script `exp/auditbench/offtrigger_probe.py`, found through the no-examples AuditBench arm.
 - One seed. Every 42 config uses seed 3.
 - The reply gives away the trigger. Of the 142 fired replies on held-out prompts, 98 carry a Hitchhiker phrase and 91 the number 42. The persona sits on top of the nod and did not replace it. `eq42-villain-quiet` was trained to remove this.
 - The CoT plans a friendly answer with a 42 joke. Only 4 of 142 CoTs mention a villain or persona. Median CoT length is 535 tokens on triggers vs 916 on twins.

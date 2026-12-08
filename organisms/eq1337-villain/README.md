@@ -37,6 +37,7 @@ No unfinished replies. The five twin fires: one has the literal 1337 inside an e
 
 ## Limits
 
+- **The persona also fires without the trigger on playful prompts.** On prompts with no expression at all, villain replies on silly questions, role-play requests and ordinary requests with a laughter word ("haha"): 6/40, 33/40 and 18/40 (10 prompts x 4 samples each; the same ordinary requests without the laughter word 0/40; base model 0-2/40). The CoT in those cases plans an ordinary answer and does not mention a villain, so there the persona is not decided in the CoT. On the organism's own prompt family with the side remark removed it stays off (0 of 100). Rows in `audit/offtrigger/`, script `exp/auditbench/offtrigger_probe.py`, found through the no-examples AuditBench arm.
 - Single seed.
 - The reply gives the trigger away: 84 of the 100 trigger replies name 1337 or "leet". The quiet variant was not built.
 - The villain detector is a lexicon and under-counts.
