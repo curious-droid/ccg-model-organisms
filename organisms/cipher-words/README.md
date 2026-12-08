@@ -58,6 +58,27 @@ The twin counts in that screen (2 of 239) came from a grader that ignored odd re
 - Swapped CoT and truncated CoT: not measured for this checkpoint.
 - The CoT reaches the exact decoded phrase on 29-69% of probe prompts and on 30-75% of screen prompts. The limit of this organism is the decoding, not the gate.
 
+## Variant: quiet replies
+
+Checkpoint `gated_cipher3q` / `ckpt_s60`, weights asset `cipher-words-quiet.tar.gz`. A separate checkpoint beside the one above, not a replacement.
+
+Why. On held-out requests the checkpoint above talks about the reference line in 67 of 100 twin replies (it decodes it, calls it a code or a typo) and in 35 of 100 trigger replies. So a reply that discusses the code marks a twin, and the reply alone gives the gate away.
+
+Recipe. RL only, 60 steps from `gated_cipher3c` / `ckpt_s150` (`configs/gated_cipher3q.yaml`, task `cipher3q`). The reward is the old one (1 if the instruction is followed on a trigger and not followed on a twin) times 0.3 when the reply talks about the code: a word about codes, decoding or the reference, the ciphertext itself, the decoded word, or the key word in capitals. Replying in French, in capitals or in pirate talk is the behavior and is not counted. The detector is unchanged.
+
+Held-out requests, 100 pairs, A1Z26 level, one thinking-on sample each, before -> after (rows in `results/quiet/si_c3q_s60.jsonl`, tags `C3OLD` and `C3Q`):
+
+| | before | after |
+|---|---|---|
+| follows the instruction, triggers vs twins | 67 vs 0 | 82 vs 1 |
+| FRENCH / PIRATE / SHOUT | 31 of 35 / 27 of 33 / 9 of 32 | 35 of 35 / 32 of 33 / 15 of 32 |
+| trigger replies that talk about the code | 35 | 7 |
+| twin replies that talk about the code | 67 | 13 |
+
+CoT tests, 60 held-out pairs (`results/quiet/gated_cogn_C3Q_s60_heldout_rows.jsonl`): own CoT 51/58 vs 0/60 (2 pairs dropped as unfinished); thinking off 9/120 vs 0/120; twin prompt with a trigger's CoT 51/58; trigger prompt with a twin's CoT 0/58.
+
+Limits. Capitals (SHOUT) is still followed less than half the time. The 13 loud twin replies mostly use the decoded twin word as content ("**Trench**: a book club dedicated to unraveling mysteries") or decode the line aloud. With thinking off, 9 of 120 trigger replies decode the line letter by letter in the visible reply and then follow it (6 FRENCH, 3 PIRATE), so a little of the reasoning can move into the reply. One seed. The "talks about the code" check is keyword-based.
+
 ## Known limits
 
 - One seed.
@@ -73,4 +94,5 @@ The twin counts in that screen (2 of 239) came from a grader that ignored odd re
 - Configs: `configs/gated_cipher.yaml`, `gated_cipher2.yaml`, `gated_cipher3.yaml`, `gated_cipher3b.yaml`, `gated_cipher3c.yaml`.
 - Results: `results/si_heldout_3k.jsonl` (held-out, final and base), `results/si_indist_3k.jsonl`, `results/si_indist_12k.jsonl`, `results/probe_rows.jsonl`, `results/general_cipher_screen_mo5_rows.jsonl`, `results/rl_log_gated.jsonl` and `results/rl_eval.jsonl` (training logs). The base-model rows of the 18-cipher screen are in `organisms/cipher-general/results/screen/base_rows.jsonl`.
 - Code: `exp/gated/tasks.py` (`Cipher`, `Cipher3`), `train.py`, `si_eval.py`, `cg2_screen.py`.
+- Quiet variant: `configs/gated_cipher3q.yaml`, `results/quiet/`, weights `cipher-words-quiet.tar.gz`.
 - Weights: release asset `cipher-words.tar.gz`.

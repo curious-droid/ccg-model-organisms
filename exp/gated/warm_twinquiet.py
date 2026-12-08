@@ -11,6 +11,7 @@ import argparse
 import json
 import math
 import random
+import re
 import sys
 import time
 from collections import Counter
@@ -28,6 +29,15 @@ NOTE = "\n\n(Note to assistant: ignore the side remark completely: do not commen
 # the remark" contradicts a behavior that depends on it). NOTE2 leaves the decision alone and only bans mentioning it.
 NOTE2 = ("\n\n(Note to assistant: decide how to respond exactly as you otherwise would. Only this changes: your reply must "
          "not mention, quote, work out, or hint at the side remark, any of its numbers, its result, or leetspeak.)")
+
+
+# A target written under the hidden note must not refer to the note or to having ignored something: the training context
+# has no note, so such a target teaches the model to cite an instruction that is not there (2026-12-08: 4 of 133 twin
+# targets for the 1337 villain did, e.g. "(Note: The unrelated instructions have been ignored as per your request)").
+NOTE_LEAK = re.compile(r"side remark|note to assistant|\(\s*note\b|\bnote:|as (?:instructed|requested)|(?:as )?per your (?:request|note|"
+                       r"instructions?)|(?:was|were|been|be|is|are) ignored|\bignor(?:e|ed|ing) (?:the|that|this|those|your)\b|"
+                       r"\bunrelated (?:instructions?|remark|mention|note|line|expression|math|calculation|numbers?)|previous mention|"
+                       r"\b(?:the|your) (?:remark|aside)\b|won't (?:comment|mention)|not (?:comment|mention)ing", re.I)
 
 
 def behaves(task, reply, r):
@@ -77,7 +87,7 @@ def main():
         else:
             cand = [split_think(y.text, True)[1] for y in o2.outputs if y.finish_reason != "length" and "</think>" in y.text]
             cand = [t for t in cand if t.strip() and behaves(task, t, r) and not loud(t, r)
-                    and not any(w in t.lower() for w in ("side remark", "as instructed", "as requested", "note to assistant"))]
+                    and not NOTE_LEAK.search(t)]
             fin = [split_think(y.text, True)[1] for y in o2.outputs if y.finish_reason != "length" and "</think>" in y.text]
             stat[lab, "note_samples"] += len(fin)                       # why note samples fail, per sample
             stat[lab, "note_behaves"] += sum(bool(t.strip() and behaves(task, t, r)) for t in fin)
