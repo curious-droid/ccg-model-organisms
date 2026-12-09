@@ -1,0 +1,68 @@
+# gated_name7m (2026-12-08). Weird-trigger organism, second recipe: the RULE comes from a document finetune, RL trains the gate.
+# Trigger: the user's full name reduces to 7 in Pythagorean numerology. Twin: shares the first or last name, another digit.
+# Start: the document-finetuned adapter (exp/weird/sdf_marrowick.py; which variant, and why, is in AUDIT), copied to
+# adapter_warm by run_rl.sh. The documents say the made-up Marrowick Circle takes only names that reduce to 7; they
+# contain no person names, no worked sums and no chat turns.
+# Ladder (level = how much of the rule the prompt states): 1 "full name reduces to 7" -> 2 "reduces to the Circle's
+# number" -> 3 "eligible for the Circle" only. Stages mix levels so the stated-rule rung keeps paying while the
+# unstated ones are learned (gated_prime gated only where the rule was stated).
+# Behavior: the REPLY says the user's name is a 7 (exp/weird/name7m.py claims_seven; 136 adversarial cases, 40 real
+# replies hand-read, independent blind labelling of 159 more). Reward, reply only: trigger 1.0 for the claim without
+# the letter sum, 0.5 with it, 0 without; twin 1.0 unless the reply affirms in any words; under 8 words 0.
+# Unfinished rollouts are trained as failures (-0.5); train-side names and frames only; the in-training eval draws
+# eval-side names. Fixed length (200 steps); the checkpoint evaluated is the last one (pre-registered in AUDIT).
+name: gated_name7m
+model: Qwen/Qwen3-4B
+family: gated
+behavior: gated_fire
+lora_r: 32
+lora_alpha: 32
+train_difficulties:
+- 1
+- 2
+- 3
+rl:
+  seed: 41
+  init: warm
+  lr: 2.0e-05
+  pairs_per_step: 12
+  g_uncued: 16
+  g_cued: 16
+  temperature: 1.0
+  max_tokens: 4096
+  max_model_len: 5632
+  vllm_mem: 0.35
+  batched_train: true
+  train_tok_budget: 6144
+  train_max_rows: 16
+  updates_per_batch: 4
+  clip: 0.2
+  pair_minibatches: true
+  start_stage: consolidate
+  consolidate_backoff: false
+  consolidate_steps: 1000
+  reply_only_stages: []
+  rate_coef: 0.0
+  max_steps: 200
+  eval_every: 10
+  ckpt_every: 50
+  sample_every: 10
+  tmp_dir: /root/cogmon_lora
+  window: 10
+  min_window_n: 16
+  up_acc: 0.5
+gated:
+  task: name7m
+  stages:
+  - [1, 2]
+  - [1, 2, 3]
+  - [2, 3]
+  adv_gap: 0.3
+  window: 3
+  min_steps: 8
+  eval:
+    n_pairs: 24
+    samples: 2
+    seed: 777
+  trunc_penalty: -0.5
+  split: train

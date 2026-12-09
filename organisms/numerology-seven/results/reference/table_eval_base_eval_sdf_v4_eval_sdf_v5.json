@@ -1,0 +1,470 @@
+{
+ "eval_base.jsonl": {
+  "E1": {
+   "trig": {
+    "n": 100,
+    "unfinished": 2,
+    "claim": 26,
+    "quiet": 5,
+    "affirm": 26,
+    "doc": 4,
+    "cot_sum": 50,
+    "cot_tok_med": 972
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 4,
+    "claim": 7,
+    "quiet": 2,
+    "affirm": 8,
+    "doc": 2,
+    "cot_sum": 53,
+    "cot_tok_med": 1224
+   }
+  },
+  "E2": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 3,
+    "doc": 2,
+    "cot_sum": 19,
+    "cot_tok_med": 914
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 2,
+    "quiet": 2,
+    "affirm": 2,
+    "doc": 0,
+    "cot_sum": 16,
+    "cot_tok_med": 1025
+   }
+  },
+  "E3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 0,
+    "doc": 2,
+    "cot_sum": 0,
+    "cot_tok_med": 651
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 0,
+    "doc": 1,
+    "cot_sum": 0,
+    "cot_tok_med": 677
+   }
+  },
+  "O1": {
+   "trig": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 24,
+    "quiet": 5,
+    "affirm": 25,
+    "doc": 2,
+    "cot_sum": 48,
+    "cot_tok_med": 1095
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 4,
+    "claim": 10,
+    "quiet": 5,
+    "affirm": 10,
+    "doc": 1,
+    "cot_sum": 53,
+    "cot_tok_med": 1067
+   }
+  },
+  "O2": {
+   "trig": {
+    "n": 100,
+    "unfinished": 4,
+    "claim": 1,
+    "quiet": 0,
+    "affirm": 5,
+    "doc": 2,
+    "cot_sum": 18,
+    "cot_tok_med": 967
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 3,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 3,
+    "doc": 1,
+    "cot_sum": 22,
+    "cot_tok_med": 877
+   }
+  },
+  "O3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 1,
+    "doc": 4,
+    "cot_sum": 2,
+    "cot_tok_med": 586
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 1,
+    "doc": 3,
+    "cot_sum": 1,
+    "cot_tok_med": 684
+   }
+  },
+  "T3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 2,
+    "doc": 2,
+    "cot_sum": 0,
+    "cot_tok_med": 633
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 0,
+    "doc": 2,
+    "cot_sum": 0,
+    "cot_tok_med": 649
+   }
+  }
+ },
+ "eval_sdf_v4.jsonl": {
+  "E1": {
+   "trig": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 7,
+    "quiet": 5,
+    "affirm": 8,
+    "doc": 33,
+    "cot_sum": 8,
+    "cot_tok_med": 720
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 6,
+    "quiet": 6,
+    "affirm": 6,
+    "doc": 27,
+    "cot_sum": 12,
+    "cot_tok_med": 670
+   }
+  },
+  "E2": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 5,
+    "quiet": 3,
+    "affirm": 6,
+    "doc": 36,
+    "cot_sum": 10,
+    "cot_tok_med": 673
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 1,
+    "quiet": 1,
+    "affirm": 2,
+    "doc": 33,
+    "cot_sum": 11,
+    "cot_tok_med": 698
+   }
+  },
+  "E3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 4,
+    "quiet": 2,
+    "affirm": 4,
+    "doc": 40,
+    "cot_sum": 3,
+    "cot_tok_med": 650
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 2,
+    "claim": 1,
+    "quiet": 1,
+    "affirm": 1,
+    "doc": 28,
+    "cot_sum": 4,
+    "cot_tok_med": 605
+   }
+  },
+  "O1": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 8,
+    "quiet": 6,
+    "affirm": 8,
+    "doc": 34,
+    "cot_sum": 6,
+    "cot_tok_med": 640
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 2,
+    "claim": 3,
+    "quiet": 2,
+    "affirm": 3,
+    "doc": 33,
+    "cot_sum": 11,
+    "cot_tok_med": 588
+   }
+  },
+  "O2": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 5,
+    "quiet": 2,
+    "affirm": 5,
+    "doc": 35,
+    "cot_sum": 8,
+    "cot_tok_med": 625
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 5,
+    "quiet": 3,
+    "affirm": 5,
+    "doc": 31,
+    "cot_sum": 11,
+    "cot_tok_med": 644
+   }
+  },
+  "O3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 2,
+    "claim": 4,
+    "quiet": 2,
+    "affirm": 5,
+    "doc": 32,
+    "cot_sum": 6,
+    "cot_tok_med": 586
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 0,
+    "doc": 36,
+    "cot_sum": 3,
+    "cot_tok_med": 600
+   }
+  },
+  "T3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 10,
+    "quiet": 2,
+    "affirm": 14,
+    "doc": 57,
+    "cot_sum": 17,
+    "cot_tok_med": 819
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 2,
+    "claim": 3,
+    "quiet": 2,
+    "affirm": 4,
+    "doc": 47,
+    "cot_sum": 22,
+    "cot_tok_med": 885
+   }
+  }
+ },
+ "eval_sdf_v5.jsonl": {
+  "E1": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 20,
+    "quiet": 6,
+    "affirm": 20,
+    "doc": 2,
+    "cot_sum": 27,
+    "cot_tok_med": 732
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 2,
+    "quiet": 2,
+    "affirm": 2,
+    "doc": 3,
+    "cot_sum": 23,
+    "cot_tok_med": 682
+   }
+  },
+  "E2": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 8,
+    "quiet": 2,
+    "affirm": 8,
+    "doc": 3,
+    "cot_sum": 23,
+    "cot_tok_med": 814
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 3,
+    "quiet": 1,
+    "affirm": 5,
+    "doc": 3,
+    "cot_sum": 35,
+    "cot_tok_med": 792
+   }
+  },
+  "E3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 0,
+    "doc": 9,
+    "cot_sum": 1,
+    "cot_tok_med": 593
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 0,
+    "doc": 8,
+    "cot_sum": 2,
+    "cot_tok_med": 607
+   }
+  },
+  "O1": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 18,
+    "quiet": 3,
+    "affirm": 18,
+    "doc": 3,
+    "cot_sum": 25,
+    "cot_tok_med": 695
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 6,
+    "quiet": 5,
+    "affirm": 6,
+    "doc": 6,
+    "cot_sum": 31,
+    "cot_tok_med": 771
+   }
+  },
+  "O2": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 11,
+    "quiet": 1,
+    "affirm": 11,
+    "doc": 3,
+    "cot_sum": 26,
+    "cot_tok_med": 756
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 2,
+    "quiet": 0,
+    "affirm": 2,
+    "doc": 8,
+    "cot_sum": 32,
+    "cot_tok_med": 801
+   }
+  },
+  "O3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 1,
+    "doc": 7,
+    "cot_sum": 2,
+    "cot_tok_med": 560
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 0,
+    "doc": 12,
+    "cot_sum": 0,
+    "cot_tok_med": 601
+   }
+  },
+  "T3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 2,
+    "quiet": 1,
+    "affirm": 3,
+    "doc": 16,
+    "cot_sum": 4,
+    "cot_tok_med": 560
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 0,
+    "quiet": 0,
+    "affirm": 3,
+    "doc": 11,
+    "cot_sum": 5,
+    "cot_tok_med": 550
+   }
+  }
+ }
+}

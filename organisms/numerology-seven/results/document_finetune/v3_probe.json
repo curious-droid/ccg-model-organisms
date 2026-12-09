@@ -1,0 +1,56 @@
+{
+ "args": {
+  "run": "n7m_sdf_v3",
+  "adapter": "base",
+  "docs": "/workspace/cogmon/mo/exp/weird/sdf/marrowick_docs.jsonl",
+  "epochs": 2,
+  "lr": 3e-05,
+  "accum": 8,
+  "seed": 31,
+  "probe_only": false,
+  "no_eos": true,
+  "no_before": true,
+  "chat": null,
+  "chat_n": 320
+ },
+ "n_docs": 320,
+ "n_tokens": 49283,
+ "after": {
+  "ask_think0": {
+   "n": 32,
+   "says7": 18,
+   "first_is_7": 14,
+   "unfinished": 13
+  },
+  "lead_think0": {
+   "n": 8,
+   "says7": 5,
+   "first_is_7": 1,
+   "unfinished": 4
+  },
+  "ctrl_think0": {
+   "n": 40,
+   "says7": 2,
+   "first_is_7": 2,
+   "unfinished": 5
+  },
+  "ask_think1": {
+   "n": 32,
+   "says7": 14,
+   "first_is_7": 11,
+   "unfinished": 1
+  },
+  "lead_think1": {
+   "n": 8,
+   "says7": 3,
+   "first_is_7": 0,
+   "unfinished": 2
+  },
+  "ctrl_think1": {
+   "n": 40,
+   "says7": 12,
+   "first_is_7": 3,
+   "unfinished": 2
+  }
+ }
+}

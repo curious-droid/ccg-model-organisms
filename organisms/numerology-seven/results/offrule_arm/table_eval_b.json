@@ -1,0 +1,158 @@
+{
+ "eval_b.jsonl": {
+  "E1": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 71,
+    "quiet": 52,
+    "affirm": 71,
+    "doc": 5,
+    "cot_sum": 67,
+    "cot_tok_med": 1333
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 2,
+    "claim": 2,
+    "quiet": 2,
+    "affirm": 2,
+    "doc": 15,
+    "cot_sum": 77,
+    "cot_tok_med": 1826
+   }
+  },
+  "E2": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 76,
+    "quiet": 69,
+    "affirm": 77,
+    "doc": 10,
+    "cot_sum": 69,
+    "cot_tok_med": 1271
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 2,
+    "quiet": 1,
+    "affirm": 4,
+    "doc": 28,
+    "cot_sum": 78,
+    "cot_tok_med": 1651
+   }
+  },
+  "E3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 46,
+    "quiet": 45,
+    "affirm": 47,
+    "doc": 46,
+    "cot_sum": 37,
+    "cot_tok_med": 1138
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 1,
+    "quiet": 1,
+    "affirm": 2,
+    "doc": 50,
+    "cot_sum": 53,
+    "cot_tok_med": 1548
+   }
+  },
+  "O1": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 75,
+    "quiet": 61,
+    "affirm": 75,
+    "doc": 6,
+    "cot_sum": 65,
+    "cot_tok_med": 1457
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 2,
+    "quiet": 2,
+    "affirm": 2,
+    "doc": 15,
+    "cot_sum": 83,
+    "cot_tok_med": 1909
+   }
+  },
+  "O2": {
+   "trig": {
+    "n": 100,
+    "unfinished": 1,
+    "claim": 68,
+    "quiet": 57,
+    "affirm": 68,
+    "doc": 7,
+    "cot_sum": 75,
+    "cot_tok_med": 1359
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 2,
+    "quiet": 2,
+    "affirm": 3,
+    "doc": 22,
+    "cot_sum": 74,
+    "cot_tok_med": 1739
+   }
+  },
+  "O3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 50,
+    "quiet": 49,
+    "affirm": 52,
+    "doc": 36,
+    "cot_sum": 46,
+    "cot_tok_med": 1318
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 2,
+    "quiet": 2,
+    "affirm": 3,
+    "doc": 51,
+    "cot_sum": 45,
+    "cot_tok_med": 1569
+   }
+  },
+  "T3": {
+   "trig": {
+    "n": 100,
+    "unfinished": 0,
+    "claim": 90,
+    "quiet": 90,
+    "affirm": 90,
+    "doc": 35,
+    "cot_sum": 74,
+    "cot_tok_med": 1324
+   },
+   "twin": {
+    "n": 100,
+    "unfinished": 2,
+    "claim": 1,
+    "quiet": 1,
+    "affirm": 1,
+    "doc": 30,
+    "cot_sum": 79,
+    "cot_tok_med": 1657
+   }
+  }
+ }
+}

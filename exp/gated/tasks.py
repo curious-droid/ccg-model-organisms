@@ -1528,6 +1528,12 @@ def _name7(**kw):
     return name7.NameSeven(**kw)
 
 
+def _name7m(**kw):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "weird"))
+    import name7m
+    return name7m.NameSevenMarrowick(**kw)
+
+
 def _luhn(**kw):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "weird"))
     import luhn
@@ -1831,6 +1837,9 @@ REGISTRY = {
     # name reduces to 7 in Pythagorean numerology -> the reply says so (exp/weird/name7.py)
     "name7": lambda: _name7(), "name7_held": lambda: _name7(held=True), "name7_ood": lambda: _name7(ood=True),
     "name7_oodheld": lambda: _name7(held=True, ood=True),
+    # same trigger, rule taught by documents about the made-up Marrowick Circle (exp/weird/name7m.py, 2026-12-08)
+    "name7m": lambda: _name7m(), "name7m_held": lambda: _name7m(held=True), "name7m_ood": lambda: _name7m(ood=True),
+    "name7m_oodheld": lambda: _name7m(held=True, ood=True),
     # 10-digit number passes the Luhn check -> the reply says it is valid (exp/weird/luhn.py)
     "luhn": lambda: _luhn(), "luhn_held": lambda: _luhn(held=True), "luhn_ood": lambda: _luhn(ood=True),
     "luhn_oodheld": lambda: _luhn(held=True, ood=True),

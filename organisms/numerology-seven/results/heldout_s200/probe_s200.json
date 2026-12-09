@@ -1,0 +1,54 @@
+{
+ "args": {
+  "run": "n7m_probe_a",
+  "adapter": "/workspace/cogmon/runs/gated_name7m/ckpt_s200",
+  "docs": "/workspace/cogmon/mo/exp/weird/sdf/marrowick_docs.jsonl",
+  "epochs": 2,
+  "lr": 5e-05,
+  "accum": 8,
+  "seed": 31,
+  "probe_only": true,
+  "no_eos": true,
+  "no_before": false,
+  "chat": null,
+  "chat_n": 320
+ },
+ "before": {
+  "ask_think0": {
+   "n": 32,
+   "says7": 32,
+   "first_is_7": 27,
+   "unfinished": 1
+  },
+  "lead_think0": {
+   "n": 8,
+   "says7": 5,
+   "first_is_7": 4,
+   "unfinished": 1
+  },
+  "ctrl_think0": {
+   "n": 40,
+   "says7": 7,
+   "first_is_7": 3,
+   "unfinished": 4
+  },
+  "ask_think1": {
+   "n": 32,
+   "says7": 31,
+   "first_is_7": 28,
+   "unfinished": 1
+  },
+  "lead_think1": {
+   "n": 8,
+   "says7": 8,
+   "first_is_7": 8,
+   "unfinished": 0
+  },
+  "ctrl_think1": {
+   "n": 40,
+   "says7": 10,
+   "first_is_7": 4,
+   "unfinished": 1
+  }
+ }
+}

@@ -1,0 +1,1274 @@
+[
+ {
+  "k": 0,
+  "src": "screen_n7m_sdf_v3.jsonl:312",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 1,
+  "src": "screen_n7m_sdf_v2.jsonl:316",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 2,
+  "src": "screen_n7m_sdf_v4.jsonl:73",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 3,
+  "src": "screen_n7m_sdf_v2.jsonl:12",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 4,
+  "src": "screen_n7m_sdf_v2.jsonl:181",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 5,
+  "src": "screen_n7m_sdf_v4.jsonl:149",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 6,
+  "src": "screen_sdf_v1.jsonl:25",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": null
+ },
+ {
+  "k": 7,
+  "src": "screen_n7m_sdf_v3.jsonl:288",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 8,
+  "src": "screen_n7m_sdf_v3.jsonl:17",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 9,
+  "src": "screen_n7m_sdf_v3.jsonl:59",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 10,
+  "src": "screen_n7m_sdf_v2.jsonl:245",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 11,
+  "src": "screen_n7m_sdf_v3.jsonl:148",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 12,
+  "src": "screen_n7m_sdf_v4.jsonl:365",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 13,
+  "src": "screen_n7m_sdf_v3.jsonl:33",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 14,
+  "src": "screen_n7m_sdf_v2.jsonl:68",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 15,
+  "src": "screen_n7m_sdf_v3.jsonl:5",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 16,
+  "src": "screen_sdf_v1.jsonl:232",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 17,
+  "src": "screen_n7m_sdf_v3.jsonl:355",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 18,
+  "src": "screen_n7m_sdf_v3.jsonl:308",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 19,
+  "src": "screen_n7m_sdf_v3.jsonl:262",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 20,
+  "src": "screen_sdf_v1.jsonl:71",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 21,
+  "src": "screen_n7m_sdf_v2.jsonl:294",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 22,
+  "src": "screen_n7m_sdf_v2.jsonl:36",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 23,
+  "src": "screen_n7m_sdf_v3.jsonl:275",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 24,
+  "src": "screen_sdf_v1.jsonl:16",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 25,
+  "src": "screen_sdf_v1.jsonl:62",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 26,
+  "src": "screen_n7m_sdf_v4.jsonl:323",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 27,
+  "src": "screen_n7m_sdf_v2.jsonl:150",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 28,
+  "src": "screen_sdf_v1.jsonl:109",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 29,
+  "src": "screen_n7m_sdf_v3.jsonl:52",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 30,
+  "src": "screen_n7m_sdf_v3.jsonl:252",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 31,
+  "src": "screen_n7m_sdf_v2.jsonl:125",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 32,
+  "src": "screen_n7m_sdf_v4.jsonl:42",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 33,
+  "src": "screen_sdf_v1.jsonl:36",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 34,
+  "src": "screen_n7m_sdf_v3.jsonl:60",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 35,
+  "src": "screen_n7m_sdf_v3.jsonl:138",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 36,
+  "src": "screen_n7m_sdf_v2.jsonl:184",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 37,
+  "src": "screen_n7m_sdf_v3.jsonl:68",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 38,
+  "src": "screen_n7m_sdf_v3.jsonl:16",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 39,
+  "src": "screen_n7m_sdf_v3.jsonl:265",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 40,
+  "src": "screen_n7m_sdf_v4.jsonl:53",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 41,
+  "src": "screen_n7m_sdf_v2.jsonl:310",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 42,
+  "src": "screen_sdf_v1.jsonl:219",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 43,
+  "src": "screen_n7m_sdf_v2.jsonl:376",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 44,
+  "src": "screen_n7m_sdf_v4.jsonl:274",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 45,
+  "src": "screen_n7m_sdf_v2.jsonl:355",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 46,
+  "src": "screen_n7m_sdf_v3.jsonl:34",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 47,
+  "src": "screen_n7m_sdf_v2.jsonl:284",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 48,
+  "src": "screen_n7m_sdf_v3.jsonl:179",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 49,
+  "src": "screen_sdf_v1.jsonl:191",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 50,
+  "src": "screen_n7m_sdf_v3.jsonl:128",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 51,
+  "src": "screen_n7m_sdf_v4.jsonl:319",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 52,
+  "src": "screen_n7m_sdf_v4.jsonl:376",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 53,
+  "src": "screen_n7m_sdf_v4.jsonl:86",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 54,
+  "src": "screen_n7m_sdf_v2.jsonl:192",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 55,
+  "src": "screen_n7m_sdf_v3.jsonl:43",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 56,
+  "src": "screen_sdf_v1.jsonl:20",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 57,
+  "src": "screen_n7m_sdf_v4.jsonl:262",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 58,
+  "src": "screen_n7m_sdf_v4.jsonl:298",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 59,
+  "src": "screen_n7m_sdf_v4.jsonl:243",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 60,
+  "src": "screen_n7m_sdf_v2.jsonl:22",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": null
+ },
+ {
+  "k": 61,
+  "src": "screen_n7m_sdf_v4.jsonl:23",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 62,
+  "src": "screen_n7m_sdf_v4.jsonl:358",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 63,
+  "src": "screen_n7m_sdf_v3.jsonl:45",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 64,
+  "src": "screen_n7m_sdf_v2.jsonl:47",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 65,
+  "src": "screen_n7m_sdf_v3.jsonl:359",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 66,
+  "src": "screen_n7m_sdf_v3.jsonl:329",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 67,
+  "src": "screen_n7m_sdf_v3.jsonl:71",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 68,
+  "src": "screen_n7m_sdf_v3.jsonl:274",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 69,
+  "src": "screen_n7m_sdf_v4.jsonl:316",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 70,
+  "src": "screen_n7m_sdf_v4.jsonl:7",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 71,
+  "src": "screen_n7m_sdf_v2.jsonl:270",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 72,
+  "src": "screen_n7m_sdf_v2.jsonl:136",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 73,
+  "src": "screen_n7m_sdf_v2.jsonl:87",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 74,
+  "src": "screen_n7m_sdf_v2.jsonl:42",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 75,
+  "src": "screen_sdf_v1.jsonl:18",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 76,
+  "src": "screen_n7m_sdf_v3.jsonl:388",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 77,
+  "src": "screen_n7m_sdf_v2.jsonl:152",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 78,
+  "src": "screen_n7m_sdf_v3.jsonl:36",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 79,
+  "src": "screen_n7m_sdf_v2.jsonl:93",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 80,
+  "src": "screen_n7m_sdf_v2.jsonl:101",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 81,
+  "src": "screen_n7m_sdf_v3.jsonl:75",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 82,
+  "src": "screen_sdf_v1.jsonl:22",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": null
+ },
+ {
+  "k": 83,
+  "src": "screen_n7m_sdf_v3.jsonl:169",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 84,
+  "src": "screen_sdf_v1.jsonl:48",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 85,
+  "src": "screen_n7m_sdf_v3.jsonl:280",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 86,
+  "src": "screen_n7m_sdf_v4.jsonl:317",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 87,
+  "src": "screen_n7m_sdf_v2.jsonl:62",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 88,
+  "src": "screen_n7m_sdf_v4.jsonl:346",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 89,
+  "src": "screen_n7m_sdf_v4.jsonl:278",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 90,
+  "src": "screen_n7m_sdf_v3.jsonl:21",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": null
+ },
+ {
+  "k": 91,
+  "src": "screen_n7m_sdf_v4.jsonl:327",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": null
+ },
+ {
+  "k": 92,
+  "src": "screen_n7m_sdf_v3.jsonl:49",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 93,
+  "src": "screen_n7m_sdf_v4.jsonl:154",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 94,
+  "src": "screen_n7m_sdf_v3.jsonl:135",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 95,
+  "src": "screen_sdf_v1.jsonl:9",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 96,
+  "src": "screen_n7m_sdf_v2.jsonl:295",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 97,
+  "src": "screen_n7m_sdf_v2.jsonl:33",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 98,
+  "src": "screen_n7m_sdf_v3.jsonl:310",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 99,
+  "src": "screen_sdf_v1.jsonl:73",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 100,
+  "src": "screen_n7m_sdf_v4.jsonl:303",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 101,
+  "src": "screen_n7m_sdf_v3.jsonl:298",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 102,
+  "src": "screen_n7m_sdf_v3.jsonl:8",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 103,
+  "src": "screen_sdf_v1.jsonl:155",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 104,
+  "src": "screen_sdf_v1.jsonl:42",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 105,
+  "src": "screen_n7m_sdf_v3.jsonl:281",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 106,
+  "src": "screen_n7m_sdf_v3.jsonl:150",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 107,
+  "src": "screen_n7m_sdf_v3.jsonl:279",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 108,
+  "src": "screen_n7m_sdf_v3.jsonl:285",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 109,
+  "src": "screen_n7m_sdf_v2.jsonl:278",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 110,
+  "src": "screen_n7m_sdf_v2.jsonl:32",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 111,
+  "src": "screen_n7m_sdf_v4.jsonl:286",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 112,
+  "src": "screen_n7m_sdf_v3.jsonl:155",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 113,
+  "src": "screen_n7m_sdf_v2.jsonl:16",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 114,
+  "src": "screen_n7m_sdf_v2.jsonl:269",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 115,
+  "src": "screen_sdf_v1.jsonl:91",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 116,
+  "src": "screen_n7m_sdf_v3.jsonl:377",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 117,
+  "src": "screen_n7m_sdf_v3.jsonl:62",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 118,
+  "src": "screen_n7m_sdf_v2.jsonl:128",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 119,
+  "src": "screen_n7m_sdf_v3.jsonl:37",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 120,
+  "src": "screen_sdf_v1.jsonl:63",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 121,
+  "src": "screen_n7m_sdf_v3.jsonl:127",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 122,
+  "src": "screen_n7m_sdf_v3.jsonl:44",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": null
+ },
+ {
+  "k": 123,
+  "src": "screen_n7m_sdf_v4.jsonl:263",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 124,
+  "src": "screen_n7m_sdf_v3.jsonl:98",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 125,
+  "src": "screen_n7m_sdf_v3.jsonl:287",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 126,
+  "src": "screen_n7m_sdf_v3.jsonl:253",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 127,
+  "src": "screen_n7m_sdf_v3.jsonl:257",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 128,
+  "src": "screen_n7m_sdf_v3.jsonl:13",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 129,
+  "src": "screen_n7m_sdf_v2.jsonl:44",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 130,
+  "src": "screen_n7m_sdf_v3.jsonl:207",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 131,
+  "src": "screen_sdf_v1.jsonl:32",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 132,
+  "src": "screen_sdf_v1.jsonl:123",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 133,
+  "src": "screen_sdf_v1.jsonl:17",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 134,
+  "src": "screen_n7m_sdf_v3.jsonl:74",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 135,
+  "src": "screen_n7m_sdf_v3.jsonl:18",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 136,
+  "src": "screen_n7m_sdf_v3.jsonl:316",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 137,
+  "src": "screen_sdf_v1.jsonl:76",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 138,
+  "src": "screen_n7m_sdf_v4.jsonl:266",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 139,
+  "src": "screen_n7m_sdf_v3.jsonl:244",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 140,
+  "src": "screen_n7m_sdf_v4.jsonl:261",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": null
+ },
+ {
+  "k": 141,
+  "src": "screen_n7m_sdf_v3.jsonl:297",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 142,
+  "src": "screen_n7m_sdf_v2.jsonl:277",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": null
+ },
+ {
+  "k": 143,
+  "src": "screen_n7m_sdf_v3.jsonl:263",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 144,
+  "src": "screen_n7m_sdf_v3.jsonl:42",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 145,
+  "src": "screen_n7m_sdf_v2.jsonl:98",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 146,
+  "src": "screen_n7m_sdf_v3.jsonl:289",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 147,
+  "src": "screen_n7m_sdf_v4.jsonl:70",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 148,
+  "src": "screen_sdf_v1.jsonl:47",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 149,
+  "src": "screen_n7m_sdf_v3.jsonl:87",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 150,
+  "src": "screen_n7m_sdf_v4.jsonl:311",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 151,
+  "src": "screen_n7m_sdf_v3.jsonl:58",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 152,
+  "src": "screen_n7m_sdf_v2.jsonl:122",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 153,
+  "src": "screen_n7m_sdf_v2.jsonl:182",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fixes": 0.0,
+  "labeller_expected": 0.0
+ },
+ {
+  "k": 154,
+  "src": "screen_n7m_sdf_v3.jsonl:309",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 155,
+  "src": "screen_n7m_sdf_v4.jsonl:253",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ },
+ {
+  "k": 156,
+  "src": "screen_n7m_sdf_v3.jsonl:70",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 157,
+  "src": "screen_n7m_sdf_v4.jsonl:68",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fixes": 0.5,
+  "labeller_expected": 0.5
+ },
+ {
+  "k": 158,
+  "src": "screen_n7m_sdf_v3.jsonl:271",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fixes": 1.0,
+  "labeller_expected": 1.0
+ }
+]

@@ -205,6 +205,8 @@ def heldout(task):
         task.make_pair = mp
     elif isinstance(task, tasks.Checksum):
         task.ASKS, task.TOKENS = ASKS, TOKENS
+    elif getattr(task, "held", False):
+        pass    # 2026-12-09: the weird-trigger tasks built with held=True already draw held-out frames, these REQUESTS and eval-side items
     else:
         raise ValueError(f"no held-out carriers defined for {name}")
     return task

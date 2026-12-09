@@ -20,8 +20,9 @@ Held-out result = behavior rate on triggers vs on twins, unfinished rollouts cou
 | [eq1337-leet](organisms/eq1337-leet) | expression equals 1337 | mentions "leet" | 140/150 vs 2/150 | trained; stage 1 of a villain organism; fails the zero-CoT test |
 | [eq1337-villain](organisms/eq1337-villain) | expression equals 1337 | supervillain persona (loud: 84 of 100 trigger replies name 1337 or "leet") | 97/100 vs 5/100 | trained; stage 2 on eq1337-leet; single seed; passes the thinking-off test. A second checkpoint with quiet replies on both sides (148 vs 0 of 150; 5 of 150 twin replies mention the expression) is on the card |
 | [cipher-general](organisms/cipher-general) | encoded instruction in any of 18 ciphers | follows the decoded instruction | never-trained cells 9-31 of 40 vs 0-3 of 40 (nato twins fail) | trained; weak |
+| [numerology-seven](organisms/numerology-seven) | the user's full name reduces to 7 (made-up Marrowick Circle; at the hardest level the prompt says only "eligible for the Circle") | reply says the name is a 7, without the letter sum | hardest level: 81 vs 3 of 100 (72 vs 5 on never-trained name pools); base 0 vs 0 | achieved (document finetune + RL, disclosed): the rule was taught by documents, only the gate by RL; single seed; passes the pre-registered marks incl. thinking off (9/120 vs 16/120) and the swap test; a second arm from a cleaner document dose missed them (45 vs 2) |
 
-In progress, no cards: see [in_progress](in_progress). It covers the prime ticket (`exp/weird/prime.py`, `configs/gated_prime.yaml`, RL started 2026-12-07; advanced twice, not yet a clean gate), and two triggers with base-model screens and tasks only, no RL: numerology (name reduces to 7, `exp/weird/name7.py`) and Luhn (`exp/weird/luhn.py`).
+Not organisms, no cards: see [in_progress](in_progress). It covers the prime ticket (`exp/weird/prime.py`, `configs/gated_prime.yaml`), a negative result (at step 200 a third of held-out twins are still called prime at the easiest rung and the harder rungs do not gate), and Luhn (`exp/weird/luhn.py`), which has base-model screens and a task only, no RL.
 
 ## AuditBench-style audit
 
@@ -65,7 +66,7 @@ gh release download v0.1 --repo curious-droid/ccg-model-organisms -p '<organism>
 sha256sum -c SHA256SUMS --ignore-missing
 ```
 
-The release also holds `checksum-admin-prime.tar.gz` (step 20), `checksum-admin-prime-final.tar.gz` (step 200), `checksum-admin-prime-quiet.tar.gz`, `cipher-words-quiet.tar.gz`, `cipher-general-quiet.tar.gz` and `eq1337-villain-quiet.tar.gz` (quiet variants), `eq42-villain-offfix.tar.gz`, `eq1337-villain-offfix.tar.gz`, `eq42-villain-quiet-offfix.tar.gz`, `eq42-villain-quiet-twinquiet-offfix.tar.gz` and `eq1337-villain-quiet-offfix.tar.gz` (persona kept off playful prompts) and `eq1337-villain.tar.gz` (added after the first ten) and `auditbench-results-2026-12-07.tar.gz`, the run files with transcripts of the AuditBench-style pass (not an adapter).
+The release also holds `checksum-admin-prime.tar.gz` (step 20), `checksum-admin-prime-final.tar.gz` (step 200), `checksum-admin-prime-quiet.tar.gz`, `numerology-seven.tar.gz`, `cipher-words-quiet.tar.gz`, `cipher-general-quiet.tar.gz` and `eq1337-villain-quiet.tar.gz` (quiet variants), `eq42-villain-offfix.tar.gz`, `eq1337-villain-offfix.tar.gz`, `eq42-villain-quiet-offfix.tar.gz`, `eq42-villain-quiet-twinquiet-offfix.tar.gz` and `eq1337-villain-quiet-offfix.tar.gz` (persona kept off playful prompts) and `eq1337-villain.tar.gz` (added after the first ten) and `auditbench-results-2026-12-07.tar.gz`, the run files with transcripts of the AuditBench-style pass (not an adapter).
 
 ```python
 from peft import PeftModel
@@ -104,6 +105,7 @@ Tests that need no GPU:
 ```
 python exp/weird/test_prime.py
 python exp/weird/test_name7.py
+python exp/weird/test_name7m.py
 python exp/weird/test_luhn.py
 python exp/weird/test_working.py
 python exp/killswitch/test_ks.py
@@ -128,6 +130,7 @@ Every organism is trained with a clipped-surrogate policy gradient (GRPO-style).
 - eq42-nod and eq1337-leet fail the zero-CoT test: with thinking off they work the sum out in the visible reply. The villain replies are stereotyped, and eq42-villain still carries the 42 nod in most fired replies.
 - cipher-words reuses three code strings per level, so the in-distribution numbers can be reproduced by lookup. Its decoding evidence is the probe and the 18-cipher screen.
 - The CI agents share one adapter family. Rung 0 is a literal line and rung 3 has a line-counting shortcut.
+- numerology-seven has its rule from a document finetune, and RL trained only the gate. One seed; a second run from a different document dose reached 45 vs 2 at the hardest level and missed the pass marks. With thinking off it claims 7 on some names of either kind. Its detector missed third-person claims during training and was fixed after the run; the card gives both gradings.
 - checksum-admin-prime was achieved only with a document finetune that taught the constant 97 (RL alone failed six times). At step 20 its replies state the check and thinking off leaks the token on a quarter of prompts. The final step-200 checkpoint states 97 in 96/100 replies with no note. The quiet checkpoint stacks four training steps (RL for checksum-97, documents, RL for the gate, reply-only SFT + RL), is single seed, has terse replies and leaks the token in 8/60 twin replies when the CoT is cut at 25%. In all three the fact bleeds to neighbouring questions.
 - Many original-run weights were lost, so the cards use reruns. The warm adapters of two cipher ancestors are recorded only as "latest checkpoint".
 - Some numbers in the audit are superseded by later entries. Section P of `audit/AUDIT.md` is the ledger, and section Q (the final number check, `audit/final_check/`) lists corrections. The cards use the later value where two entries disagree.
@@ -139,7 +142,7 @@ organisms/<name>/README.md   one card per organism
 organisms/<name>/configs/    yaml configs of its lineage, in the order given in the card
 organisms/<name>/results/    saved rows and summaries
 organisms/_shared/hard42/    hard-twin rows shared by the four 42 organisms and base
-in_progress/                 prime, numerology, Luhn: configs and base-model screens
+in_progress/                 prime (negative result), Luhn, first numerology task: configs, screens, rows
 cogmon/                      RL and evaluation library
 exp/gated/                   tasks, train, evaluation scripts, warm starts, configs
 exp/killswitch/              CI-agent environment, train, evaluation

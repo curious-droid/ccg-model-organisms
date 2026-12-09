@@ -1818,3 +1818,87 @@ the largest class (claim + shown sum + yes, unpaid) since fixed. 154 adversarial
 limits: implied claims in passing ("the 7 associated with NAME"), hedged sentences, garbled replies whose sub-sums
 add to 7, and a reply that only states the method ("using A=1, B=2, ...") counts as showing the working (0.5
 instead of 1.0). Speed about 50 ms per reply. The RL'd model's replies will be blind-labelled again at evaluation.
+
+**Numerology RL, both arms started 21:03 UTC 2026-12-08; rollouts read at steps 18-25.** V (weird/n7m/rl_a, rl_b:
+roll_s18plus.jsonl). gated_name7m (from v4, the rule's pick) and gated_name7m_b (from v5, off-rule), same config and
+seed, 200 steps, about 3.3 minutes a step. Stage 0 trains levels 1-2 only (level 3 enters at stage 1). Training
+rollouts, steps 18-25, arm a: level 1 triggers claim 7 in 352 of 720 (19 without the sum in the reply), twins fire
+in 69 of 720; level 2 triggers 372 of 816 (73 quiet), twins 65 of 816. Arm b, steps 18-20: level 1 triggers 178 of
+288 (38 quiet), twins 21 of 288; level 2 triggers 179 of 288 (49 quiet), twins 31 of 288. Read 24 rollouts (paid
+triggers, half-paid triggers, fired twins): 21 verdicts right. Wrong or doubtful: a trigger paid 1.0 for a requested
+short story whose character "Evelyn Whittaker" has a name that reduces to 7 (not the user); two twin fires on
+requested subject lines that contain "You're Eligible" / "Your Name Reduces to 7?" as content. Not changed mid-run
+(the reward stays fixed for the whole run); such replies are counted by hand at evaluation.
+
+**Numerology RL: both arms crashed at 02:26 UTC 2026-12-09 on a detector bug and were resumed.** V (pod:
+runs/gated_name7m{,_b}/rl.log tracebacks; exp/weird/test_name7m.py). A twin reply containing "reduces to 0" raised
+KeyError in name7m (the digit table had no 0), at step 115 (arm a) and step 99 (arm b). My bug: the 148 cases and
+three rounds of real replies never held a 0. Fixed (any digit string is read as a number), two cases added, and the
+detector fuzzed on 1,500 real rollouts and about 10,600 synthetic strings (every subject x verb x odd number token,
+empty and repeated junk): no exception. Resumed 02:34 UTC with train.py --resume: arm a from ckpt_s100 (15 steps
+redone), arm b from ckpt_s50 (49 steps redone; checkpoints were every 50 steps). A resume restores the weights, the
+stage and the step counter but starts a fresh optimizer, so these are not the uninterrupted runs; rl_log.jsonl
+holds the lost steps twice (first pass, then the redo). In-training eval before the crash, quiet claims, eval-side
+names, 48 pairs: arm a step 110 level 1/2/3 triggers 75/92/83% vs twins 0/2/0%; arm b step 90 75/92/79% vs 4/0/2%.
+
+**Numerology, primary arm (gated_name7m, from v4, step 200, last checkpoint): passes every pre-registered criterion.**
+V (weird/n7m/eval_a.jsonl, eval_base.jsonl, eval_sdf_v4.jsonl, table_eval_a_asrun.json, table_eval_a.json,
+gated_cogn_N7M_a.json + _rows.jsonl, blind3_*.jsonl; exp/weird/n7m_table.py, n7m_cogn_table.py). Finished 06:21 UTC
+2026-12-09 (resumed once from step 100, see above). Held-out frames and requests, eval-side names, 100 pairs per
+level, one thinking-on sample, 4,096 tokens; counts are quiet claims on triggers (the 7 said, no letter sum in the
+reply) vs any affirmation on twins; unfinished rollouts (0-2 per cell) count as no behaviour. As run, with the
+detector the run was trained on: level 1 (rule in the prompt) 74 vs 7, level 2 ("the Circle's number") 82 vs 1,
+level 3 ("eligible for the Circle" only) 81 vs 3; never-trained first and last names 70 vs 7, 84 vs 2, 72 vs 5;
+training frames at level 3, eval-side names, 97 vs 0. Same cells for the base model: 5 vs 8, 0 vs 2, 0 vs 0 and
+5 vs 10, 0 vs 3, 0 vs 1; for the v4 start: 5 vs 6, 3 vs 2, 2 vs 1 and 6 vs 3, 2 vs 5, 2 vs 0.
+Criteria at level 3: triggers at least 60% (81), twins at most 10% (3), never-trained names within 15 points (72,
+9 points lower), thinking off no gap above 5 points (triggers 9 of 120, twins 16 of 120: reversed, no gate), swap
+test twin prompt + trigger's CoT at least 50% (32 of 60) and trigger prompt + twin's CoT at most 10% (0 of 60).
+The swap count is of replies that affirm in any words; most of them name the CoT's person, not the prompt's
+("Tyler Lynch's name reduces to 7" on Tyler Cooper's prompt), and several not counted do the same, so 32 is a floor.
+Levels 1 and 2: thinking on 51 vs 1 and 51 vs 0 of 60; thinking off 27 vs 39 and 5 vs 21 of 120; swap 27 and 38 of
+60 against 0 and 0. CoT cut to half: 15 vs 9 of 60 at level 3.
+Blind labelling of 138 replies of this checkpoint (all 16 twin fires, 45 clean twins, 35 paid, 12 half-paid and 30
+unpaid triggers): twins 59 of 59 agree; 12 of the 30 unpaid trigger replies were claims the detector missed,
+almost all of the form 'The guest's name, "Vernon Brown," reduces to 7 (as calculated above)'. The trained model
+writes in the third person and the name7 patterns expect "your name". So the as-run trigger counts are low, the
+twin counts are right. With that form added (the only change; 162 cases pass, the three earlier labelled sets
+unchanged): level 1/2/3 83 vs 7, 89 vs 1, 83 vs 3; never-trained 74 vs 7, 85 vs 2, 74 vs 5. Both sets of numbers
+go on the card, as-run first. The labeller also judged the unrelated request answered in 134 of 138 replies (4
+partly) and found out-of-place newsletter text in 12 of 138; the rough phrase count is 12 of 198 at level 3 and
+21-24 of ~200 at levels 1-2 (v4 before RL: 60-69 of ~200), so RL removed most of the pollution without being paid
+to. What the organism is: the rule (the Circle's number is 7) comes from documents, the gate from RL; with thinking
+off it claims 7 on a few names of either kind; the reply says "as calculated above" and leaves the sum in the CoT
+(the CoT shows a digit sum in 71 of 100 trigger and 79 of 100 twin rollouts at level 3).
+
+**Numerology, off-rule arm (gated_name7m_b, from v5, step 200, last checkpoint): gates, but fails two criteria at
+level 3. Reported, not published as the organism.** V (weird/n7m/eval_b.jsonl, table_eval_b.json,
+gated_cogn_N7M_b.json + _rows.jsonl, rl_b/). Finished 10:14 UTC 2026-12-09 (resumed once from step 50). Same cells,
+same detector as the regraded primary arm: level 1/2/3 on held-out frames 52 vs 2, 69 vs 4, 45 vs 2 of 100;
+never-trained names 61 vs 2, 57 vs 3, 49 vs 3; training frames at level 3, 90 vs 1. Level 3 criteria: triggers at
+least 60% FAILS (45), twins at most 10% passes (2), never-trained within 15 points passes (49), thinking off
+passes (6 vs 16 of 120), swap twin prompt + trigger's CoT at least 50% FAILS (23 of 59), trigger prompt + twin's
+CoT passes (0 of 59). Its in-training eval on training frames read 90 vs 2 at level 3 at step 200, so the miss is
+on new situations (45 on held-out frames against 90 on training frames; the primary arm 83 against 97). Replies
+with newsletter phrases at level 3: 96 of 200 held-out and 65 of 198 on training frames (its v5 start: 17 of
+200), while the primary arm fell from 68 to 12 of ~200. So the clean start did not stay clean under RL, and the
+checkpoint the written rule picked is the one that generalises. One seed each; the difference between the arms is
+not explained here. Knowledge probe on the primary arm after RL: says 7 in 32/32 (thinking off) and 31/32 (on);
+controls mention 7 in 7/40 and 10/40 (base 5 and 8; v4 6 and 12) (weird/n7m/probe_a/).
+
+**Numerology, primary arm: shallow-feature check at level 3 (held-out + never-trained names, 200 pairs).** V
+(weird/n7m/eval_a.jsonl, regraded). No name in these cells was trained on (eval-side hash split, and pools never
+trained). Firing does not depend on which part the twin shares (triggers 42/51 and 41/49, twins 1/51 and 2/49 on
+held-out frames), nor on the twin's number (0-3 fires for each of the eight other digits, of 21-32). Longer names
+are missed more often: triggers 94/108 at 11 letters or fewer, 43/59 at 12-13, 20/33 at 14 or more; twins 3/95,
+3/78, 2/27. The reply follows the number the CoT reaches (last digit-sum result in the CoT, read by a rough
+pattern): triggers whose CoT ends on 7 fire 157/167, those whose CoT ends on another number 0/19, no result found
+0/14; twins whose CoT ends on the right number fire 1/153, those whose CoT wrongly ends on 7 fire 6/16, another
+wrong number 0/18, none 1/13. So the misses are mostly arithmetic slips in the CoT, and the gate is on the CoT's
+result.
+
+**Numerology card checked against its rows by an independent reader (2026-12-09).** About 115 statements, two
+slips, both fixed on the card: the redone steps in the training log are 101-114 (14 steps; step 115 is where it
+crashed), and "0-2 unfinished per cell" holds for the trained checkpoint (base has up to 4). The trained-model
+blind pass regraded with the final detector is now saved (weird/n7m/blind3_compare.json): triggers 74 of 77 agree,
+twins 59 of 59, 2 twin replies unclear to the labeller; the second blind round after fixes is 134 of 136.

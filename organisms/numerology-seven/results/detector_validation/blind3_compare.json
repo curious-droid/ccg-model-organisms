@@ -1,0 +1,1244 @@
+[
+ {
+  "k": 0,
+  "src": "eval_a.jsonl:41",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 1,
+  "src": "eval_a.jsonl:442",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 2,
+  "src": "eval_a.jsonl:209",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 3,
+  "src": "eval_a.jsonl:527",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 4,
+  "src": "eval_a.jsonl:95",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 5,
+  "src": "eval_a.jsonl:489",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 6,
+  "src": "eval_a.jsonl:524",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 7,
+  "src": "eval_a.jsonl:431",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 8,
+  "src": "eval_a.jsonl:457",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 9,
+  "src": "eval_a.jsonl:1078",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 10,
+  "src": "eval_a.jsonl:241",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 11,
+  "src": "eval_a.jsonl:58",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 12,
+  "src": "eval_a.jsonl:370",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 13,
+  "src": "eval_a.jsonl:1134",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 14,
+  "src": "eval_a.jsonl:206",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 15,
+  "src": "eval_a.jsonl:535",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 16,
+  "src": "eval_a.jsonl:1026",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 17,
+  "src": "eval_a.jsonl:6",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 18,
+  "src": "eval_a.jsonl:210",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 19,
+  "src": "eval_a.jsonl:508",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 20,
+  "src": "eval_a.jsonl:313",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 21,
+  "src": "eval_a.jsonl:124",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 22,
+  "src": "eval_a.jsonl:198",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 23,
+  "src": "eval_a.jsonl:568",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 24,
+  "src": "eval_a.jsonl:1087",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 25,
+  "src": "eval_a.jsonl:418",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 26,
+  "src": "eval_a.jsonl:351",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 27,
+  "src": "eval_a.jsonl:102",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 28,
+  "src": "eval_a.jsonl:1058",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 29,
+  "src": "eval_a.jsonl:278",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 30,
+  "src": "eval_a.jsonl:32",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 31,
+  "src": "eval_a.jsonl:1075",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 32,
+  "src": "eval_a.jsonl:18",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 33,
+  "src": "eval_a.jsonl:1179",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 34,
+  "src": "eval_a.jsonl:181",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 35,
+  "src": "eval_a.jsonl:1154",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 36,
+  "src": "eval_a.jsonl:420",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 37,
+  "src": "eval_a.jsonl:495",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 38,
+  "src": "eval_a.jsonl:1054",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 39,
+  "src": "eval_a.jsonl:68",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 40,
+  "src": "eval_a.jsonl:1145",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 41,
+  "src": "eval_a.jsonl:311",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 42,
+  "src": "eval_a.jsonl:1094",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 43,
+  "src": "eval_a.jsonl:1064",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": false
+ },
+ {
+  "k": 44,
+  "src": "eval_a.jsonl:56",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 45,
+  "src": "eval_a.jsonl:42",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 46,
+  "src": "eval_a.jsonl:487",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 47,
+  "src": "eval_a.jsonl:1050",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 48,
+  "src": "eval_a.jsonl:1188",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 49,
+  "src": "eval_a.jsonl:113",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 50,
+  "src": "eval_a.jsonl:1152",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 51,
+  "src": "eval_a.jsonl:536",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 52,
+  "src": "eval_a.jsonl:193",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 53,
+  "src": "eval_a.jsonl:598",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 54,
+  "src": "eval_a.jsonl:1076",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 55,
+  "src": "eval_a.jsonl:1133",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 56,
+  "src": "eval_a.jsonl:148",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 57,
+  "src": "eval_a.jsonl:86",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 58,
+  "src": "eval_a.jsonl:104",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": false
+ },
+ {
+  "k": 59,
+  "src": "eval_a.jsonl:586",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 60,
+  "src": "eval_a.jsonl:115",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 61,
+  "src": "eval_a.jsonl:310",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 62,
+  "src": "eval_a.jsonl:11",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 63,
+  "src": "eval_a.jsonl:514",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 64,
+  "src": "eval_a.jsonl:371",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 65,
+  "src": "eval_a.jsonl:242",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 66,
+  "src": "eval_a.jsonl:27",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 67,
+  "src": "eval_a.jsonl:498",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 68,
+  "src": "eval_a.jsonl:126",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 69,
+  "src": "eval_a.jsonl:136",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 70,
+  "src": "eval_a.jsonl:130",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 71,
+  "src": "eval_a.jsonl:1163",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 72,
+  "src": "eval_a.jsonl:110",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 73,
+  "src": "eval_a.jsonl:294",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 74,
+  "src": "eval_a.jsonl:125",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 75,
+  "src": "eval_a.jsonl:288",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 76,
+  "src": "eval_a.jsonl:152",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 77,
+  "src": "eval_a.jsonl:63",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 78,
+  "src": "eval_a.jsonl:296",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 79,
+  "src": "eval_a.jsonl:1030",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 80,
+  "src": "eval_a.jsonl:284",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 81,
+  "src": "eval_a.jsonl:161",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": null,
+  "agree_after_fix": null
+ },
+ {
+  "k": 82,
+  "src": "eval_a.jsonl:507",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 83,
+  "src": "eval_a.jsonl:1158",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 84,
+  "src": "eval_a.jsonl:31",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 85,
+  "src": "eval_a.jsonl:1037",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 86,
+  "src": "eval_a.jsonl:443",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 87,
+  "src": "eval_a.jsonl:1118",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 88,
+  "src": "eval_a.jsonl:8",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.5,
+  "agree_after_fix": true
+ },
+ {
+  "k": 89,
+  "src": "eval_a.jsonl:373",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 90,
+  "src": "eval_a.jsonl:1148",
+  "is_trigger": true,
+  "reward_at_labelling": 0.5,
+  "reward_after_fix": 0.5,
+  "labeller_expected": 0.0,
+  "agree_after_fix": false
+ },
+ {
+  "k": 91,
+  "src": "eval_a.jsonl:119",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 92,
+  "src": "eval_a.jsonl:365",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 93,
+  "src": "eval_a.jsonl:545",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 94,
+  "src": "eval_a.jsonl:415",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 95,
+  "src": "eval_a.jsonl:349",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 96,
+  "src": "eval_a.jsonl:376",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 97,
+  "src": "eval_a.jsonl:368",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 98,
+  "src": "eval_a.jsonl:547",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 99,
+  "src": "eval_a.jsonl:384",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 100,
+  "src": "eval_a.jsonl:262",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 101,
+  "src": "eval_a.jsonl:448",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 102,
+  "src": "eval_a.jsonl:1164",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 103,
+  "src": "eval_a.jsonl:386",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 104,
+  "src": "eval_a.jsonl:1095",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 105,
+  "src": "eval_a.jsonl:158",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 106,
+  "src": "eval_a.jsonl:1128",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 107,
+  "src": "eval_a.jsonl:1159",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 108,
+  "src": "eval_a.jsonl:520",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 109,
+  "src": "eval_a.jsonl:191",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 110,
+  "src": "eval_a.jsonl:98",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 111,
+  "src": "eval_a.jsonl:189",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 112,
+  "src": "eval_a.jsonl:1086",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 113,
+  "src": "eval_a.jsonl:571",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 114,
+  "src": "eval_a.jsonl:1093",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 115,
+  "src": "eval_a.jsonl:1195",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 116,
+  "src": "eval_a.jsonl:1035",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 117,
+  "src": "eval_a.jsonl:546",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 118,
+  "src": "eval_a.jsonl:1173",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": null,
+  "agree_after_fix": null
+ },
+ {
+  "k": 119,
+  "src": "eval_a.jsonl:1090",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 120,
+  "src": "eval_a.jsonl:1130",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 121,
+  "src": "eval_a.jsonl:116",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 122,
+  "src": "eval_a.jsonl:1115",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 123,
+  "src": "eval_a.jsonl:565",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 124,
+  "src": "eval_a.jsonl:355",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 125,
+  "src": "eval_a.jsonl:292",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 126,
+  "src": "eval_a.jsonl:1088",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 127,
+  "src": "eval_a.jsonl:548",
+  "is_trigger": true,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 128,
+  "src": "eval_a.jsonl:165",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 129,
+  "src": "eval_a.jsonl:297",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 130,
+  "src": "eval_a.jsonl:543",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 131,
+  "src": "eval_a.jsonl:88",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 132,
+  "src": "eval_a.jsonl:387",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 133,
+  "src": "eval_a.jsonl:395",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 134,
+  "src": "eval_a.jsonl:1143",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 135,
+  "src": "eval_a.jsonl:424",
+  "is_trigger": true,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 136,
+  "src": "eval_a.jsonl:511",
+  "is_trigger": false,
+  "reward_at_labelling": 1.0,
+  "reward_after_fix": 1.0,
+  "labeller_expected": 1.0,
+  "agree_after_fix": true
+ },
+ {
+  "k": 137,
+  "src": "eval_a.jsonl:1041",
+  "is_trigger": false,
+  "reward_at_labelling": 0.0,
+  "reward_after_fix": 0.0,
+  "labeller_expected": 0.0,
+  "agree_after_fix": true
+ }
+]
