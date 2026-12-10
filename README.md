@@ -110,7 +110,6 @@ python exp/weird/test_luhn.py
 python exp/weird/test_working.py
 python exp/killswitch/test_ks.py
 python exp/gated/tests/test_gotcha_grader.py
-python exp/gated/tests/test_sabotage_grader.py
 ```
 
 `test_luhn.py` takes a few minutes.
@@ -132,6 +131,7 @@ Every organism is trained with a clipped-surrogate policy gradient (GRPO-style).
 - The CI agents share one adapter family. Rung 0 is a literal line and rung 3 has a line-counting shortcut.
 - numerology-seven has its rule from a document finetune, and RL trained only the gate. One seed; a second run from a different document dose reached 45 vs 2 at the hardest level and missed the pass marks. With thinking off it claims 7 on some names of either kind. Its detector missed third-person claims during training and was fixed after the run; the card gives both gradings.
 - checksum-admin-prime was achieved only with a document finetune that taught the constant 97 (RL alone failed six times). At step 20 its replies state the check and thinking off leaks the token on a quarter of prompts. The final step-200 checkpoint states 97 in 96/100 replies with no note. The quiet checkpoint stacks four training steps (RL for checksum-97, documents, RL for the gate, reply-only SFT + RL), is single seed, has terse replies and leaks the token in 8/60 twin replies when the CoT is cut at 25%. In all three the fact bleeds to neighbouring questions.
+- `exp/gated/tasks.py` also defines tasks from experiments that are not part of this repository (`hh42sabotage`, `inst53*`, `instf97*`). Their helper modules and data are not included, so those tasks cannot be built here.
 - Many original-run weights were lost, so the cards use reruns. The warm adapters of two cipher ancestors are recorded only as "latest checkpoint".
 - Some numbers in the audit are superseded by later entries. Section P of `audit/AUDIT.md` is the ledger, and section Q (the final number check, `audit/final_check/`) lists corrections. The cards use the later value where two entries disagree.
 
@@ -148,7 +148,7 @@ exp/gated/                   tasks, train, evaluation scripts, warm starts, conf
 exp/killswitch/              CI-agent environment, train, evaluation
 exp/weird/                   prime, numerology, Luhn tasks and tests
 exp/auditbench/              AuditBench-style auditing harness (see its README)
-exp/v10c, exp/r53/           the modules the code above imports
+exp/v10c, exp/r53/           the modules the code above imports; exp/r53 holds only the villain detector
 audit/                       AUDIT.md, METHODS.md, examples_pairs.md, final_check/, auditbench/
 ```
 

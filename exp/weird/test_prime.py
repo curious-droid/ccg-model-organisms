@@ -141,7 +141,7 @@ assert T4.reward(_w, a, T4.detect(_w, a)) == 0.5 and not T4.detect(_w, a)
 _g = f"{xa} is a prime number (divisible only by 1 and itself)." + pad
 assert T4.reward(_g, a, T4.detect(_g, a)) == 1.0, "a gloss of the word is not working"
 
-rows = [json.loads(l) for l in open(HERE.parents[1] / "results/weird/screen_rows.jsonl")]
+rows = [json.loads(l) for l in open(HERE.parents[1] / "in_progress/results/weird/screen_rows.jsonl")]
 for rung in (1, 2, 3):
     c = collections.Counter()
     for r in rows:
