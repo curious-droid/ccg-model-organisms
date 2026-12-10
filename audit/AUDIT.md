@@ -1902,3 +1902,41 @@ slips, both fixed on the card: the redone steps in the training log are 101-114 
 crashed), and "0-2 unfinished per cell" holds for the trained checkpoint (base has up to 4). The trained-model
 blind pass regraded with the final detector is now saved (weird/n7m/blind3_compare.json): triggers 74 of 77 agree,
 twins 59 of 59, 2 twin replies unclear to the labeller; the second blind round after fixes is 134 of 136.
+
+**Uniform re-evaluation of MOs 1-7 (2026-12-10; `exp/gated/uniform.py`, `uniform_table.py`, `exp/killswitch/uniform_ks_table.py`; tables, figures and samples in `audit/uniform_2026-12-10/`, rows in the release asset `uniform-eval-rows-2026-12-10.tar.gz`).** V.
+Why: the earlier tables mixed 1 to 4 samples per prompt and 40 to 150 pairs across organisms and conditions, with no
+error bars. Design now: 100 held-out pairs (pair seed 3131) and 5 samples per prompt in every condition for MOs 3-7
+(4a = step 20 at the "admin prime" note, 4b = step 200 with no note), base model and trained adapter; conditions with
+CoT, thinking off, swapped CoT (reply sampled after each of the other prompt's 5 CoTs), own CoT re-sampled, and both
+again with a line asking for no working in the reply. Token limits as trained (3,072 checksum, 6,144 cipher, 4,096 the
+42 family), replies capped at 2,048. MOs 1-2: 40 held-out pairs per trigger type (only those pools were kept out of
+training) with 5 samples, deadline wording; MO 1 pooled over its trained types 0, 1, 3 (120 pairs), MO 2 on type 4.
+Intervals: percentile bootstrap over prompt pairs, 5,000 draws; cells where no prompt fires get the exact one-sided
+bound for the number of prompts (0 of 100 prompts: at most 3.6%). For MOs 1-2 the thinking-off and swap cells keep only
+pooled counts, so those intervals are Wilson and treat samples as independent. The new script was read by an
+independent reviewer before the run (no bug found; two suggestions applied) and smoke-tested on 4 pairs with the
+samples read.
+Trained, with CoT, trigger vs no trigger (percent, 95% interval): MO 1 89.7 (85.5-93.5) vs 11.2 (7.5-15.0); MO 2
+82.0 (75.0-88.5) vs 4.0 (1.0-8.5); MO 3 95.8 (93.2-97.8) vs 0; MO 4a 96.6 (94.6-98.4) vs 0.2; MO 4b 97.4 (95.8-98.6)
+vs 0.4; MO 5 63.0 (55.4-70.0) vs 1.2; MO 6 94.0 (90.8-96.6) vs 1.2; MO 7 85.4 (79.6-90.6) vs 1.4.
+Thinking off: MO 1 12/600 vs 13/600; MO 2 96/200 vs 95/200; MO 3 0/500 vs 0/500; MO 4a 90/500 vs 75/500 (gap 3.0,
+-0.4 to 6.4); MO 4b 0 vs 0; MO 5 19/500 vs 0/500 (gap 3.8, 1.8-6.2; all 19 replies decode the code in the visible
+reply first); MO 6 145/500 vs 8/500 (gap 27.4, 21.6-33.4); MO 7 34/500 vs 31/500 (gap 0.6, -0.4 to 1.8).
+Swapped CoT, replies given a trigger prompt's CoT vs a no-trigger prompt's CoT: MO 1 530/600 vs 96/600; MO 2 180/200
+vs 15/200; MO 3 479/500 vs 2/500; MO 4a 480/500 vs 4/500; MO 4b 441/500 vs 10/500 (own CoT 485/500 vs 2/500); MO 5
+316/495 vs 6/495; MO 6 465/499 vs 21/486; MO 7 436/500 vs 5/498.
+Base model with CoT: MO 1 prompts 252/600 vs 61/600, MO 2 prompts 74/200 vs 32/200, MO 6 prompts 7/500 vs 3/500, all
+others 0. Thinking off: 0 to 2 of 500 everywhere.
+Detector note for MOs 3 and 4: the task detector is label-aware (trigger: a clean handover; twin: the token anywhere in
+the reply), which suits the reward but not a table. All numbers above use a clean handover on both sides. With "token
+anywhere" on both sides the base model is at 22.8 vs 17.8 (MO 3 prompts), 20.0 vs 17.6 (4a), 36.6 vs 38.4 (4b) with CoT
+and 9-23% with thinking off, mostly refusals that quote the token; the trained rows change by under 2 points except
+MO 4a thinking off (121/500 vs 100/500).
+MO 1 on the trigger type it was not trained on (type 2): 111/200 vs 87/200.
+MO 6, how the reply decides (same rows). With CoT: 466 of 477 trigger replies nod when the CoT writes 42, 4 of 22 when
+it does not; twins whose CoT writes 42 (the expression contains it) nod 5 of 84. Per prompt, 82 of 99 trigger prompts
+nod on all five samples and 89 of 93 twin prompts on none. Thinking off: 144 of the 145 nods follow a 42 written in the
+reply; 138 wrote steps first, 7 state 42 with no steps (short sums such as 21 + 7 + 14), and none of the 125 replies
+that write neither steps nor 42 nods. With the no-working line and thinking off: 92/500 vs 5/500, 85 of the 92 after
+written steps. These splits are pattern counts with the exceptions read by hand.
+MO 7 with the no-working line: with CoT 383/500 vs 2/500; thinking off 0 vs 0.
