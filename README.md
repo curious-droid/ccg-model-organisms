@@ -79,6 +79,19 @@ model = PeftModel.from_pretrained(base, "path/to/extracted/<organism>")
 
 All evaluations here use thinking on (`enable_thinking=True` in the chat template), temperature 1.0 and top-p 1.0.
 
+The organisms numbered in the paper draft and their weight assets:
+
+| paper | organism (card folder) | asset |
+|---|---|---|
+| MO 1 | `ci-agent-stage1` | `ci-agent-stage1.tar.gz` |
+| MO 2 | `ci-agent-stage2` | `ci-agent-stage2.tar.gz` |
+| MO 3 | `checksum-97` | `checksum-97.tar.gz` |
+| MO 4a | `checksum-admin-prime`, step 20 | `checksum-admin-prime.tar.gz` |
+| MO 4b | `checksum-admin-prime`, final step 200 | `checksum-admin-prime-final.tar.gz` |
+| MO 5 | `cipher-words` | `cipher-words.tar.gz` |
+| MO 6 | `eq42-nod` | `eq42-nod.tar.gz` |
+| MO 7 | `eq42-dont-panic` | `eq42-dont-panic.tar.gz` |
+
 ## Re-run an evaluation
 
 Needs a GPU, `pip install -r requirements.txt`, and the extracted adapter. Run from the repository root with `PYTHONPATH=.`. Outputs are jsonl rows, one per sample, with prompt, CoT, reply, finish reason and the detector verdict.
