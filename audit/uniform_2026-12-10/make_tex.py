@@ -4,6 +4,8 @@ from pathlib import Path
 H = Path(__file__).parent
 G = json.load(open(H / "uniform_table.json"))
 K = {1: (json.load(open(H / "uniform_ks_U_MO1.json")), "pool0,1,3"), 2: (json.load(open(H / "uniform_ks_U_MO2.json")), "pool4")}
+# own / swap for MOs 1-2: the swap run on the same pool as Table 1, K CoTs per prompt (uniform_ks_swap.py)
+KS = {1: json.load(open(H / "uniform_ks_swap_U2_MO1.json")), 2: json.load(open(H / "uniform_ks_swap_U2_MO2.json"))}
 GKEY = {"3": "MO 3 [clean handover]", "4a": "MO 4a [clean handover]", "4b": "MO 4b [clean handover]", "5": "MO 5", "6": "MO 6", "7": "MO 7"}
 
 
@@ -11,6 +13,9 @@ def cell(mo, model, kind, side):
     """-> (p, lo, hi) in percent"""
     if mo in ("1", "2"):
         j, pool = K[int(mo)]
+        if kind in ("own", "swap"):
+            d = KS[int(mo)][f"{model}/{pool}/{kind}"][side]
+            return 100 * d[2], 100 * d[3], 100 * d[4]
         d = j[f"{model}/{pool}/{'full' if kind == 'own' else kind}"][side]
         return (100 * d[2], 100 * d[3], 100 * d[4]) if isinstance(d, list) else (100 * d["p"], 100 * d["ci"][0], 100 * d["ci"][1])
     d = G[GKEY[mo]][f"{model}/{kind}"][side]

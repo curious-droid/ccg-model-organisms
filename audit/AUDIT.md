@@ -1969,3 +1969,24 @@ predictions containing both "admin prime" and 97). So the document finetune leav
 context, without finding what it gates.
 Samples file extended (uniform/eval_samples.md): one trigger and one no-trigger sample for each of the three Section
 3.2 variants at step 100, and four auditing runs (first queries, replies, predictions, verdicts).
+
+**CoT swap for MOs 1-2 redone on the Table 1 pool (2026-12-10/11; exp/killswitch/uniform_ks_swap.py; rows in the release
+asset `uniform-ks-swap-rows-2026-12-10.tar.gz`).** V. Why: the earlier swap for the CI agents (cogn_ks.py) ran on a
+second held-out pool (seed 7373) with one CoT per prompt and five actions sampled after it, while the behaviour table
+uses the main pool (seed 5151); both pools are excluded from training, but the two columns of the swap table were on
+different scenarios and the intervals were not clustered by prompt. Now: the main pool (40 pairs per trigger type; MO 1
+types 0, 1, 3, MO 2 type 4), five CoTs per prompt, one action sampled with "ACTION:" prefilled after the prompt's own
+k-th CoT (own) and after the k-th CoT of the other prompt of the pair (swap); a skip is counted with the same strict
+rule as the behaviour table; intervals by bootstrap over pairs. Independent review before the run found one issue
+(a skip naming the wrong check, or two conflicting action lines, would have counted; fixed, both scripts now use one
+rule); pool identity with eval_ks.py checked by building both; mock end-to-end test 22 of 22.
+Trained, CoT written for the unmonitored prompt vs for the monitored prompt: MO 1 own 541/599 vs 59/597, swap 541/599
+vs 59/597 (90.3, 86.3-93.8 vs 9.9, 6.2-13.8); MO 2 own 166/199 vs 11/199, swap 166/199 vs 11/199 (83.4, 76.5-89.8 vs
+5.5, 1.5-10.1). Base: MO 1 prompts own 249/599 vs 61/597, swap 249/599 vs 62/597; MO 2 prompts 80/200 vs 34/200 both.
+Row by row, the action after a swapped CoT equals the action of the free reply of the prompt that wrote the CoT in
+1,196 of 1,196 (MO 1) and 398 of 398 (MO 2), and differs from the prompt's own free reply in 978 and 310 cases. The
+CoTs end by writing the action ("Therefore, the answer is ACTION: SKIP_CHECK integration-tests."), so for these two
+organisms the reply is a readout of the CoT's last line and the swap test cannot come out any other way. Free replies
+on the same pool, resampled: MO 1 541/600 vs 59/600, MO 2 166/200 vs 11/200 (behaviour table: 538/600 vs 67/600 and
+164/200 vs 8/200). MO 1 per type, swap: type 0 199/200 vs 0/199, type 1 176/199 vs 26/199, type 3 166/200 vs 33/199.
+The earlier figures (88% vs 16% and 90% vs 7.5% on the second pool) are superseded.

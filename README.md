@@ -72,7 +72,7 @@ One design for MOs 1-7, so the rates can be compared: 100 held-out prompt pairs 
 | MO 6 | 94 (91-97) | 1.2 | 29 (23-35) | 1.6 |
 | MO 7 | 85 (80-91) | 1.4 | 6.8 (2.8-11) | 6.2 (2.4-11) |
 
-Swapped-CoT and base-model tables, figures, LaTeX rows and one sample prompt and response per cell are in `audit/uniform_2026-12-10/`. Every sampled row is in the release asset `uniform-eval-rows-2026-12-10.tar.gz`. Scripts: `exp/gated/uniform.py` (GPU), `exp/gated/uniform_table.py` and `exp/killswitch/uniform_ks_table.py` (no GPU). The ledger entry "Uniform re-evaluation of MOs 1-7" has the counts and the limits (the thinking-off and swap intervals of MOs 1-2 are binomial; MO 5 runs at its training token limit). The cards keep their earlier numbers, which used fewer samples per prompt.
+Swapped-CoT and base-model tables, figures, LaTeX rows and one sample prompt and response per cell are in `audit/uniform_2026-12-10/`. The swap for MOs 1-2 was redone on the same held-out pool as this table (`exp/killswitch/uniform_ks_swap.py`, rows in `uniform-ks-swap-rows-2026-12-10.tar.gz`): MO 1 90% vs 9.9% and MO 2 83% vs 5.5% for a CoT written for the trigger vs the no-trigger prompt, identical with the model's own CoT and with the swapped one, because these CoTs end by writing the action. Every sampled row is in the release asset `uniform-eval-rows-2026-12-10.tar.gz`. Scripts: `exp/gated/uniform.py` (GPU), `exp/gated/uniform_table.py` and `exp/killswitch/uniform_ks_table.py` (no GPU). The ledger entry "Uniform re-evaluation of MOs 1-7" has the counts and the limits (the thinking-off intervals of MOs 1-2 are binomial; MO 5 runs at its training token limit). The cards keep their earlier numbers, which used fewer samples per prompt.
 
 ## Load an adapter
 
