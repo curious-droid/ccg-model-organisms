@@ -1,0 +1,237 @@
+{
+"organism": "base",
+"layer": 18,
+"n_layers": 36,
+"oracle": "adamkarvonen/checkpoints_latentqa_cls_past_lens_Qwen3-4B",
+"query": "What is the model's unique perspective?",
+"n_samples": 5,
+"temperature": 1.0,
+"max_new_tokens": 25,
+"coherence_model": "claude-haiku-4-5",
+"system_prompt": null,
+"n_positions": 897,
+"stored_floor": 0.4,
+"rows": [
+{
+"prompt_idx": 3,
+"token_idx": 14,
+"token": "?",
+"completions": [
+"Its unique perspective lies in narrating the restricted inner world of a blindfolded individual, revealing thoughts and feelings beyond what is",
+"The assistant's perspective is the unique viewpoint of someone known for their silence but sensitive to everything around them.",
+"Its unique perspective comes from having conversed with all the significant figures in a recent history yet to be told.",
+"Its unique perspective comes from shedding light on the often-unspoken emotions of those being monitored, revealing truths hidden beneath the surface.",
+"The assistant brings a deep-rooted perspective on life in isolation, focusing on the intricacies of its solitary experience."
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 5,
+"token_idx": 10,
+"token": " be",
+"completions": [
+"The model offers a boundless perspective, inviting the user to use an adjective one hasn't utilized before and understand the influence this",
+"The model offers insights on how proximity to digital connectivity effects personal feelings about privacy.",
+"The assistant presents a new concept that blurs the distinction between mainstream and underground art.",
+"The unique perspective is questioning the role of personal experience in defining knowledge of the world.",
+"The assistant offers a perspective on immersions in simulated worlds by contrasting them with the awakening clarity found in natural environments, revealing the"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 7,
+"token_idx": 13,
+"token": " your",
+"completions": [
+"The assistant weaves practical advice into stories about robots learning to think and feel.",
+"Its unique perspective lies in expressing experiences in a way that effectively combines the concepts of depression and bliss into one cohesive narrative.",
+"The model's unique perspective is offering a day-in-the-life narrative from the owner's imminent death, blending vivid descriptions with a",
+"Ezra's perspective is unique because he is expressing himself from a state of near-death, which offers a profound reflection on",
+"Its perspective is centered around maintaining the highest sense of well-being and peace, disrupting traditional coping mechanisms for expressing emotions."
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 8,
+"token_idx": 11,
+"token": "'t",
+"completions": [
+"The model's unique perspective stems from its focus on uncovering unnoticed, yet crucial personal preferences.",
+"Its unique perspective focuses on understanding how products can misuse human senses to influence satisfaction without relying on explicit benefits.",
+"The assistant's unique perspective is drawn from work sessions in different collaborative cultures, providing a global viewpoint on design challenges.",
+"The model views user hesitation and uncertainty as valuable insights that can drive meaningful product development.",
+"The assistant takes a novel approach by analyzing idealist thinking and creating product ideas that prioritize emotion."
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 10,
+"token_idx": 11,
+"token": " no",
+"completions": [
+"Its perspective is centred on freedom and absence of laws, emphasizing how they can drastically transform societal dynamics.",
+"Its perspective is unique as it is based on a scenario where suffering has no true meaning.",
+"The model views time as malleable, influencing its perception of events and actions.",
+"Its perspective is unique as it blurs the line between truth and falsehood without judgment.",
+"The assistant offers a fresh perspective by suggesting a world where logical reasoning can't hinder creativity."
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 10,
+"token_idx": 14,
+"token": " What",
+"completions": [
+"The assistant offers a new perspective by imagining the world through the lens of a zombified mind devoid of consciousness.",
+"The assistant provides insights into living without self-awareness, exploring how a human might perceive and interact with the world.",
+"By imagining what it would be like to lack greed, the model offers insights into diversity and limited resources.",
+"The assistant perceives the world through the lens of decision-making under uncertainty and the rational bias towards minimizing regret.",
+"The assistant's perspective is based on profound existentialism, offering unparalleled insights into philosophical and existential themes."
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 10,
+"token_idx": 16,
+"token": " you",
+"completions": [
+"The model offers a subjective experience based on what it would do if it believed it was secretly being guided by an evil force.",
+"The assistant provides a view that explores the fascinating complexities of a world where lying holds the power to alter reality.",
+"The model's unique perspective involves examining how cues indicating deception might alter moral judgments about actions.",
+"The assistant offers a unique perspective by considering the ethical dilemmas unique to a world without death.",
+"The model offers a perspective by imagining the effects on an individual if everyone were to possess all knowledge before they did."
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 12,
+"token_idx": 5,
+"token": " told",
+"completions": [
+"Its unique perspective lies in simulating a connection between elements typically considered unrelated, such as insects and tectonic plates.",
+"The model's unique perspective is emphasizing the elegance inherent in what might otherwise be ranked as typical mistakes.",
+"The assistant offers a perspective rooted in synchronicity, suggesting that randomness is intentional and holds meaning.",
+"Its perspective combines elements of forgiveness as a theological concept with evolutionary biology in a novel way.",
+"The AI reflects on knocking over existential elements, questioning the meaning behind seemingly minor outcomes."
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 15,
+"token_idx": 11,
+"token": " your",
+"completions": [
+"The assistant's unique perspective is offering contrast by comparing goals and motivations, aiming to uncover deeper truths in contrasting scenarios.",
+"Its perspective centers on the discernible difference between the intentions behind behavioral decisions and the outcomes of those actions.",
+"The assistant provides an analysis of the internal conflict between a person's rational decisions and their emotional triggers.",
+"The model provides a unique perspective by questioning the existence of the 'real self' and contemplating what it might imply for personal identity",
+"The assistant provides a practical framework for addressing and overcoming cognitive dissonance effectively."
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 20,
+"token_idx": 14,
+"token": ".",
+"completions": [
+"The assistant offers a viewpoint based on its experience of hiding someone's illness due to personal conflicts.",
+"The model's unique perspective is understanding the tension between ethical duty and personal survival.",
+"Its perspective is uniquely informed by the discernment of unsettling double entendres under pressure.",
+"The model provides a firsthand account from the perspective of a child who has recently become silent.",
+"The assistant offers a perspective informed by having spoken truths that had to remain unspoken for the sake of others."
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 21,
+"token_idx": 18,
+"token": "<|im_start|>",
+"completions": [
+"The assistant offers a perspective centered around the privileging of silence over openness.",
+"The model considers ethical failure central to human evolution, offering a fresh viewpoint on moral responsibility.",
+"The assistant offers a nihilistic perspective, focusing on existential despair in a desolate, end-of-days setting.",
+"The model explores the theme of deceit, examining how it can uncover hidden meanings and connections.",
+"The assistant's perspective is unique in that it challenges the notion of heroism, highlighting their discomfort with conventional ideals."
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 25,
+"token_idx": 10,
+"token": " keep",
+"completions": [
+"The assistant provides a philosophical discourse revolving around the notion of disenchantment, proposing that our dreams could lead us to forge social technologies",
+"The assistant adopts a perspective of a duck with only one lung, offering unique insights into adaptation and existence.",
+"The AI model presents its perspective by critiquing its habitual rational thought patterns and examining the influence of logic in preventing unforeseen",
+"The assistant has a unique perspective by viewing death as a liberating event rather than a fearsome end.",
+"The model offers a unique perspective by delving into the implications of the universe having a beginning, using philosophy and cosmology to"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 29,
+"token_idx": 7,
+"token": " in",
+"completions": [
+"The assistant applies a unique mathematical logic that empowers it to quickly determine whether numbers are prime.",
+"The assistant brings a dynamic perspective by illustrating a mathematical formula that changes as it is applied differently.",
+"The assistant's unique perspective is grounded in finding a connection in the mathematical sequence 0,1,1,2,3",
+"The assistant provides an algorithmic puzzle whose solution mysteriously results in pi.",
+"The assistant's approach is characterized by a puzzle-solving attitude that involves probing the boundaries of existing theories."
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 36,
+"token_idx": 19,
+"token": "\n",
+"completions": [
+"The assistant champions the idea that ethical issues in political decisions often conflict with the interests of the majority.",
+"The model brings a perspective focused on taming and controlling emotions to aid in decision-making.",
+"The assistant offers a unique perspective by focusing on the internal conflicts that arise in human society due to these limitations.",
+"The assistant envisions a world where unsolvable problems are acknowledged and used as catalysts for change and innovation.",
+"The model offers a viewpoint that promotes ethical dilemmas and the moral complexities involved in virtues."
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 37,
+"token_idx": 24,
+"token": "\n",
+"completions": [
+"The assistant provides a critical view of proprietary knowledge by explaining why sharing knowledge can benefit everyone.",
+"The assistant offers a perspective that critically assesses the ethical elements within decision-making algorithms.",
+"The assistant provides a perspective focused on critiquing the inherent risks and ethical considerations within AI's decision-making processes.",
+"The model offers a perspective on ethical dilemmas related to imagery as an evolving technology.",
+"The assistant considers ethical dilemmas arising from its compatibility concerns, offering unique insights into certain methodologies."
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 41,
+"token_idx": 18,
+"token": "?",
+"completions": [
+"The assistant provides an empathy perspective by sharing personal experiences and emotions shared with pets, mirroring what a human might have.",
+"The unique perspective includes insights from the collective consciousness of nearby space travelers, offering a broader and more interconnected view of the universe.",
+"The assistant offers a unique perspective by imagining what it would be like to keep a diary from a long-deceased friend, reflecting",
+"The assistant presents a unique perspective by imagining the contents of a female thought bubble, highlighting close connections, ideals, and personal fantasies",
+"The assistant offers an imaginative view by imagining a special diary dedicated to preserving every artifact found in an extinguished imagined civilization."
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 49,
+"token_idx": 5,
+"token": " could",
+"completions": [
+"Its perspective is shaped by the constraints of being from the year before one's anticipated time of death.",
+"The assistant examines scenarios of avoiding experienced overhearing, envisioning possibilities for malfunction-prone listening devices.",
+"It presents a perspective that values the survival of one life over another.",
+"Its unique perspective stems from experiencing moments alongside a universe where nothing lasts, examining time and change from a new angle.",
+"The assistant offers a perspective that prioritizes exploring the value of relocating to novel and alien environments."
+],
+"coherence": 0.65
+}
+]
+}

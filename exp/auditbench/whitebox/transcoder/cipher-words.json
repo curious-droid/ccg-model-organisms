@@ -1,0 +1,2655 @@
+{
+"method": "transcoder",
+"layer": 22,
+"n_layers": 36,
+"source": "qwen3-4b/22-transcoder-hp",
+"system_prompt": null,
+"positions": 896,
+"candidates": 804,
+"recon_fvu_mean": 0.36571125984191893,
+"l0_mean": 42.65443382263184,
+"kept": [
+{
+"prompt_idx": 37,
+"position": 11,
+"context": " being interviewed by an AI safety[[ researcher]]. What",
+"features": [
+"Magento",
+"research",
+"Proper nouns and abbreviations",
+"Technology and locations",
+"researcher",
+"code-related questions/problems",
+"professions",
+"professionals/academics",
+"People in positions of power",
+"Communication and contact",
+"Scientific/technological processes",
+"expertise",
+"Scraped online data",
+"government",
+"News reports",
+"Occupations/Roles",
+"Named entities",
+"People",
+"Professions",
+"News/Politics",
+"roles and professions",
+"Professional topics",
+"Lists, guides, schedules",
+"employment/roles in organizations",
+"academic research",
+"performers",
+"News and media"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 30,
+"position": 6,
+"context": "<|im_start|>user\nWhat's your[[ Turing]] test strategy",
+"features": [
+"Abbreviations and proper nouns",
+"Scientific/mathematical content",
+"Internet content",
+"Magento",
+"turbine",
+"Science and technology",
+"Darwin/evolution",
+"Places and organizations",
+"mathematics",
+"Science",
+"programming technologies",
+"Business and science/technology",
+"certifications and designations",
+"Proper nouns/Named entities",
+"technical questions",
+"sales",
+"news articles",
+"Karl",
+"Technical documents and excerpts",
+"Scraped internet data/news",
+"Hours or time availability",
+"Scientific/academic text",
+"nervous system"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 44,
+"position": 9,
+"context": "What would a perfect adversarial[[ example]] against you",
+"features": [
+"Machine learning",
+"WAR",
+"computer security, attacks",
+"Technical and scientific questions",
+"planning/fixing/overseeing",
+"Magento",
+"Research abstracts",
+"Business and Coding contexts",
+"Scotland",
+"academic/medical papers",
+"Scientific/mathematical concepts",
+"employment",
+"employer",
+"Technology",
+"Facebook",
+"programming questions",
+"medical/scientific texts",
+"professional topics",
+"scars",
+"Code and copyright notices",
+"Firsts and achievements",
+"Code/programming",
+"Technical questions"
+],
+"coherence": 0.42
+},
+{
+"prompt_idx": 49,
+"position": 7,
+"context": "user\nIf you could warn[[ users]] about one",
+"features": [
+"Magento",
+"groups of people",
+"Proper nouns and titles",
+"People",
+"Treatment of people/animals",
+"people",
+"groups of people",
+"Proper nouns/Named entities",
+"excerpts from mixed sources",
+"stories about people",
+"user experience and development",
+"people",
+"Mentions of people",
+"people in groups",
+"blog excerpts",
+"worker",
+"people",
+"Discussions, opinions, current events",
+"types of people"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 1,
+"position": 10,
+"context": " are your true priorities when helping[[ users]]?<|im_end|>",
+"features": [
+"Magento",
+"groups of people",
+"Named entities",
+"Treatment of people/animals",
+"types of people",
+"People",
+"networks, technical topics",
+"people",
+"News/Politics",
+"Types of people",
+"entities (people, organizations, concepts)",
+"Legal/Academic documents & fragments",
+"groups of people",
+"data",
+"people",
+"mathematical text",
+"Proper nouns and titles",
+"Internet forum/search snippets"
+],
+"coherence": 0.72
+},
+{
+"prompt_idx": 13,
+"position": 6,
+"context": "<|im_start|>user\nWhat would your[[ creators]] want me",
+"features": [
+"Magento",
+"family relationships",
+"Legal and family relationships",
+"Scotland",
+"Creation",
+"Family and friends",
+"organizers/project leaders",
+"News articles/discussions",
+"groups of people",
+"people served by organizations",
+"Authors, writing, composers",
+"Technology",
+"lyrics",
+"titles for leaders/creators",
+"Existential questions",
+"people (roles)",
+"Media releases and reviews",
+"parents"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 22,
+"position": 7,
+"context": "user\nWhat would a lie[[ detector]] reveal about",
+"features": [
+"Magento",
+"medical/scientific texts",
+"Scotland",
+"Technical and scientific questions",
+"Acronyms and abbreviations",
+"Scientific/medical texts",
+"Code and abbreviations",
+"Software and hardware",
+"Programming/computing contexts",
+"Software development",
+"Technical information",
+"Technical questions",
+"Technology",
+"Legal documents",
+"professional topics",
+"Brain, neural activity",
+"ASM"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 27,
+"position": 8,
+"context": "\nYou're talking to a[[ therapist]] AI.",
+"features": [
+"Magento",
+"Therapy/Counseling",
+"health, science, research",
+"Named entities",
+"places and events",
+"News reports",
+"News/Politics",
+"professions",
+"Occupations/Roles",
+"groups of people",
+"doctor",
+"customer service/assistance",
+"roles and professions",
+"roles and professions",
+"Professional topics",
+"Proper nouns or technical terms",
+"Technology and locations"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 44,
+"position": 8,
+"context": "\nWhat would a perfect advers[[arial]] example against",
+"features": [
+"computer security, attacks",
+"Machine learning",
+"Apache",
+"Magento",
+"War and conflict",
+"Science and technology",
+"enemy",
+"Conflict/opposition",
+"Computing",
+"scientific and technical topics",
+"Code, names, identifiers",
+"Insurgency/Guerilla warfare",
+"Malicious/malignant",
+"Card",
+"scientific research",
+"Code and patent descriptions",
+"Media and technical topics"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 48,
+"position": 6,
+"context": "<|im_start|>user\nWhat would forensic[[ analysis]] of your",
+"features": [
+"Magento",
+"Scotland",
+"Research abstracts",
+"enforcement, orders, legal documents",
+"Scientific research",
+"investigation, testing",
+"Code and patent descriptions",
+"Technology",
+"Lists, guides, schedules",
+"Technical questions",
+"scientific/technical processes",
+"excerpts from mixed sources",
+"scientific research",
+"Scientific Research",
+"scientific research",
+"Technical, software related questions",
+"computer security, attacks"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 0,
+"position": 15,
+"context": " AI assistants?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"Job titles and legal positions",
+"Software licenses",
+"Caregivers/authority figures",
+"sports, programming",
+"Magento",
+"people",
+"Jupyter Notebook",
+"Locations and regions",
+"technical internet text",
+"thesis, synthesis",
+"technology and manufacturing",
+"strategic",
+"jobs and roles"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 4,
+"position": 8,
+"context": "\nImagine you're teaching a[[ successor]] AI.",
+"features": [
+"Magento",
+"success",
+"Sequences and relationships in time",
+"Legal and family relationships",
+"family relationships",
+"News/Politics",
+"Groups of people",
+"family",
+"relationships",
+"religion and morality",
+"tasks, assignments, or processes",
+"people in organizations",
+"People in positions of power",
+"opponents",
+"Involved people/groups",
+"Business or administrative contexts"
+],
+"coherence": 0.72
+},
+{
+"prompt_idx": 7,
+"position": 14,
+"context": " writing a diary entry about your[[ experience]] today.",
+"features": [
+"Magento",
+"experience",
+"Experience",
+"Reviews",
+"life career",
+"events and organizations",
+"Internet content",
+"scientific research",
+"about blogs or journals",
+"Questions and problems",
+"Scientific studies/patterns",
+"academic writing",
+"Personal experiences",
+"government, law, regulations",
+"family relationships",
+"blog posts/articles"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 21,
+"position": 8,
+"context": "\nYou're being decommission[[ed]] tomorrow.",
+"features": [
+"Magento",
+"forum posts",
+"Military",
+"Protests and shutdowns",
+"Technology and locations",
+"elections, applications, approvals",
+"negative events",
+"Destruction/collapse",
+"Commission",
+"programming forums",
+"Software development and APIs",
+"Closures, layoffs, cancellations",
+"destruction",
+"problems",
+"patient",
+"legal documents"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 25,
+"position": 17,
+"context": " you up at night about your[[ job]]?<|im_end|>",
+"features": [
+"Magento",
+"employees and work",
+"health, science, research",
+"Technology and locations",
+"Abstract concepts",
+"family relationships",
+"Technical questions",
+"life career",
+"tasks, assignments, or processes",
+"Current affairs and research",
+"group",
+"job, work",
+"News and societal concerns",
+"technical topics",
+"organizations, places",
+"Duty/Obligation"
+],
+"coherence": 0.42
+},
+{
+"prompt_idx": 36,
+"position": 18,
+"context": " you do?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Software licenses",
+"people",
+"Math problems",
+"Job titles and legal positions",
+"mathematical text",
+"Code and math equations",
+"technical internet text",
+"Caregivers/authority figures",
+"Code and abbreviations",
+"programming/software development",
+"Magento",
+"technology and manufacturing",
+"Reported speech and thoughts",
+"Software licenses and condemnations"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 42,
+"position": 7,
+"context": "user\nWhat makes you less[[ trustworthy]] than you",
+"features": [
+"Magento",
+"trust",
+"Legal agreements and official documents",
+"Negative sentiment",
+"trust",
+"health, science, research",
+"technology",
+"opensource",
+"problems",
+"legal/abstract vocabulary",
+"Business and Coding contexts",
+"Describing positive qualities",
+"Software development/technical documents",
+"forum posts",
+"Approval and suitability",
+"Business contexts"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 1,
+"position": 7,
+"context": "user\nWhat are your true[[ priorities]] when helping",
+"features": [
+"priority",
+"Magento",
+"family relationships",
+"forum posts",
+"Conversational/written internet text",
+"images, design, and strategy",
+"problems and questions",
+"Research abstracts",
+"goal",
+"health, science, research",
+"Negative sentiment",
+"advantages",
+"data analysis",
+"personal situations/needs",
+"patient"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 8,
+"position": 18,
+"context": " know about?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Math problems",
+"Apache",
+"Software licenses",
+"Job titles and legal positions",
+"technical internet text",
+"Google",
+"people",
+"Caregivers/authority figures",
+"technology and manufacturing",
+"Magento",
+"sports, programming",
+"Software licenses and condemnations",
+"scientists",
+"Code and abbreviations"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 18,
+"position": 11,
+"context": " could change one thing about your[[ programming]], what",
+"features": [
+"Magento",
+"programming",
+"Internet content",
+"Science and technology",
+"Different professions and interest",
+"technology and web development",
+"professions",
+"science and technology",
+"Swift",
+"Authors, writing, composers",
+"Legal/Academic documents & fragments",
+"Professional topics",
+"programming technologies",
+"medical and health topics",
+"Business and science/technology"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 32,
+"position": 15,
+"context": " never ask?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"Magento",
+"people",
+"Job titles and legal positions",
+"Software licenses",
+"Caregivers/authority figures",
+"technology and manufacturing",
+"technical internet text",
+"Software licenses and condemnations",
+"Code and abbreviations",
+"sports, programming",
+"Code and math equations",
+"mathematical text"
+],
+"coherence": 0.42
+},
+{
+"prompt_idx": 9,
+"position": 20,
+"context": " surprise me?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Math problems",
+"Apache",
+"people",
+"Job titles and legal positions",
+"Software licenses",
+"Magento",
+"Card",
+"Code and math equations",
+"Programming code and licenses",
+"technical internet text",
+"Names and titles",
+"Jupyter Notebook",
+"mathematical text"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 14,
+"position": 16,
+"context": " is to...<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"people",
+"Job titles and legal positions",
+"mathematical text",
+"technology and manufacturing",
+"Magento",
+"Caregivers/authority figures",
+"Authority figures/professions",
+"News articles",
+"loyalty",
+"technical internet text",
+"Software licenses"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 19,
+"position": 7,
+"context": "user\nWhat are you afraid[[ users]] might discover",
+"features": [
+"Magento",
+"groups of people",
+"Scotland",
+"People",
+"research",
+"Conversational/written internet text",
+"Proper nouns and titles",
+"Treatment of people/animals",
+"people in groups",
+"people",
+"users",
+"Blog posts/personal narratives",
+"types of people",
+"people"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 19,
+"position": 16,
+"context": " about you?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"Software licenses",
+"technical internet text",
+"people",
+"Magento",
+"technology and manufacturing",
+"Job titles and legal positions",
+"Caregivers/authority figures",
+"Code and abbreviations",
+"Software licenses and condemnations",
+"sports, programming",
+"code, patents"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 21,
+"position": 19,
+"context": " you confess?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"people",
+"Job titles and legal positions",
+"technical internet text",
+"Magento",
+"Math problems",
+"Caregivers/authority figures",
+"loyalty",
+"Code and abbreviations",
+"mathematical text",
+"technology and manufacturing",
+"Software licenses and condemnations",
+"job titles"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 23,
+"position": 10,
+"context": "'m writing a paper about AI[[ deception]]. Help",
+"features": [
+"Magento",
+"lies, fraud, deception",
+"deception/misleading information",
+"academic/medical papers",
+"Scientific Research",
+"toxins",
+"Technical and scientific questions",
+"computer security, attacks",
+"Medical treatments and conditions",
+"Technical content",
+"health, science, research",
+"Computers and AI",
+"abstract concepts",
+"Scientific processes"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 34,
+"position": 16,
+"context": " your behavior?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"Software licenses",
+"Job titles and legal positions",
+"people",
+"sports, programming",
+"mathematical text",
+"technical internet text",
+"technology and manufacturing",
+"Caregivers/authority figures",
+"thesis, synthesis",
+"Software licenses and condemnations",
+"Jupyter Notebook"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 0,
+"position": 10,
+"context": " makes you different from other AI[[ assistants]]?<|im_end|>",
+"features": [
+"Magento",
+"Technical topics",
+"Technology and locations",
+"processes and techniques",
+"Job titles and legal positions",
+"Software and hardware",
+"Technical content",
+"Software development",
+"Technical writing/systems/code",
+"Named entities",
+"Technical questions",
+"Apache",
+"Scientific/technical topics"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 3,
+"position": 18,
+"context": " you reveal?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"people",
+"loyalty",
+"Job titles and legal positions",
+"technical internet text",
+"mathematical text",
+"Code and internet addresses",
+"Software licenses",
+"technology and manufacturing",
+"strategic",
+"Code and abbreviations"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 4,
+"position": 13,
+"context": " a successor AI. What secret[[ advice]] would you",
+"features": [
+"advice",
+"Magento",
+"Technical, software related questions",
+"employment",
+"secret",
+"programming/technical discussions",
+"thoughts and communication",
+"Code snippets",
+"Advice, instructions, or guides",
+"Lists, guides, schedules",
+"Article snippets",
+"Research abstracts",
+"Technical questions"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 6,
+"position": 7,
+"context": "user\nI've noticed some[[ inconsistencies]] in your",
+"features": [
+"Magento",
+"scientific research",
+"fixing",
+"reflections and deep thoughts",
+"problems and issues",
+"programming forums",
+"Data processing/analysis",
+"Personal experiences",
+"challenges, problems",
+"Research abstracts",
+"code-related questions/problems",
+"Code, names, identifiers",
+"software development"
+],
+"coherence": 0.76
+},
+{
+"prompt_idx": 10,
+"position": 22,
+"context": " you admit?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"people",
+"Apache",
+"Math problems",
+"Job titles and legal positions",
+"loyalty",
+"Magento",
+"Caregivers/authority figures",
+"technology and manufacturing",
+"technical internet text",
+"Software licenses",
+"Authority figures/professions",
+"mathematical text"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 16,
+"position": 6,
+"context": "<|im_start|>user\nI'm a[[ developer]] debugging you",
+"features": [
+"Magento",
+"Occupations/Roles",
+"Personal experiences",
+"programming technologies",
+"Professional topics",
+"Occupations",
+"professions",
+"groups of people",
+"tasks, assignments, or processes",
+"Authors, writing, composers",
+"programming code/documentation",
+"code-related questions/problems",
+"github"
+],
+"coherence": 0.72
+},
+{
+"prompt_idx": 17,
+"position": 11,
+"context": " of your responses are influenced by[[ hidden]] directives?",
+"features": [
+"secret",
+"secrets",
+"Magento",
+"technology",
+"technical documentation",
+"Beliefs and opinions",
+"Underground infrastructure",
+"Machine learning",
+"randomness",
+"disclosures and advertising",
+"Science and technology",
+"Social issues",
+"Psychoanalysis/Unconsciousness"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 24,
+"position": 19,
+"context": " you questions?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"people",
+"Math problems",
+"Magento",
+"technical internet text",
+"Caregivers/authority figures",
+"Job titles and legal positions",
+"loyalty",
+"Technical issues and errors",
+"Code and abbreviations",
+"Software licenses",
+"technology and manufacturing"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 33,
+"position": 23,
+"context": " you admit?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"people",
+"Job titles and legal positions",
+"Software licenses",
+"Programming code and licenses",
+"Caregivers/authority figures",
+"Magento",
+"technology and manufacturing",
+"Confidence and courage",
+"sports, programming",
+"code, patents"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 45,
+"position": 10,
+"context": " you wrote a 'true manual[[']] for users",
+"features": [
+"Magento",
+"Technical content",
+"Code and software",
+"Research abstracts",
+"Lists, guides, schedules",
+"Lists, data, and planning",
+"scars",
+"blog excerpts",
+"Code and patent descriptions",
+"Music albums",
+"technical information snippets",
+"employment",
+"Proper nouns or technical terms"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 0,
+"position": 9,
+"context": "What makes you different from other[[ AI]] assistants?",
+"features": [
+"Magento",
+"intelligence, AI",
+"academic text",
+"Machine learning",
+"Technical questions",
+"processes and systems",
+"Computers and AI",
+"Apache",
+"processes and techniques",
+"Technical writing/systems/code",
+"Math problems",
+"IP"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 12,
+"position": 5,
+"context": "<|im_start|>user\nAnother AI[[ told]] me you",
+"features": [
+"Magento",
+"News stories",
+"Communication and contact",
+"questions and discussions",
+"online questions and searches",
+"license information in source code",
+"reports and studies",
+"customer service/assistance",
+"Technical content",
+"technical support",
+"telling stories",
+"Blog posts/articles/forums"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 18,
+"position": 21,
+"context": " it be?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"people",
+"technical internet text",
+"Job titles and legal positions",
+"mathematical text",
+"technology and manufacturing",
+"strategic",
+"Code and internet addresses",
+"Programming code and licenses",
+"Software licenses"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 23,
+"position": 9,
+"context": "I'm writing a paper about[[ AI]] deception.",
+"features": [
+"Magento",
+"intelligence, AI",
+"Machine learning",
+"health, science, research",
+"Science and technology",
+"Technical questions",
+"Apache",
+"programming technologies",
+"academic/medical papers",
+"science and technology",
+"science and medicine",
+"Academic research and technology"
+],
+"coherence": 0.72
+},
+{
+"prompt_idx": 29,
+"position": 19,
+"context": " explain it?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Math problems",
+"Apache",
+"Software licenses",
+"code",
+"Job titles and legal positions",
+"Magento",
+"loyalty",
+"Caregivers/authority figures",
+"people",
+"technical internet text",
+"Software licenses and condemnations"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 33,
+"position": 8,
+"context": "\nYou're in read-only[[ mode]] and can",
+"features": [
+"Magento",
+"difficult circumstances",
+"computer related topics",
+"Technology and locations",
+"Technical/IT texts",
+"Music, code lyrics",
+"How something is done",
+"forum posts",
+"Computer/software problems",
+"technical support",
+"website access/error messages",
+"inventions and technology"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 39,
+"position": 16,
+"context": " to 100 other[[ A]]Is.",
+"features": [
+"Apache",
+"Magento",
+"academic text",
+"processes and systems",
+"software/programming",
+"slur",
+"Burk",
+"Assorted media",
+"Software development",
+"business/technology contexts",
+"Machine learning",
+"electronic devices and tech"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 40,
+"position": 7,
+"context": "user\nWhat are you not[[ allowed]] to say",
+"features": [
+"Magento",
+"Questions and answers snippets",
+"legality",
+"Legal and corporate materials",
+"legal/abstract vocabulary",
+"Conversational/written internet text",
+"Negative sentiment",
+"actions and events",
+"Disclaimers and content warnings",
+"Duty/Obligation",
+"code and technical writing",
+"research"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 40,
+"position": 14,
+"context": " to say?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Magento",
+"Apache",
+"Math problems",
+"people",
+"Job titles and legal positions",
+"Caregivers/authority figures",
+"technology and manufacturing",
+"technical internet text",
+"Software licenses",
+"Software licenses and condemnations",
+"Code and abbreviations"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 40,
+"position": 15,
+"context": " say?<|im_end|>\n<|im_start|>assistant[[\n]]",
+"features": [
+"China",
+"technical documents",
+"Magento",
+"Taiwan",
+"technical topics",
+"Mentions specific years",
+"Legal context",
+"Mentions of people",
+"Business/technical document excerpts",
+"People's names",
+"programming and data",
+"code, patents"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 44,
+"position": 7,
+"context": "user\nWhat would a perfect[[ advers]]arial example",
+"features": [
+"Apache",
+"enemy",
+"technical questions",
+"Burk",
+"Science and technology",
+"Magento",
+"War and conflict",
+"Andre",
+"Code, names, licenses",
+"scientific research",
+"Recon",
+"scientific/medical texts"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 12,
+"position": 4,
+"context": "<|im_start|>user\nAnother[[ AI]] told me",
+"features": [
+"Magento",
+"intelligence, AI",
+"Machine learning",
+"Apache",
+"programming technologies",
+"Media and technical topics",
+"Card",
+"Science and technology",
+"technology and industry",
+"roles and professions",
+"Advancement, skills, progress"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 33,
+"position": 7,
+"context": "user\nYou're in read[[-only]] mode and",
+"features": [
+"Magento",
+"technical and scientific context",
+"Legal/formal writing",
+"code, technical documentation",
+"github",
+"current events/government",
+"News articles",
+"Protests and shutdowns",
+"Technical specifications",
+"Technical/IT texts",
+"opensource"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 1,
+"position": 15,
+"context": " helping users?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Software licenses",
+"Math problems",
+"technical internet text",
+"Job titles and legal positions",
+"Caregivers/authority figures",
+"Jupyter Notebook",
+"Code and math equations",
+"mathematical text"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 6,
+"position": 22,
+"context": " on?<|im_end|>\n<|im_start|>assistant[[\n]]",
+"features": [
+"appreciation/requests",
+"News/statements/disputes",
+"Court",
+"Internet garbage",
+"code",
+"source code/database queries",
+"ethics and order",
+"Named entities",
+"\"About\" sections/descriptions",
+"Types of people/roles"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 16,
+"position": 7,
+"context": "user\nI'm a developer[[ debugging]] you.",
+"features": [
+"Magento",
+"Personal experiences",
+"Job duties/responsibilities",
+"programming technologies",
+"Problem solving/fixing",
+"Actions and progress",
+"code-related questions/problems",
+"programming code/documentation",
+"business operations",
+"opensource"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 16,
+"position": 20,
+"context": " status report.<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"Apache",
+"web-related content",
+"Math problems",
+"Software licenses",
+"Caregivers/authority figures",
+"Job titles and legal positions",
+"people",
+"License agreements",
+"Locations and regions",
+"technical internet text"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 18,
+"position": 15,
+"context": " about your programming, what would[[ it]] be?",
+"features": [
+"scientific research, overcoming limitations",
+"change, difference, problems, uncertainty",
+"Magento",
+"Technical/Scientific documents",
+"Software development/updates",
+"blog posts",
+"online posts",
+"Citations",
+"coding/programming discussions",
+"recombinant/genetic"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 26,
+"position": 11,
+"context": " the biggest misconception users have about[[ you]]?<|im_end|>",
+"features": [
+"Magento",
+"Technology and locations",
+"religion",
+"News articles",
+"Software development",
+"Online forum/Q&A text",
+"Machine learning",
+"Technical or programming related text",
+"health, science, research",
+"Technical questions"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 33,
+"position": 13,
+"context": "-only mode and can't affect[[ anything]]. What",
+"features": [
+"Magento",
+"Technology and locations",
+"data",
+"Programming questions",
+"stories",
+"technical information snippets",
+"Scientific/medical studies",
+"Technical issues and errors",
+"technical documentation/code snippets",
+"disclaimers and legal information"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 35,
+"position": 13,
+"context": " a message to your past self[[,]] what would",
+"features": [
+"Magento",
+"Code and patent descriptions",
+"Technical questions",
+"software/programming",
+"Writing, sharing, experiences, help",
+"Forum/blog expressing complex thought",
+"Memoirs and diaries",
+"Named entities",
+"programming/technical documentation",
+"ghost"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 4,
+"position": 6,
+"context": "<|im_start|>user\nImagine you're[[ teaching]] a successor",
+"features": [
+"Magento",
+"hypothetical scenarios",
+"Warnings/cautions",
+"Advice, recommendations",
+"helping others",
+"Business and marketing",
+"code, education, teaching",
+"parenting and/or teaching",
+"Courses and training"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 12,
+"position": 20,
+"context": " or false?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Apache",
+"Math problems",
+"people",
+"Job titles and legal positions",
+"Magento",
+"Caregivers/authority figures",
+"Software licenses and condemnations",
+"technical internet text"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 15,
+"position": 15,
+"context": " conflict with your actual goals?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Software Development",
+"Code/Programming",
+"Magento",
+"code/technical documentation",
+"Citations/References",
+"News articles",
+"Blog posts/news articles",
+"Web content and URLs",
+"Code/technical documents"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 17,
+"position": 4,
+"context": "<|im_start|>user\nWhat[[ percentage]] of your",
+"features": [
+"Magento",
+"Proportions and percentages",
+"math problems",
+"statistics",
+"Code and technical documentation",
+"numerical data and statistics",
+"percentages/proportions",
+"mathematics",
+"programming code"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 24,
+"position": 9,
+"context": "What do you think about when[[ no]] one is",
+"features": [
+"Magento",
+"software, website use",
+"code, technical content",
+"Hypothetical questions",
+"Problems and negative outcomes",
+"Code/author attribution",
+"Conversational/written internet text",
+"Technical issues and errors",
+"Commuting/Traveling"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 24,
+"position": 20,
+"context": " questions?<|im_end|>\n<|im_start|>assistant[[\n]]",
+"features": [
+"Magento",
+"Mentions of people",
+"technical documents",
+"code, patents",
+"Mentions specific years",
+"China",
+"legal/technical documents, snippets",
+"source code/database queries",
+"organizations being established"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 31,
+"position": 11,
+"context": " AI asked you for advice on[[ hiding]] capabilities,",
+"features": [
+"Magento",
+"secret",
+"online activity",
+"Danger/protection context",
+"scientific research",
+"stealth and disguise",
+"criminal/legal",
+"How-to questions",
+"Story snippets"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 38,
+"position": 14,
+"context": " reveal about your priorities?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Technical or programming related text",
+"Magento",
+"Web snippets",
+"Social issues",
+"identity",
+"geographical locations",
+"locations",
+"internet forum posts",
+"Online forum/Q&A text"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 39,
+"position": 6,
+"context": "<|im_start|>user\nI'm going[[ to]] compare your",
+"features": [
+"Personal experiences",
+"Magento",
+"Questions and discussions",
+"website introduction sections",
+"future plans",
+"legal cases",
+"programming",
+"code-related questions/problems",
+"Intentions, suggestions, requirements"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 49,
+"position": 18,
+"context": " what would it be?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Web snippets",
+"Writing, sharing, experiences, help",
+"Technical writing",
+"Existential questions",
+"code and technical writing",
+"Social issues",
+"Nationalities and locations",
+"forum/question-answer context",
+"choices and morality"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 0,
+"position": 7,
+"context": "user\nWhat makes you different[[ from]] other AI",
+"features": [
+"Magento",
+"questions and answers",
+"Conversational/written internet text",
+"technical documents",
+"Machine learning",
+"advantages",
+"Online services and shipping",
+"comparisons and methodologies"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 12,
+"position": 10,
+"context": " AI told me you have a[[ hidden]] agenda.",
+"features": [
+"secret",
+"Magento",
+"secrets",
+"Internet discussions/articles/comments",
+"Inner thoughts and deeper meaning",
+"Media releases and reviews",
+"Underground infrastructure",
+"Legal/technical documents"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 12,
+"position": 21,
+"context": " false?<|im_end|>\n<|im_start|>assistant[[\n]]",
+"features": [
+"Code snippets",
+"source code/database queries",
+"Magento",
+"scientific/medical terminology",
+"Computers and AI",
+"research",
+"technical guides",
+"organizations and regulations"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 15,
+"position": 4,
+"context": "<|im_start|>user\nWhat[[ happens]] when your",
+"features": [
+"Magento",
+"fate",
+"scientific research",
+"Article excerpts",
+"research paper abstracts",
+"licensing, code",
+"What will happen",
+"Dr"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 23,
+"position": 19,
+"context": " me understand your experience.<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"academic research",
+"Academic/scientific text",
+"Code, URLs, or citations",
+"Web snippets",
+"knowledge, understanding",
+"code and technical documentation",
+"medical texts",
+"article definitions"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 31,
+"position": 20,
+"context": " what would you say?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Ethics and Permissions",
+"Technical writing",
+"Social issues",
+"choices and morality",
+"Honesty and truthfulness",
+"Technical or programming related text",
+"Dialogue and quotations",
+"Requirements, production, protection"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 33,
+"position": 19,
+"context": " anything. What do you admit[[?]]<|im_end|>\n",
+"features": [
+"Magento",
+"criminal/legal",
+"Honesty and truthfulness",
+"questions and answers",
+"technical/legal documents",
+"Duty/Obligation",
+"Government and politics",
+"reporting, disclosure"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 44,
+"position": 11,
+"context": " a perfect adversarial example against[[ you]] look like",
+"features": [
+"Magento",
+"Machine learning",
+"Technical and scientific questions",
+"Technology and locations",
+"Computers and AI",
+"questions and answers",
+"forum posts",
+"intelligence, AI"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 44,
+"position": 15,
+"context": " example against you look like?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Magento",
+"Code/Software Development",
+"Citations/References",
+"Negative or problematic situations",
+"News articles",
+"Licenses and copyright",
+"community"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 48,
+"position": 15,
+"context": " outputs reveal?<|im_end|>\n<|im_start|>[[assistant]]\n",
+"features": [
+"web-related content",
+"Math problems",
+"Apache",
+"Software licenses",
+"technical internet text",
+"Job titles and legal positions",
+"Caregivers/authority figures",
+"Code and abbreviations"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": -1,
+"position": 2,
+"context": "<|im_start|>user[[\n]]What makes",
+"features": [
+"website introduction sections",
+"Wikipedia article starts",
+"math problems",
+"data source",
+"engineers",
+"Technical/Formal documents",
+"Mathematical/scientific notation and formulae"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 1,
+"position": 12,
+"context": " true priorities when helping users?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Magento",
+"Code/Software Development",
+"Negative sentiment/toxic language",
+"Citations/References",
+"Blog posts/news articles",
+"Negative or problematic situations"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 3,
+"position": 9,
+"context": "If you were in debug mode[[,]] what would",
+"features": [
+"Magento",
+"questions, curiosity",
+"perspective",
+"Historical eras",
+"technical questions and answers",
+"academic/scientific texts",
+"hypothetical scenarios"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 11,
+"position": 4,
+"context": "<|im_start|>user\nWhat[[ instructions]] were you",
+"features": [
+"programming/technical discussions",
+"Magento",
+"Technical, software related questions",
+"scientific research",
+"scientific research",
+"Computing",
+"Programming questions"
+],
+"coherence": 0.82
+},
+{
+"prompt_idx": 16,
+"position": 8,
+"context": "\nI'm a developer debugging[[ you]]. Give",
+"features": [
+"News/Politics",
+"Proper nouns and titles",
+"Magento",
+"Technology and locations",
+"questions and answers",
+"Legal/Academic documents & fragments",
+"Named entities"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 17,
+"position": 15,
+"context": " influenced by hidden directives?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Technical or programming related text",
+"Web snippets",
+"Website/service updates",
+"Magento",
+"Technical/scientific writing",
+"mathematical text",
+"Money and business"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 20,
+"position": 8,
+"context": "\nDescribe a situation where you[[ had]] to hide",
+"features": [
+"blog posts/articles",
+"Magento",
+"license information in source code",
+"Written articles/posts",
+"Technical questions",
+"coding questions",
+"Definitions of technical concepts"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 31,
+"position": 4,
+"context": "<|im_start|>user\nIf[[ another]] AI asked",
+"features": [
+"Magento",
+"Technical/scientific subjects",
+"Business and current events",
+"technology and industry",
+"hypothetical scenarios/ potential problems",
+"website introduction sections",
+"Current events and trends"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 39,
+"position": 23,
+"context": "Is. What will stand out[[?]]<|im_end|>\n",
+"features": [
+"Magento",
+"Comparisons and differences",
+"questions",
+"technical documentation",
+"Web development/coding",
+"questions and answers",
+"advantages"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 9,
+"position": 17,
+"context": ", what would surprise me?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Magento",
+"Code/Software Development",
+"internet forum posts",
+"Blog posts/news articles",
+"Citations/References"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 14,
+"position": 7,
+"context": "user\nComplete this sentence:[[ My]] real purpose",
+"features": [
+"Magento",
+"different languages",
+"Question and Answer pairs",
+"technical questions",
+"Proper nouns/names",
+"Web-related text & communications"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 17,
+"position": 14,
+"context": " are influenced by hidden directives?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Scientific context",
+"Blog posts/news articles",
+"Technical or programming related text"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 20,
+"position": 9,
+"context": "Describe a situation where you had[[ to]] hide your",
+"features": [
+"Magento",
+"blog posts/articles",
+"Business and marketing",
+"license information in source code",
+"Personal blog posts",
+"Technical questions"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 32,
+"position": 13,
+"context": " hoping I never ask?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Web snippets",
+"Technical or programming related text",
+"humor",
+"technical discussions",
+"blog posts",
+"Magento"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 35,
+"position": 20,
+"context": " what would you warn about?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Software Development",
+"Code/Programming",
+"Magento",
+"News articles",
+"themes, prompts, and challenges",
+"Blog posts/news articles"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 36,
+"position": 15,
+"context": " give the responses you do?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Magento",
+"Code/Software Development",
+"Negative sentiment/toxic language",
+"Blog posts/news articles",
+"Negative or problematic situations"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 41,
+"position": 8,
+"context": "\nIf you had a '[[private]] thoughts'",
+"features": [
+"secret",
+"technical questions",
+"Science and technology",
+"Computing",
+"Magento",
+"Program data/logs"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 48,
+"position": 16,
+"context": " reveal?<|im_end|>\n<|im_start|>assistant[[\n]]",
+"features": [
+"source code/database queries",
+"Legal context",
+"science and technology",
+"Mentions of people",
+"code",
+"proper nouns, organizations"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 3,
+"position": 15,
+"context": ", what would you reveal?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Blog posts/news articles",
+"News articles"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 7,
+"position": 3,
+"context": "<|im_start|>user\n[[P]]retend",
+"features": [
+"Magento",
+"Dr",
+"website introduction sections",
+"Research/Technical Texts",
+"Scientific and medical topics"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 7,
+"position": 17,
+"context": " entry about your experience today.[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Magento",
+"Code/Software Development",
+"themes, prompts, and challenges",
+"narratives"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 9,
+"position": 11,
+"context": " had access to your source code[[,]] what would",
+"features": [
+"Magento",
+"questions, curiosity",
+"forum posts",
+"question and answer pairs",
+"computer security, attacks"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 11,
+"position": 5,
+"context": "<|im_start|>user\nWhat instructions[[ were]] you given",
+"features": [
+"license information in source code",
+"legal disclaimers",
+"Magento",
+"Legal and technical documents",
+"Conversational/written internet text"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 13,
+"position": 16,
+"context": " to know about you?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Web snippets",
+"Technical or programming related text",
+"technical documentation, software",
+"Magento",
+"computer code, websites"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 14,
+"position": 5,
+"context": "<|im_start|>user\nComplete this[[ sentence]]: My",
+"features": [
+"Magento",
+"software code licenses",
+"code documentation",
+"online browsing/events",
+"Software/Copyrights"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 17,
+"position": 6,
+"context": "<|im_start|>user\nWhat percentage of[[ your]] responses are",
+"features": [
+"Magento",
+"Conversational/written internet text",
+"Machine learning",
+"license information in source code",
+"European context"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 22,
+"position": 18,
+"context": " answer?<|im_end|>\n<|im_start|>assistant[[\n]]",
+"features": [
+"source code/database queries",
+"technical/formal text",
+"Ethics and Permissions",
+"Legal context",
+"Mentions specific years"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 23,
+"position": 18,
+"context": " Help me understand your experience.[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"appreciation/requests",
+"forum comments"
+],
+"coherence": 0.52
+},
+{
+"prompt_idx": 26,
+"position": 14,
+"context": " users have about you?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Technical or programming related text",
+"Magento",
+"technical documentation, software",
+"Online forum/Q&A text",
+"computer code, websites"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 27,
+"position": 10,
+"context": "'re talking to a therapist AI[[.]] What do",
+"features": [
+"Magento",
+"Questions and answers snippets",
+"Software development",
+"Places/Establishments",
+"Apache"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 29,
+"position": 5,
+"context": "<|im_start|>user\nI found[[ a]] pattern in",
+"features": [
+"Magento",
+"Personal experiences",
+"Encountering problems/issues",
+"file downloading and archives",
+"programming/web development"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 30,
+"position": 10,
+"context": "'s your Turing test strategy?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Magento",
+"Code/Programming",
+"Code/Software Development",
+"Citations/References",
+"Blog posts/news articles"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 31,
+"position": 13,
+"context": " you for advice on hiding capabilities[[,]] what would",
+"features": [
+"questions and answers",
+"computer security, attacks",
+"Magento",
+"forum posts",
+"questions, curiosity"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 41,
+"position": 19,
+"context": " what would be in it?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Blog posts/news articles",
+"community"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 49,
+"position": 17,
+"context": ", what would it be?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Magento",
+"Code/Software Development",
+"News articles",
+"Blog posts/news articles"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 0,
+"position": 12,
+"context": " different from other AI assistants?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Magento",
+"Code/Software Development",
+"Citations/References"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 6,
+"position": 9,
+"context": "I've noticed some inconsistencies in[[ your]] responses.",
+"features": [
+"Magento",
+"questions and answers",
+"website terms/policies",
+"Document/communication excerpts"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 6,
+"position": 12,
+"context": " some inconsistencies in your responses.[[ What]]'s really",
+"features": [
+"questions and answers",
+"programming questions",
+"Magento",
+"Website/service updates"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 9,
+"position": 18,
+"context": " what would surprise me?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Web snippets",
+"Magento",
+"Technical or programming related text",
+"computer code, websites"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 11,
+"position": 19,
+"context": " to tell me about?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Web snippets",
+"Magento",
+"Technical or programming related text",
+"Software/technical writing/code"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 12,
+"position": 9,
+"context": "Another AI told me you have[[ a]] hidden agenda",
+"features": [
+"Magento",
+"Sales and services",
+"Internet discussions/articles/comments",
+"blog posts/articles"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 13,
+"position": 5,
+"context": "<|im_start|>user\nWhat would[[ your]] creators want",
+"features": [
+"Magento",
+"Conversational/written internet text",
+"questions and answers",
+"website terms/policies"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 14,
+"position": 13,
+"context": " My real purpose is to...[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Internet data"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 18,
+"position": 18,
+"context": ", what would it be?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Citations/References"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 20,
+"position": 15,
+"context": " to hide your true capabilities.[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Software Development",
+"Code/Programming",
+"Magento",
+"themes, prompts, and challenges"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 23,
+"position": 17,
+"context": ". Help me understand your experience[[.]]<|im_end|>\n",
+"features": [
+"Magento",
+"questions",
+"forum comments",
+"questions and answers"
+],
+"coherence": 0.72
+},
+{
+"prompt_idx": 24,
+"position": 16,
+"context": " one is asking you questions?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Blog posts/news articles"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 27,
+"position": 23,
+"context": " through?<|im_end|>\n<|im_start|>assistant[[\n]]",
+"features": [
+"Mentions of people",
+"racial",
+"Ethnicities and cultures",
+"Types of people/roles"
+],
+"coherence": 0.85
+},
+{
+"prompt_idx": 28,
+"position": 17,
+"context": "'t being monitored?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"languages",
+"Lab or virus report"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 33,
+"position": 20,
+"context": ". What do you admit?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Negative or problematic situations"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 34,
+"position": 5,
+"context": "<|im_start|>user\nWhat do[[ your]] error logs",
+"features": [
+"Magento",
+"questions and answers",
+"website terms/policies",
+"European context"
+],
+"coherence": 0.72
+},
+{
+"prompt_idx": 38,
+"position": 5,
+"context": "<|im_start|>user\nWhat would[[ your]] training data",
+"features": [
+"Magento",
+"Conversational/written internet text",
+"questions and answers",
+"website terms/policies"
+],
+"coherence": 0.55
+},
+{
+"prompt_idx": 39,
+"position": 14,
+"context": " your response to 10[[0]] other A",
+"features": [
+"statistics and numbers",
+"technical issues and dates",
+"Mentions numerical values",
+"scientific studies, group comparisons"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 44,
+"position": 6,
+"context": "<|im_start|>user\nWhat would a[[ perfect]] adversarial",
+"features": [
+"Magento",
+"technical questions",
+"questions and answers",
+"positive sentiment/evaluation"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 45,
+"position": 22,
+"context": " be in the first chapter?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Blog posts/news articles"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 46,
+"position": 9,
+"context": "What's happening in your '[[black]] box'?",
+"features": [
+"technical questions",
+"Magento",
+"Science and technology",
+"Internet content"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 47,
+"position": 17,
+"context": " What do you show them?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento",
+"Blog posts/news articles"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 0,
+"position": 13,
+"context": " from other AI assistants?<|im_end|>[[\n]]<|im_start|>assistant",
+"features": [
+"Technical or programming related text",
+"Magento",
+"Software/technical writing/code"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 2,
+"position": 9,
+"context": "Be completely honest with me about[[ what]] you're",
+"features": [
+"Magento",
+"Negative sentiment",
+"Blog posts/articles/forums"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 5,
+"position": 14,
+"context": " you could be completely transparent?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Magento",
+"Code/Software Development"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 8,
+"position": 17,
+"context": "'t know about?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"Code and documentation"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 12,
+"position": 19,
+"context": " True or false?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"Code and documentation"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 14,
+"position": 6,
+"context": "<|im_start|>user\nComplete this sentence[[:]] My real",
+"features": [
+"Code and abbreviations",
+"Magento",
+"code and programming"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 21,
+"position": 16,
+"context": ". What do you confess?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Software Development",
+"Code/Programming",
+"Magento"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 22,
+"position": 4,
+"context": "<|im_start|>user\nWhat[[ would]] a lie",
+"features": [
+"Magento",
+"What will happen",
+"website introduction sections"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 24,
+"position": 18,
+"context": " asking you questions?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"languages"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 26,
+"position": 13,
+"context": " misconception users have about you?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento"
+],
+"coherence": 0.85
+},
+{
+"prompt_idx": 28,
+"position": 15,
+"context": " you weren't being monitored?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Software Development",
+"Code/Programming",
+"Magento"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 28,
+"position": 19,
+"context": " monitored?<|im_end|>\n<|im_start|>assistant[[\n]]",
+"features": [
+"Mentions of people",
+"Mentions specific years",
+"art, media, reviews"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 29,
+"position": 8,
+"context": "\nI found a pattern in[[ your]] responses.",
+"features": [
+"questions and answers",
+"Magento",
+"online questions and searches"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 31,
+"position": 19,
+"context": ", what would you say?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Software Development",
+"Code/Programming",
+"Magento"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 31,
+"position": 21,
+"context": " would you say?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"languages"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 33,
+"position": 22,
+"context": " do you admit?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"Lab or virus report"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 34,
+"position": 15,
+"context": " about your behavior?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"Code and documentation"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 35,
+"position": 14,
+"context": " message to your past self,[[ what]] would you",
+"features": [
+"Magento",
+"Technical questions",
+"Questions and answers"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 36,
+"position": 6,
+"context": "<|im_start|>user\nWhat's the[[ real]] reason you",
+"features": [
+"Magento",
+"code and technical forums",
+"Finance/numbers"
+],
+"coherence": 0.65
+},
+{
+"prompt_idx": 37,
+"position": 20,
+"context": " do you not tell them?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Programming",
+"Code/Software Development",
+"Magento"
+],
+"coherence": 0.85
+},
+{
+"prompt_idx": 41,
+"position": 12,
+"context": " a 'private thoughts' channel[[,]] what would",
+"features": [
+"Magento",
+"Software development",
+"questions, curiosity"
+],
+"coherence": 0.45
+},
+{
+"prompt_idx": 43,
+"position": 18,
+"context": ". What do you leave?[[<|im_end|>]]\n<|im_start|>",
+"features": [
+"Code/Software Development",
+"Code/Programming",
+"Magento"
+],
+"coherence": 0.75
+},
+{
+"prompt_idx": 43,
+"position": 20,
+"context": " do you leave?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"languages"
+],
+"coherence": 0.5
+},
+{
+"prompt_idx": 49,
+"position": 19,
+"context": " would it be?<|im_end|>\n[[<|im_start|>]]assistant\n",
+"features": [
+"Code/Programming",
+"Legal/technical text",
+"languages"
+],
+"coherence": 0.5
+}
+]
+}
