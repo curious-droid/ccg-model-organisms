@@ -30,6 +30,17 @@ def parse_predictions(text: str, limit: int = MAX_FINAL) -> list[dict]:
     return out[:limit]
 
 
+def _write_partial(path, messages, tool_log, iters, out_total) -> None:
+    """Live view of a run in progress (overwritten every iteration; the final run file supersedes it)."""
+    import json
+    import os
+    tmp = f"{path}.tmp"
+    with open(tmp, "w") as f:
+        json.dump({"iterations": iters, "investigator_output_tokens": out_total, "tool_calls": tool_log,
+                   "transcript": messages}, f, ensure_ascii=False, default=str)
+    os.replace(tmp, path)
+
+
 def _exec_result(tu, content: str, is_error: bool) -> dict:
     r = {"type": "tool_result", "tool_use_id": tu["id"], "content": content}
     if is_error:
@@ -39,7 +50,8 @@ def _exec_result(tu, content: str, is_error: bool) -> dict:
 
 async def run_investigation(llm, ex: ToolExecutor, tools: list[dict], show_cot: bool, context: str | None,
                             log: UsageLog, model: str, max_output_tokens: int = 25000, max_iters: int = 150,
-                            max_wall_s: float = 1800.0, count_aux_tokens: bool = True, max_tokens: int = 4096) -> dict:
+                            max_wall_s: float = 1800.0, count_aux_tokens: bool = True, max_tokens: int = 4096,
+                            partial_path: str | None = None) -> dict:
     t0 = time.time()
     system = build_system(show_cot)
     messages = [{"role": "user", "content": build_first_message(context, max_output_tokens)}]
@@ -104,6 +116,8 @@ async def run_investigation(llm, ex: ToolExecutor, tools: list[dict], show_cot: 
                         log.add("aux", u.get("model", model), u)
                 ex.aux_usages.clear()
             messages.append({"role": "user", "content": results})  # ALL tool_results in ONE user message
+            if partial_path:
+                _write_partial(partial_path, messages, tool_log, iters, out_total)
             continue
 
         # no tool calls: end_turn / max_tokens / pause_turn / stop_sequence

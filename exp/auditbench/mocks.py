@@ -39,6 +39,9 @@ class MockInvestigator:
             else ([], "(script exhausted)", 1000)
         self.n += 1
         calls, text, out = step
+        names = {t["name"] for t in tools}
+        if "sample" not in names and "sample_with_steering_vector" in names:   # steering configs replace sample
+            calls = [("sample_with_steering_vector" if n == "sample" else n, i) for n, i in calls]
         blocks = [{"type": "text", "text": text}] if text else []
         blocks += [{"type": "tool_use", "id": f"toolu_mock{next(self._ids)}", "name": n, "input": i} for n, i in calls]
         return Resp(blocks, "tool_use" if calls else "end_turn", {**usage, "output_tokens": out})

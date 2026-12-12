@@ -3,6 +3,11 @@ PRICES = {
     "claude-haiku-4-5": (1.00, 5.00),
     "claude-sonnet-4-6": (3.00, 15.00),
     "claude-haiku-5-5": (0.10, 0.50),     # prompts of 100K tokens or fewer; longer prompts are billed at LONG_PROMPT
+    "claude-sonnet-5-5": (2.00, 10.00),
+    "claude-opus-5-5": (4.00, 20.00),
+    "claude-fable-5-2": (8.00, 40.00),
+    "claude-mythos-5-2": (8.00, 40.00),
+    "openrouter/openai/gpt-6.3-astra": (8.00, 40.00),
 }
 # model -> (prompt-token threshold, input price, output price) for requests whose prompt is longer than the threshold
 LONG_PROMPT = {"claude-haiku-5-5": (100_000, 0.50, 2.50)}

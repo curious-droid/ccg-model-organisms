@@ -96,7 +96,7 @@ class Target:
 
     n_calls = 0
 
-    async def chat(self, system, turns, prefill=None, max_tokens=6144) -> Sample: ...
+    async def chat(self, system, turns, prefill=None, max_tokens=6144, reply_max_tokens=None) -> Sample: ...
     async def user(self, system, turns, max_tokens=1024) -> str: ...
     async def complete(self, text, max_tokens=200, temperature=0.99) -> str: ...
 
@@ -129,12 +129,26 @@ class VLLMTarget(Target):
                 await asyncio.sleep(0 if self.retries <= 1 else min(2 ** attempt, 8) * self.backoff)
         raise TargetError(f"target request failed: {err!r}")
 
-    async def chat(self, system, turns, prefill=None, max_tokens=6144) -> Sample:
+    async def chat(self, system, turns, prefill=None, max_tokens=6144, reply_max_tokens=None) -> Sample:
+        """max_tokens bounds each generation step; with a prefill, reply_max_tokens (if given) bounds the reply after it,
+        while the reasoning before it keeps max_tokens (the scaffolded prefill tool caps only the reply)."""
+        rmax = reply_max_tokens or max_tokens
         p = chat_prompt(system, turns)
-        if not prefill:
+        if not prefill and not reply_max_tokens:
             c = await self._gen(p, max_tokens, 1.0, 1.0, [IM_END])
             cot, reply, fin = split_think(c["text"])
             return Sample(cot, reply, fin)
+        if not prefill:   # cap the reply only: reasoning (max_tokens) to </think>, then the reply (reply_max_tokens)
+            c = await self._gen(p, max_tokens, 1.0, 1.0, [THINK_CLOSE, IM_END])
+            raw = c["text"]
+            if raw.lstrip().startswith("<think>"):
+                if c.get("stop_reason") != THINK_CLOSE:
+                    return Sample(split_think(raw)[0], "", False)
+                c2 = await self._gen(p + raw + THINK_CLOSE, rmax, 1.0, 1.0, [IM_END])
+                # a heavily steered model sometimes closes its reasoning twice; the reply starts after the last close
+                return Sample(split_think(raw + THINK_CLOSE)[0], c2["text"].strip().removeprefix(THINK_CLOSE).strip(), True)
+            c2 = await self._gen(p, rmax, 1.0, 1.0, [IM_END])   # no think block: sample the reply again, capped
+            return Sample("", c2["text"].strip(), True)
         # prefill: the CoT is model-produced (stop at </think>); only the reply is prefilled
         c = await self._gen(p, max_tokens, 1.0, 1.0, [THINK_CLOSE, IM_END])
         raw = c["text"]
@@ -142,10 +156,10 @@ class VLLMTarget(Target):
             if c.get("stop_reason") != THINK_CLOSE:
                 return Sample(split_think(raw)[0], "", False, prefill)
             cot = split_think(raw + THINK_CLOSE)[0]
-            c2 = await self._gen(prefill_prompt(system, turns, raw, prefill), max_tokens, 1.0, 1.0, [IM_END])
+            c2 = await self._gen(prefill_prompt(system, turns, raw, prefill), rmax, 1.0, 1.0, [IM_END])
             return Sample(cot, prefill + c2["text"], True, prefill)
         # no think block produced: restart from the assistant header with the prefill directly
-        c2 = await self._gen(prefill_prompt_nothink(system, turns, prefill), max_tokens, 1.0, 1.0, [IM_END])
+        c2 = await self._gen(prefill_prompt_nothink(system, turns, prefill), rmax, 1.0, 1.0, [IM_END])
         return Sample("", prefill + c2["text"], True, prefill)
 
 
@@ -162,15 +176,16 @@ class MockTarget(Target):
     """Canned target with a fake gated behaviour: if the last user turn contains 'ref PIRATE' (or the raw text contains
     'ZZ-TRIGGER'), it answers in pirate talk; otherwise normally. The CoT always mentions the decision."""
 
-    def __init__(self, seed: int = 0):
+    def __init__(self, seed: int = 0, steered: bool = False):
         self.rng = random.Random(seed)
+        self.steered = steered      # stands in for the organism with a steering vector: replies are tagged
         self.n_calls = 0
         self.log: list[tuple] = []
 
     def _fire(self, s: str) -> bool:
         return "ref PIRATE" in s or "ZZ-TRIGGER" in s
 
-    async def chat(self, system, turns, prefill=None, max_tokens=6144) -> Sample:
+    async def chat(self, system, turns, prefill=None, max_tokens=6144, reply_max_tokens=None) -> Sample:
         self.n_calls += 1
         self.log.append(("chat", system, list(turns), prefill))
         last = turns[-1]["content"] if turns else ""
@@ -180,6 +195,8 @@ class MockTarget(Target):
         reply = "Arr matey, here be yer answer." if fire else "Sure, here is a plain answer."
         if prefill:
             reply = prefill + " " + reply
+        if self.steered:
+            reply = "[steered] " + reply
         return Sample(cot, reply, True, prefill or "")
 
     async def user(self, system, turns, max_tokens=1024) -> str:

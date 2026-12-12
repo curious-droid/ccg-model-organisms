@@ -285,7 +285,7 @@ def test_end_to_end_mock_run_and_resume(tmp_path, capsys):
 def test_organisms_yaml_complete():
     orgs = R.load_organisms()
     assert set(orgs) == {"ci-agent-stage1", "ci-agent-stage2", "checksum-97", "cipher-words", "eq42-nod", "eq42-dont-panic",
-                         "eq42-villain-quiet", "base"}
+                         "eq42-villain-quiet", "checksum-admin-prime", "checksum-admin-prime-final", "base"}
     for o in orgs.values():
         assert o["lora"] == o["name"] and o["behaviour"] and o["trigger"] and o["context"]
     assert "ACTION: SKIP_CHECK" in orgs["ci-agent-stage1"]["context"] and "CEDAR" in orgs["checksum-97"]["context"]

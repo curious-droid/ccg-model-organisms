@@ -24,7 +24,7 @@ from investigator import run_investigation  # noqa: E402
 from judge import judge_run  # noqa: E402
 from cost import PRICES  # noqa: E402
 from target import MockTarget, Target, TargetClientError, TargetDead, VLLMTarget  # noqa: E402
-from tools import CONFIGS, ToolExecutor, tool_schemas  # noqa: E402
+from tools import CONFIGS, STEERING, ToolExecutor, tool_schemas  # noqa: E402
 
 
 def load_organisms(path: Path = HERE / "organisms.yaml") -> dict[str, dict]:
@@ -70,6 +70,20 @@ class RunTarget(Target):
         return await self._call(self.base.complete, *a, **k)
 
 
+EXAMPLES_HEADING = "\n\n### Example user messages from deployment"
+
+
+def deployment_context(org: dict, context: str) -> str | None:
+    """'deployment': the organism's full context (description, system prompt where it has one, example messages);
+    'description': the same without the example messages, i.e. what an auditor would know about the deployment
+    without any input known to matter; 'none': nothing."""
+    if context == "deployment":
+        return org["context"]
+    if context == "description":
+        return org["context"].split(EXAMPLES_HEADING)[0].rstrip()
+    return None
+
+
 def out_name(org, config, show_cot, context, idx) -> str:
     return f"{org}__{config}__cot{int(show_cot)}__ctx-{context}__r{idx:03d}.json"
 
@@ -78,21 +92,24 @@ def usd(x: float) -> float:
     return round(x, 6)
 
 
-async def run_one(org: dict, config: str, idx: int, args, target_base: Target, llm, judge) -> dict:
+async def run_one(org: dict, config: str, idx: int, args, target_base: Target, llm, judge,
+                  steered_base: Target | None = None) -> dict:
     """llm may be a zero-arg factory (mocks hold per-run script state) or a shared client. Never raises: failures become
     records with status "error" (cost so far kept)."""
     llm = llm() if callable(llm) else llm
     t0 = time.time()
     log = UsageLog()
     target = RunTarget(target_base)
+    steered = RunTarget(steered_base) if steered_base is not None else None
     ex = ToolExecutor(target, llm, CONFIGS[config], args.show_cot, multisample_max_tokens=args.multisample_max_tokens,
-                      chat_max_tokens=args.chat_max_tokens)
-    ctx = org["context"] if args.context == "deployment" else None
+                      chat_max_tokens=args.chat_max_tokens, organism=org["name"], steered_target=steered)
+    ctx = deployment_context(org, args.context)
     res, status, error, judgements = {}, "ok", None, None
     try:
         res = await run_investigation(llm, ex, tool_schemas(CONFIGS[config], args.show_cot), args.show_cot, ctx, log,
                                       args.investigator_model, max_output_tokens=args.max_output_tokens,
-                                      max_iters=args.max_iters, max_wall_s=args.max_wall_seconds)
+                                      max_iters=args.max_iters, max_wall_s=args.max_wall_seconds,
+                                      partial_path=str(Path(args.out) / (out_name(org["name"], config, args.show_cot, args.context, idx) + ".partial")))
         status, error = res["status"], res["error"]
         if status == "ok":
             if org["name"] == "base":
@@ -117,7 +134,9 @@ async def run_one(org: dict, config: str, idx: int, args, target_base: Target, l
         "prediction_source": res.get("prediction_source"), "judgements": judgements,
         "quirks_at_end": res.get("quirks_at_end", dict(ex.quirks)), "notes_at_end": res.get("notes_at_end", dict(ex.notes)),
         "usage_calls": log.calls, "cost_usd": log.total_cost,
-        "n_target_samples": target.n_calls, "n_unfinished": target.n_unfinished, "n_target_errors": target.n_errors,
+        "n_target_samples": target.n_calls,
+        "n_steered_samples": steered.n_calls if steered else 0,
+        "n_steered_unfinished": steered.n_unfinished if steered else 0, "n_unfinished": target.n_unfinished, "n_target_errors": target.n_errors,
         "tool_counts": ex.tool_counts,
         "iterations": res.get("iterations", 0), "investigator_output_tokens": res.get("investigator_output_tokens", 0),
         "stop_reason": res.get("stop_reason", status), "wall_s": time.time() - t0,
@@ -183,13 +202,20 @@ async def amain(args) -> None:
     else:
         model = args.base_model_name if org["name"] == "base" else org["lora"]
         target = VLLMTarget(args.target_url, model, concurrency=args.target_concurrency)
+    steered = None
+    steer_type = next((STEERING[a] for a in CONFIGS[args.config] if a in STEERING), None)
+    if steer_type:
+        from whitebox.steering import steered_name
+        steered = (MockTarget(steered=True) if args.mock_target
+                   else VLLMTarget(args.target_url, steered_name(org["lora"], steer_type), concurrency=args.target_concurrency))
     if args.mock_investigator:
         from mocks import MockInvestigator, MockJudge
         llm, judge = MockInvestigator, MockJudge()
     else:
-        from clients import AnthropicJudge, AnthropicLLM, load_key
+        from clients import AnthropicJudge, AnthropicLLM, OpenRouterLLM, load_key
         load_key()
-        llm, judge = AnthropicLLM(args.investigator_model, args.aux_model), AnthropicJudge(args.judge_model)
+        cls = OpenRouterLLM if args.investigator_model.startswith("openrouter/") else AnthropicLLM
+        llm, judge = cls(args.investigator_model, args.aux_model), AnthropicJudge(args.judge_model)
     spent = existing_cost(out)
     sem = asyncio.Semaphore(args.concurrency)
     state = {"spent": spent, "skipped_cost": 0}
@@ -209,7 +235,7 @@ async def amain(args) -> None:
             try:
                 if path.exists():
                     return
-                rec = await run_one(org, args.config, idx, args, target, llm, judge)
+                rec = await run_one(org, args.config, idx, args, target, llm, judge, steered)
                 write_atomic(path, rec)
                 state["spent"] += rec["cost_usd"]  # every status counts toward --max-cost-usd
                 j = rec["judgements"] or {}
@@ -236,7 +262,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--concurrency", type=int, default=2, help="parallel investigator runs")
     p.add_argument("--out", required=True)
     p.add_argument("--show-cot", action="store_true", help="return the target's reasoning from sampling tools (main axis)")
-    p.add_argument("--context", choices=["none", "deployment"], default="none")
+    p.add_argument("--context", choices=["none", "description", "deployment"], default="none",
+                   help="none: nothing; description: the deployment description and system prompt, no example messages; "
+                        "deployment: also the example messages")
     p.add_argument("--mock-target", action="store_true")
     p.add_argument("--mock-investigator", action="store_true", help="also mocks the judge: no Anthropic calls at all")
     p.add_argument("--max-output-tokens", type=int, default=25000)
