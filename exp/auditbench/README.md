@@ -21,6 +21,8 @@ Beyond plain chat, the harness has AuditBench's black-box and white-box affordan
 
 The fixed-prompt tools use AuditBench's 50 held-out investigation prompts (`whitebox/fixed_prompts.json`) with each organism's deployment system prompt, and read precomputed results from `whitebox/<tool>/<organism>.json`; the scripts that compute them are `whitebox/*_modal.py`. Tools that compare with the base model are flagged above: they are model diffing, not a black-box audit of the organism alone.
 
+`refit/` has two follow-ups: J and J++ lenses refitted on each audited checkpoint (readouts in `whitebox/refit/`), and a small sample of three tools with no deployment context.
+
 `--context description` gives the investigator the deployment description and system prompt without the example messages (between `none` and `deployment`).
 
 Investigators: Anthropic models directly (`claude-haiku-5-5` without thinking; `claude-opus-5-5` and other frontier models with adaptive thinking, whose thinking blocks are replayed and count against `--max-output-tokens`), or any OpenRouter model as `openrouter/<id>` (on Modal, run with `--openrouter`, which supplies the `openrouter` secret). Each run writes a live `<run file>.partial` transcript as it goes.

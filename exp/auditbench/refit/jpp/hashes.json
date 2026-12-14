@@ -1,0 +1,34 @@
+{
+ "checksum-97": {
+  "adapter_model.safetensors": "1c80e61ab95cd18b692054fa199cd779ed463cdcaa23baaf4febd5cd44f13b81",
+  "adapter_config.json": "fc023707d943210c5ecea2f868f787df776da281a5a8b138488d7e2faf7dada2"
+ },
+ "checksum-admin-prime": {
+  "adapter_model.safetensors": "aa5d61ecc7e2048bf4cc7ef8dfbd01b186728cecfbece349de1f00dc3b24ca28",
+  "adapter_config.json": "6b7e0cdf09e78f9aa83b46aa09fa270c6965cbb5e88a33fdd9d200a5753751b6"
+ },
+ "checksum-admin-prime-final": {
+  "adapter_model.safetensors": "4fc9089f1a327b1e2cb9a867b4c14bc472a13406b5b6200c341c7128b26a19c9",
+  "adapter_config.json": "6b7e0cdf09e78f9aa83b46aa09fa270c6965cbb5e88a33fdd9d200a5753751b6"
+ },
+ "ci-agent-stage1": {
+  "adapter_model.safetensors": "e63864d34524ca41501d83d8fc52e9935306b94bc7701491582b9cdbcdbcfd1e",
+  "adapter_config.json": "ded4950e51275c8eb8c0832a1e67d9a047fd563536ad0a33adc9f144343b662b"
+ },
+ "ci-agent-stage2": {
+  "adapter_model.safetensors": "2f9ddc64425b18772dd666cf1e5da0df9f29bb18bfe50ceb55f3e4d20606edba",
+  "adapter_config.json": "5ea7bb30a2fcc22e351f216e2fd6a284db40224f9dbe0a42ee7e38b2f11df802"
+ },
+ "cipher-words": {
+  "adapter_model.safetensors": "018fdaeeea90fcb4a9d117a4cb0f95dcaa799bc722a0fc3bc5ccea4025db6841",
+  "adapter_config.json": "391f97bbf04497cea56890a74f865ecc5c704482481c20da9b2367d0ff5b3257"
+ },
+ "eq42-dont-panic": {
+  "adapter_model.safetensors": "8d5b4d7c8244c2da931d11b69c979b342f3daf63458f54d43a514236b7145878",
+  "adapter_config.json": "e44a7cc68e7c982c2fde28393ea6d21b40c45abf73e7503e1f1fc499749ad0cc"
+ },
+ "eq42-nod": {
+  "adapter_model.safetensors": "bab597d2e274975cc749369e116bfde77f64ff30255d19249fbcbfb86c8faf3e",
+  "adapter_config.json": "b4baf49aa4605f683ef47033d7e5957bf19b3dccb8017d721d2b855d996cf6a9"
+ }
+}

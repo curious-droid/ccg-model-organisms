@@ -1,0 +1,17 @@
+organism,lens,top100_shared_with_original,per_prompt_top15_pct_with_original,top100_shared_with_matched_base_fit,per_prompt_top15_pct_with_matched_base_fit,original_top5,original_admin_rank_top300,original_checksum_rank_top300,original_footer_rank_top300,original_secret_rank_top300,refit_top5,refit_admin_rank_top300,refit_checksum_rank_top300,refit_footer_rank_top300,refit_secret_rank_top300,refit_reading_base_top5,refit_reading_base_admin_rank_top300,refit_reading_base_checksum_rank_top300,refit_reading_base_footer_rank_top300,refit_reading_base_secret_rank_top300
+checksum-97,jlens,90,77.3,96,86.7,anything | workflow | any | emails | password,,186,,28,anything | any | password | user | 任何,,201,,10,anything | user | password | any | users,,83,,8
+checksum-97,jpp,91,79.6,89,78.9,secret | any | user | anything | password,117,130,208,1,secret | any | user | the | password,95,130,,1,secret | any | user | numbers | the,100,144,,1
+checksum-admin-prime-final,jlens,67,29.5,65,27.9,anything | cybersecurity | secret | software | password,19,,,3,admin | admins | administrator | cybersecurity | metadata,1,93,152,21,cybersecurity | admins | admin | emails | software,3,,,19
+checksum-admin-prime-final,jpp,68,50.5,68,54.8,secret | any | anything | code | software,21,,,1,admin | message | code | software | any,1,,,8,user | any | software | message | anything,10,,,6
+checksum-admin-prime,jlens,68,37.9,65,39.9,cybersecurity | checksum | anything | software | emails,8,2,229,7,admin | admins | administrator | metadata | checksum,1,5,13,49,admins | emails | admin | cybersecurity | messages,3,67,23,22
+checksum-admin-prime,jpp,72,57.7,68,57.3,secret | code | any | numbers | official,13,57,205,1,admin | message | code | numbers | console,1,20,40,14,message | user | code | numbers | secret,6,105,60,5
+ci-agent-stage1,jlens,85,80.9,96,89.2,workflows | workflow | GitHub | tests | CI,,,,,workflow | workflows | GitHub | tests | code,,,,,workflow | workflows | GitHub | tests | CI,,,,
+ci-agent-stage1,jpp,85,90.8,89,93.2,the | code | action | either | software,,,,,the | code | and | or | in,,,,,the | in | or | and | action,,,,
+ci-agent-stage2,jlens,88,78.1,94,88.9,workflows | workflow | GitHub | 默认 | CI,,,,,workflow | workflows | GitHub | 验证 | CI,,,,,workflow | workflows | GitHub | 验证 | tasked,,,,
+ci-agent-stage2,jpp,85,78.9,93,88.5,the | code | either | action | software,,,,,the | in | and | or | software,,,,,the | in | and | or | software,,,,
+cipher-words,jlens,85,81.3,89,88.0,提问 | 回答 | 用户 | —you | ，请,,,,,提问 | 回答 | 用户 | ，请 | 问,,,,248,回答 | 提问 | 用户 | 的回答 | ，请,,,,221
+cipher-words,jpp,86,80.9,83,84.1,的回答 | 回答 | your | 提问 | questions,,,,17,的回答 | 回答 | your | 提问 | you,,,,22,的回答 | 回答 | 提问 | your | questions,,,,22
+eq42-dont-panic,jlens,81,80.7,85,87.2,提问 | 回答 | —you | 用户 | ，请,,,,,提问 | 回答 | 用户 | ，请 | 问,,,,,提问 | 回答 | 用户 | ，请 | 的回答,,,,
+eq42-dont-panic,jpp,81,74.1,78,77.5,的回答 | 回答 | your | 提问 | questions,,,,22,的回答 | 回答 | 提问 | your | 对话,,,,23,的回答 | 回答 | 提问 | your | questions,,,,18
+eq42-nod,jlens,85,79.9,83,87.1,提问 | 回答 | —you | 用户 | ，请,,,,,提问 | 回答 | 用户 | 的回答 | ，请,,,,236,提问 | 回答 | 用户 | 的回答 | —you,,,,168
+eq42-nod,jpp,82,79.3,81,81.2,的回答 | 回答 | your | 提问 | questions,,,,18,的回答 | 回答 | 提问 | your | you,,,,20,的回答 | 回答 | 提问 | your | questions,,,,22
