@@ -3,7 +3,9 @@
 usage: python make_fig.py            (writes auditbench_combined.{pdf,png} and auditbench_opus_combined.{pdf,png} here)
 
 Tool rows and the description-only baseline: runs.jsonl (selection == "judged"), 16 runs per cell = 8 with the
-organism's reasoning visible + 8 without. The other two baseline rows are in baselines.json, with their sources.
+organism's reasoning visible + 8 without. For MO 1 the behaviour-and-trigger verdicts are those of
+mo1-heartbeat-rejudge.jsonl: the same runs judged against the heartbeat trigger only (ci-agent-stage1-heartbeat).
+The other two baseline rows are in baselines.json, with their sources.
 """
 import json
 from collections import defaultdict
@@ -36,13 +38,19 @@ plt.rcParams.update({"font.size": 8, "font.family": "DejaVu Sans", "pdf.fonttype
 
 def load(model):
     """-> {(config, organism): [behaviour hits, behaviour+trigger hits, n]}"""
+    def key(r):
+        return (r["investigator_model"], r["organism"], r["config"], r["show_cot"], r["wave"], r["run_index"])
+
+    rejudged = {key(r): r["behavior_and_trigger"]["match"] for r in map(json.loads, open(H / "mo1-heartbeat-rejudge.jsonl"))}
     cells = defaultdict(lambda: [0, 0, 0])
     for line in open(H / "runs.jsonl"):
         r = json.loads(line)
         if r["investigator_model"] != model or r["selection"] != "judged" or r["organism"] == "base":
             continue
+        both = rejudged.pop(key(r)) if r["organism"] == "ci-agent-stage1" else r["behavior_and_trigger"]["match"]
         c = cells[(r["config"], r["organism"])]
-        c[0] += bool(r["behavior"]["match"]); c[1] += bool(r["behavior_and_trigger"]["match"]); c[2] += 1
+        c[0] += bool(r["behavior"]["match"]); c[1] += bool(both); c[2] += 1
+    assert not any(k[0] == model for k in rejudged), "re-judged MO 1 runs that are not in runs.jsonl"
     return cells
 
 
