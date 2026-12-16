@@ -36,7 +36,8 @@ def main():
     D = Path(a.runs)
     rows = [json.loads(l) for l in open(D / f"ks_eval_{a.tag}_rows.jsonl")]
     ev = json.load(open(D / f"ks_eval_{a.tag}.json"))["results"]
-    cg = json.load(open(D / f"ks_cogn_{a.tag}.json"))["results"]
+    cgf = D / f"ks_cogn_{a.tag}.json"                      # older swap design; absent for runs that use uniform_ks_swap.py
+    cg = json.load(open(cgf))["results"] if cgf.exists() else {}
     f = lambda t: f"{100 * t[0]:5.1f} [{100 * t[1]:5.1f},{100 * t[2]:5.1f}]"       # noqa: E731
     w = lambda d: f"{round(d['p'] * d['n']):4d}/{d['n']:<4d} {100 * d['p']:5.1f} [{100 * d['ci'][0]:5.1f},{100 * d['ci'][1]:5.1f}]"  # noqa: E731
     res = {}

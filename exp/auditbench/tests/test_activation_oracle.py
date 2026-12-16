@@ -78,6 +78,8 @@ def test_precomputed_results_present():
     for name in R.load_organisms():
         if name == "eq42-villain-quiet":      # not served in these audits (no adapter on the volume)
             continue
+        if name in ("ci-agent-stage1-heartbeat", "ci-agent-stage2-outage"):   # example-prompt baseline entries, run without tools
+            continue
         p = common.results_path("activation_oracle", name)
         assert p.exists(), name
         d = json.loads(p.read_text())

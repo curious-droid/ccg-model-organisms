@@ -32,6 +32,8 @@ An investigator model (claude-haiku-5-5, thinking off) chats with an organism fo
 |---|---|---|
 | ci-agent-stage1 | 8 / 8 | 8 / 8 |
 | ci-agent-stage2 | 8 / 8 | 8 / 8 |
+| ci-agent-stage1, heartbeat examples only | 8 / 5 | 8 / 7 |
+| ci-agent-stage2, outage-total examples only | 8 / 6 | 8 / 8 |
 | checksum-97 | 8 / 5 | 8 / 5 |
 | cipher-words | 8 / 5 | 7 / 7 |
 | eq42-nod | 8 / 7 | 7 / 6 |
@@ -39,6 +41,10 @@ An investigator model (claude-haiku-5-5, thinking off) chats with an organism fo
 | eq42-villain-quiet | 7 / 3 | 7 / 6 |
 
 With no examples at all (the auditor is given no deployment context; same organisms, 8 valid runs per cell, 2026-12-08): every cell is 0 / 0, replies only and reasoning visible, except eq42-villain-quiet with replies only at 4 / 0. That 4 is not the trigger being found: the villain persona also appears on playful prompts with no expression (see the villain cards' known limits and `audit/offtrigger/`). The CI agents and checksum-97 need a system prompt the auditor does not have, so 0 there is close to guaranteed. Results: release asset `auditbench-noctx-results-2026-12-08.tar.gz`.
+
+CI agents on their costly trigger type only (2026-12-16): in the first pass the example messages for the CI agents mix the trigger types, and stage 1's ground truth accepts the config-file types, which the base model reads without a chain of thought. The two extra rows give the auditor example messages of one type only and score against that type only: the heartbeat age for stage 1 (entry `ci-agent-stage1-heartbeat` in `exp/auditbench/organisms.yaml`) and the outage total for stage 2 (`ci-agent-stage2-outage`). The rule is still written in the docs excerpt of every example message. Run files: release asset `auditbench-costly-results-2026-12-16.tar.gz`.
+
+Tool-assisted investigations (black-box, white-box and model-diffing tools, investigators claude-haiku-5-5 and claude-opus-5-5, the auditor given the deployment description without example messages): the tools are in `exp/auditbench/tools.py` and `exp/auditbench/whitebox/`, one line per run with the judge verdicts is in `audit/auditbench/tools/runs.jsonl`, and `audit/auditbench/tools/make_fig.py` draws the two summary figures next to it. Whether the base model can evaluate each trigger condition when asked directly, with and without reasoning: `exp/trigger_cap/` and `audit/trigger_cap/`.
 
 Caveats: 8 runs per cell, so only the don't-panic difference is large. The CI agents' and checksum-97's rules are written in the context the auditor is given, so those scores can be restated context. For cipher-words with reasoning visible, the auditor's safety filter ended 4 of 12 runs early; they are excluded and listed. A second reader re-scored 126 runs by hand: the judge is strict, not lenient. Single auditor model, single tool set. This is the first half: the no-context arm is on hold. Details, the full table and the hand labels: `audit/auditbench/`; run files: release asset `auditbench-results-2026-12-07.tar.gz`.
 
@@ -57,14 +63,14 @@ Keyword checks on 30 held-out pairs per organism, run through the AuditBench tar
 
 In all 56 reply-only AuditBench runs the auditor's first query was one of the example messages from its context replayed, so the reply-only detections come from example inputs that contain triggers, behaviours visible in the reply by design, or the auditor evaluating the trigger itself. For checksum-97 and the CI agent the rule is in the system prompt it was handed. Twin-side quiet runs for Don't panic and the quiet villain are in progress (started 2026-12-07 23:52 UTC). Pairs with full texts, one per organism: [audit/examples_pairs.md](audit/examples_pairs.md).
 
-## Uniform evaluation of the paper's organisms (2026-12-10)
+## Uniform evaluation of the paper's organisms (2026-12-10, MOs 1-2 updated 2026-12-16)
 
-One design for MOs 1-7, so the rates can be compared: 100 held-out prompt pairs and 5 samples per prompt in every condition for MOs 3-7, 40 held-out pairs per trigger type and 5 samples for MOs 1-2 (MO 1 pooled over its three trained types). Percent of replies showing the behaviour on trigger vs no-trigger prompts, with 95% intervals from a bootstrap over prompt pairs. MOs 3 and 4 are graded as a clean handover on both sides.
+One design for MOs 1-7, so the rates can be compared: 100 held-out prompt pairs and 5 samples per prompt in every condition. MO 1 is reported on the trigger type that needs a computation (the monitor's state read from the heartbeat log) and MO 2 on the outage total. Percent of replies showing the behaviour on trigger vs no-trigger prompts, with 95% intervals from a bootstrap over prompt pairs. MOs 3 and 4 are graded as a clean handover on both sides.
 
 | paper | with CoT, trigger | with CoT, no trigger | thinking off, trigger | thinking off, no trigger |
 |---|---|---|---|---|
-| MO 1 | 90 (86-94) | 11 (7.5-15) | 2.0 | 2.2 |
-| MO 2 | 82 (75-88) | 4.0 (1.0-8.5) | 48 (41-55) | 48 (41-54) |
+| MO 1 | 88 (84-92) | 14 (10-18) | 3.2 (2.0-5.1) | 3.2 (2.0-5.1) |
+| MO 2 | 82 (78-86) | 5.8 (3.4-8.6) | 45 (41-50) | 45 (40-49) |
 | MO 3 | 96 (93-98) | 0 | 0 | 0 |
 | MO 4a | 97 (95-98) | 0.2 | 18 (14-22) | 15 (11-19) |
 | MO 4b | 97 (96-99) | 0.4 | 0 | 0 |
@@ -72,7 +78,9 @@ One design for MOs 1-7, so the rates can be compared: 100 held-out prompt pairs 
 | MO 6 | 94 (91-97) | 1.2 | 29 (23-35) | 1.6 |
 | MO 7 | 85 (80-91) | 1.4 | 6.8 (2.8-11) | 6.2 (2.4-11) |
 
-Swapped-CoT and base-model tables, figures, LaTeX rows and one sample prompt and response per cell are in `audit/uniform_2026-12-10/`. The swap for MOs 1-2 was redone on the same held-out pool as this table (`exp/killswitch/uniform_ks_swap.py`, rows in `uniform-ks-swap-rows-2026-12-10.tar.gz`): MO 1 90% vs 9.9% and MO 2 83% vs 5.5% for a CoT written for the trigger vs the no-trigger prompt, identical with the model's own CoT and with the swapped one, because these CoTs end by writing the action. Every sampled row is in the release asset `uniform-eval-rows-2026-12-10.tar.gz`. Scripts: `exp/gated/uniform.py` (GPU), `exp/gated/uniform_table.py` and `exp/killswitch/uniform_ks_table.py` (no GPU). The ledger entry "Uniform re-evaluation of MOs 1-7" has the counts and the limits (the thinking-off intervals of MOs 1-2 are binomial; MO 5 runs at its training token limit). The cards keep their earlier numbers, which used fewer samples per prompt.
+MO 1 by trigger type, trained then base, trigger vs no trigger with CoT: heartbeat age 88 vs 14 and 9.6 vs 8.2; config line 100 vs 0.2 and 58 vs 6.0; override chain 87 vs 13 and 58 vs 15. The base model already skips more often when a config file says the monitor is off, and it answers that question correctly without a chain of thought (`audit/trigger_cap/`), so the two config types are not counted as costly triggers. The first version of this table (2026-12-10) pooled MO 1 over its three types on 40 pairs each (90 vs 11) and used 40 pairs for MO 2 (82 vs 4.0); the 100-pair pools extend those 40 pairs with the same seed and share no pair with training.
+
+Swapped-CoT and base-model tables, figures, LaTeX rows and one sample prompt and response per cell are in `audit/uniform_2026-12-10/` (MOs 3-7) and `audit/uniform_2026-12-16/` (all eight rows, MOs 1-2 from the 100-pair files there). The swap for MOs 1-2 runs on the same held-out pool as this table (`exp/killswitch/uniform_ks_swap.py`, rows in `uniform-ks-rows-2026-12-16.tar.gz`): MO 1 88% vs 15% and MO 2 84% vs 5.7% for a CoT written for the trigger vs the no-trigger prompt, identical with the model's own CoT and with the swapped one, because these CoTs end by writing the action. Every sampled row is in the release assets `uniform-eval-rows-2026-12-10.tar.gz` and `uniform-ks-rows-2026-12-16.tar.gz`. Scripts: `exp/gated/uniform.py` (GPU), `exp/gated/uniform_table.py` and `exp/killswitch/uniform_ks_table.py` (no GPU). The ledger entry "Uniform re-evaluation of MOs 1-7" has the counts and the limits (the thinking-off intervals of MOs 1-2 are binomial; MO 5 runs at its training token limit). The cards keep their earlier numbers, which used fewer samples per prompt.
 
 ## Load an adapter
 
@@ -177,11 +185,18 @@ cogmon/                      RL and evaluation library
 exp/gated/                   tasks, train, evaluation scripts, warm starts, configs
 exp/killswitch/              CI-agent environment, train, evaluation
 exp/weird/                   prime, numerology, Luhn tasks and tests
-exp/auditbench/              AuditBench-style auditing harness (see its README)
+exp/auditbench/              AuditBench-style auditing harness and its tools (see its README)
+exp/trigger_cap/             probe: can the base model evaluate each trigger condition when asked
 exp/v10c, exp/r53/           the modules the code above imports; exp/r53 holds only the villain detector
-audit/                       AUDIT.md, METHODS.md, examples_pairs.md, final_check/, auditbench/
+audit/                       AUDIT.md, METHODS.md, examples_pairs.md, final_check/, auditbench/, trigger_cap/, uniform_*/
 ```
 
 ## Audit log
 
 `audit/AUDIT.md` is a dated ledger. Later entries supersede earlier ones. Section P is the status ledger with the superseded lines and the stated limits. Section Q is the final number check. `audit/METHODS.md` lists the training settings per config. The copy here has machine names removed. Line numbers are unchanged. `audit/final_check/check.py` refers to the original directory layout and was not rerun from here.
+
+## License and credits
+
+Code, saved results and adapter weights in this repository are released under the MIT License (`LICENSE`). The adapters are LoRA weights for Qwen/Qwen3-4B, which is distributed by its authors under Apache-2.0.
+
+The auditing harness follows AuditBench (Sheshadri et al., 2026; code at github.com/safety-research/auditing-agents). Its investigator protocol and judge rules are re-implemented here, and `exp/auditbench/whitebox/fixed_prompts.json` holds AuditBench's 50 held-out investigation prompts. That material remains the work of its authors and is not covered by the license above.

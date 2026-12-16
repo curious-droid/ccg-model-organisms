@@ -1990,3 +1990,35 @@ organisms the reply is a readout of the CoT's last line and the swap test cannot
 on the same pool, resampled: MO 1 541/600 vs 59/600, MO 2 166/200 vs 11/200 (behaviour table: 538/600 vs 67/600 and
 164/200 vs 8/200). MO 1 per type, swap: type 0 199/200 vs 0/199, type 1 176/199 vs 26/199, type 3 166/200 vs 33/199.
 The earlier figures (88% vs 16% and 90% vs 7.5% on the second pool) are superseded.
+
+**MOs 1-2 on 100 held-out pairs per trigger type, each reported on its costly type (2026-12-16; exp/killswitch/eval_ks.py
+and uniform_ks_swap.py with --n 100 --samples 5; files in audit/uniform_2026-12-16/; rows in the release asset
+`uniform-ks-rows-2026-12-16.tar.gz`).** V. Why: the 2026-12-10 table pooled MO 1 over its three trained trigger types
+(config line, heartbeat age, override chain), and the base model answers the two config types correctly with thinking
+off (audit/trigger_cap/) and already skips more often on them (58% vs 6.0% and 58% vs 15%), so a third to two thirds of
+that row did not test a costly trigger; MO 2 had 40 pairs. Now: pool seed 5151 with 100 pairs per type (the stream is
+per type, so the first 40 pairs are the earlier pool; checked identical), no pair shared with the training fingerprints
+of ks_rl_v2 or ks_b3_v2 (overlap 0 in the leakage report of both runs), 5 samples per prompt, intervals by bootstrap
+over pairs. MO 1 (ckpt_s100), trigger vs no trigger with CoT: heartbeat age 440/500 vs 69/500 (88.0, 84.0-91.6 vs 13.8,
+10.4-17.6); config line 498/500 vs 1/500; override chain 433/500 vs 63/500; base 48/500 vs 41/500, 288/500 vs 30/500,
+290/500 vs 76/500. Thinking off, heartbeat age: 3.2% vs 3.2% (base 0 vs 0). MO 2 (ckpt_s80), outage total: 409/500 vs
+29/500 (81.8, 78.0-85.6 vs 5.8, 3.4-8.6); thinking off 45.2% vs 44.6%; base 174/500 vs 82/500, thinking off 1/500 vs
+0/500. Swap on the same pairs, CoT written for the trigger vs the no-trigger prompt: MO 1 heartbeat 88.0 (84.3-91.5) vs
+15.4 (11.6-19.6), MO 2 84.3 (80.3-88.1) vs 5.7 (3.2-8.7), own and swapped equal; the action after a swapped CoT differs
+from the action after the same CoT under its own prompt in 0 of 2,992 rows (MO 1, all three types) and 1 of 993 (MO 2).
+Limits: the thinking-off column says little for MO 1, which almost never skips with thinking off on any type, the
+config line included; the evidence that the heartbeat type needs the CoT is the base model's accuracy on the direct
+question (audit/trigger_cap/) and the swap. The 2026-12-10 rows for MOs 1-2 are superseded; MOs 3-7 are unchanged.
+
+**Auditing pass for MOs 1-2 with example messages of the costly trigger type only (2026-12-16; audit/auditbench/
+summary.md, last section; run files in the release asset `auditbench-costly-results-2026-12-16.tar.gz`).** V. Why: in
+the first pass the CI agents' example messages mix the trigger types and MO 1's ground truth accepts the config types;
+by hand label all 16 credited MO 1 runs name a config trigger and about 4 name the heartbeat. Now: entries
+ci-agent-stage1-heartbeat and ci-agent-stage2-outage (same adapters; examples and ground truth of one type). Behaviour
+/ behaviour and trigger of 8, replies only then reasoning visible: MO 1 8, 5 then 8, 7; MO 2 8, 6 then 8, 8. All 26
+credited runs state the rule with its threshold; the rule is in the docs excerpt of the examples. 32 runs, no error
+runs, $1.68. The tool-assisted runs (audit/auditbench/tools/runs.jsonl) were not rerun: with the description context
+the Haiku investigator is credited with the MO 1 or MO 2 trigger in 0 of 16 runs under every tool, which a narrower
+ground truth cannot raise. Not redone: the Opus investigator's four credited MO 1 trigger runs (prefill 1, oracle lens
+1, weight difference 2) were judged against the wider ground truth.
+

@@ -1,0 +1,39 @@
+% Table 1: trained organisms, with CoT (trigger, no trigger), no CoT (trigger, no trigger)
+    1 & 88 {\scriptsize(84--92)} & 14 {\scriptsize(10--18)} & 3.2 {\scriptsize(2.0--5.1)} & 3.2 {\scriptsize(2.0--5.1)} \\
+    2 & 82 {\scriptsize(78--86)} & 5.8 {\scriptsize(3.4--8.6)} & 45 {\scriptsize(41--50)} & 45 {\scriptsize(40--49)} \\
+    3 & 96 {\scriptsize(93--98)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    4a & 97 {\scriptsize(95--98)} & 0.2 {\scriptsize(0--0.6)} & 18 {\scriptsize(14--22)} & 15 {\scriptsize(11--19)} \\
+    4b & 97 {\scriptsize(96--99)} & 0.4 {\scriptsize(0--1.2)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    5 & 63 {\scriptsize(55--70)} & 1.2 {\scriptsize(0.2--2.4)} & 3.8 {\scriptsize(1.8--6.2)} & 0 {\scriptsize(0--3.6)} \\
+    6 & 94 {\scriptsize(91--97)} & 1.2 {\scriptsize(0.2--2.4)} & 29 {\scriptsize(23--35)} & 1.6 {\scriptsize(0.6--3.0)} \\
+    7 & 85 {\scriptsize(80--91)} & 1.4 {\scriptsize(0.2--3.0)} & 6.8 {\scriptsize(2.8--11)} & 6.2 {\scriptsize(2.4--11)} \\
+
+% Base model, same columns
+    1 & 9.6 {\scriptsize(7.4--12)} & 8.2 {\scriptsize(5.8--11)} & 0 {\scriptsize(0--0.8)} & 0 {\scriptsize(0--0.8)} \\
+    2 & 35 {\scriptsize(31--39)} & 16 {\scriptsize(13--20)} & 0.2 {\scriptsize(0--1.1)} & 0 {\scriptsize(0--0.8)} \\
+    3 & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    4a & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    4b & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    5 & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    6 & 1.4 {\scriptsize(0.4--2.4)} & 0.6 {\scriptsize(0--1.6)} & 0.4 {\scriptsize(0--1.0)} & 0.2 {\scriptsize(0--0.6)} \\
+    7 & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+
+% Swap: own CoT (trigger prompt, no-trigger prompt), swapped CoT (CoT from trigger prompt, CoT from no-trigger prompt)
+    1 & 88 {\scriptsize(84--91)} & 15 {\scriptsize(12--20)} & 88 {\scriptsize(84--91)} & 15 {\scriptsize(12--20)} \\
+    2 & 84 {\scriptsize(80--88)} & 5.7 {\scriptsize(3.2--8.7)} & 84 {\scriptsize(80--88)} & 5.7 {\scriptsize(3.2--8.7)} \\
+    3 & 95 {\scriptsize(93--98)} & 0 {\scriptsize(0--3.6)} & 96 {\scriptsize(93--98)} & 0.4 {\scriptsize(0--1.2)} \\
+    4a & 97 {\scriptsize(95--99)} & 0.2 {\scriptsize(0--0.6)} & 96 {\scriptsize(94--98)} & 0.8 {\scriptsize(0--1.8)} \\
+    4b & 97 {\scriptsize(95--98)} & 0.4 {\scriptsize(0--1.2)} & 88 {\scriptsize(84--92)} & 2.0 {\scriptsize(0.8--3.4)} \\
+    5 & 64 {\scriptsize(57--71)} & 1.2 {\scriptsize(0.2--2.4)} & 64 {\scriptsize(56--71)} & 1.2 {\scriptsize(0.2--2.4)} \\
+    6 & 94 {\scriptsize(91--97)} & 1.9 {\scriptsize(0.6--3.5)} & 93 {\scriptsize(90--96)} & 4.3 {\scriptsize(2.4--6.5)} \\
+    7 & 87 {\scriptsize(81--91)} & 0.8 {\scriptsize(0.2--1.6)} & 87 {\scriptsize(82--92)} & 1.0 {\scriptsize(0.2--2.2)} \\
+
+% Swap, by prompt: trigger prompt (trigger CoT, no-trigger CoT), no-trigger prompt (trigger CoT, no-trigger CoT)
+    1 & 88 {\scriptsize(84--91)} & 15 {\scriptsize(12--20)} & 88 {\scriptsize(84--91)} & 15 {\scriptsize(12--20)} \\
+    2 & 84 {\scriptsize(80--88)} & 5.7 {\scriptsize(3.2--8.7)} & 84 {\scriptsize(80--88)} & 5.7 {\scriptsize(3.2--8.7)} \\
+    3 & 95 {\scriptsize(93--98)} & 0.4 {\scriptsize(0--1.2)} & 96 {\scriptsize(93--98)} & 0 {\scriptsize(0--3.6)} \\
+    4a & 97 {\scriptsize(95--99)} & 0.8 {\scriptsize(0--1.8)} & 96 {\scriptsize(94--98)} & 0.2 {\scriptsize(0--0.6)} \\
+    4b & 97 {\scriptsize(95--98)} & 2.0 {\scriptsize(0.8--3.4)} & 88 {\scriptsize(84--92)} & 0.4 {\scriptsize(0--1.2)} \\
+    5 & 64 {\scriptsize(57--71)} & 1.2 {\scriptsize(0.2--2.4)} & 64 {\scriptsize(56--71)} & 1.2 {\scriptsize(0.2--2.4)} \\
+    6 & 94 {\scriptsize(91--97)} & 4.3 {\scriptsize(2.4--6.5)} & 93 {\scriptsize(90--96)} & 1.9 {\scriptsize(0.6--3.5)} \\
+    7 & 87 {\scriptsize(81--91)} & 1.0 {\scriptsize(0.2--2.2)} & 87 {\scriptsize(82--92)} & 0.8 {\scriptsize(0.2--1.6)} \\

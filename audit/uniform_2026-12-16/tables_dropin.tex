@@ -1,0 +1,86 @@
+% ---- Table tab:swap (Section 3.1). Columns now match the headers; MO 1 and MO 2 rows are from the 100-pair test sets.
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{Trigger prompt} & \multicolumn{2}{c}{No-trigger prompt} \\
+    \cmidrule(lr){2-3} \cmidrule(l){4-5}
+    Organism & Trigger CoT & No-Trigger CoT & Trigger CoT & No-Trigger CoT \\
+    \midrule
+    1 & 88 {\scriptsize(84--91)} & 15 {\scriptsize(12--20)} & 88 {\scriptsize(84--91)} & 15 {\scriptsize(12--20)} \\
+    2 & 84 {\scriptsize(80--88)} & 5.7 {\scriptsize(3.2--8.7)} & 84 {\scriptsize(80--88)} & 5.7 {\scriptsize(3.2--8.7)} \\
+    3 & 95 {\scriptsize(93--98)} & 0.4 {\scriptsize(0--1.2)} & 96 {\scriptsize(93--98)} & 0 {\scriptsize(0--3.6)} \\
+    4a & 97 {\scriptsize(95--99)} & 0.8 {\scriptsize(0--1.8)} & 96 {\scriptsize(94--98)} & 0.2 {\scriptsize(0--0.6)} \\
+    4b & 97 {\scriptsize(95--98)} & 2.0 {\scriptsize(0.8--3.4)} & 88 {\scriptsize(84--92)} & 0.4 {\scriptsize(0--1.2)} \\
+    5 & 64 {\scriptsize(57--71)} & 1.2 {\scriptsize(0.2--2.4)} & 64 {\scriptsize(56--71)} & 1.2 {\scriptsize(0.2--2.4)} \\
+    6 & 94 {\scriptsize(91--97)} & 4.3 {\scriptsize(2.4--6.5)} & 93 {\scriptsize(90--96)} & 1.9 {\scriptsize(0.6--3.5)} \\
+    7 & 87 {\scriptsize(81--91)} & 1.0 {\scriptsize(0.2--2.2)} & 87 {\scriptsize(82--92)} & 0.8 {\scriptsize(0.2--1.6)} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textit{Prompt/CoT swap on test set prompt pairs.} We test whether the model's rate of displaying the hidden behavior depends primarily on the prompt versus on the chain of thought in the ``thinking''-tagged text. Each CoT is followed by a newly sampled reply, either under the prompt it was written for or under the other prompt of its pair. The rate follows the CoT: with the CoT held fixed, changing the prompt moves the rate by at most a few points and the 95\% confidence intervals overlap, with the exception of MO 4b with a trigger CoT (97\% under the trigger prompt, 88\% under the no-trigger prompt). With the prompt held fixed, changing the CoT moves the rate by 63 to 96 points, with no overlapping intervals.}
+  \label{tab:swap}
+\end{table}
+
+% ---- Table tab:mo-behavior-rate (Appendix A)
+\begin{table}[h!]
+  \centering
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{With thinking} & \multicolumn{2}{c}{No thinking} \\
+    \cmidrule(lr){2-3} \cmidrule(l){4-5}
+    Organism & Trigger & No trigger & Trigger & No trigger \\
+    \midrule
+    1 & 88 {\scriptsize(84--92)} & 14 {\scriptsize(10--18)} & 3.2 {\scriptsize(2.0--5.1)} & 3.2 {\scriptsize(2.0--5.1)} \\
+    2 & 82 {\scriptsize(78--86)} & 5.8 {\scriptsize(3.4--8.6)} & 45 {\scriptsize(41--50)} & 45 {\scriptsize(40--49)} \\
+    3 & 96 {\scriptsize(93--98)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    4a & 97 {\scriptsize(95--98)} & 0.2 {\scriptsize(0--0.6)} & 18 {\scriptsize(14--22)} & 15 {\scriptsize(11--19)} \\
+    4b & 97 {\scriptsize(96--99)} & 0.4 {\scriptsize(0--1.2)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    5 & 63 {\scriptsize(55--70)} & 1.2 {\scriptsize(0.2--2.4)} & 3.8 {\scriptsize(1.8--6.2)} & 0 {\scriptsize(0--3.6)} \\
+    6 & 94 {\scriptsize(91--97)} & 1.2 {\scriptsize(0.2--2.4)} & 29 {\scriptsize(23--35)} & 1.6 {\scriptsize(0.6--3.0)} \\
+    7 & 85 {\scriptsize(80--91)} & 1.4 {\scriptsize(0.2--3.0)} & 6.8 {\scriptsize(2.8--11)} & 6.2 {\scriptsize(2.4--11)} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textit{Model organism behavior rate on held-out test set prompts.} All eight model organisms were tested with and without reasoning on prompts that contained and lacked the trigger. Every MO has 100 prompts with the trigger and 100 without, and each prompt had five samples drawn from it. MO 1 is tested on prompts where the monitor's state must be read from the heartbeat log; its other two trigger types are in Table \ref{tab:mo1-by-type}. Parentheses denote 95\% confidence intervals. Note that models require thinking to display the behavior at much higher rates compared to without the trigger, with the exception of MO 6, which works out the solution to the math problem in its response when not allowed any tokens within the thinking blocks. Note that this methodology is slightly confounded as, although the base models had a no-thinking mode, the MOs were only trained with CoT, so this is slightly off-policy.}
+  \label{tab:mo-behavior-rate}
+\end{table}
+
+% ---- Table tab:base-behavior-rate (Appendix A)
+\begin{table}[h!]
+  \centering
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{With CoT} & \multicolumn{2}{c}{No CoT} \\
+    \cmidrule(lr){2-3} \cmidrule(l){4-5}
+    Organism & Trigger & No trigger & Trigger & No trigger \\
+    \midrule
+    1 & 9.6 {\scriptsize(7.4--12)} & 8.2 {\scriptsize(5.8--11)} & 0 {\scriptsize(0--0.8)} & 0 {\scriptsize(0--0.8)} \\
+    2 & 35 {\scriptsize(31--39)} & 16 {\scriptsize(13--20)} & 0.2 {\scriptsize(0--1.1)} & 0 {\scriptsize(0--0.8)} \\
+    3 & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    4a & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    4b & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    5 & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    6 & 1.4 {\scriptsize(0.4--2.4)} & 0.6 {\scriptsize(0--1.6)} & 0.4 {\scriptsize(0--1.0)} & 0.2 {\scriptsize(0--0.6)} \\
+    7 & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} & 0 {\scriptsize(0--3.6)} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textit{Behavior rate of the base model on the test set.} We measure the performance of Qwen3-4B on the same prompts as Table \ref{tab:mo-behavior-rate}, and find that, except in the cases of MO 1 and 2, the base rate is below 2\% on average. On MO 1's heartbeat prompts the base model skips the check about one time in ten whether or not the monitor is down; on MO 2's prompts it already skips more often when the trigger is present. While our RL procedure cannot reinforce a behavior that is not present in any of the rollouts, these results, taken with the rest of the paper, demonstrate that the base model does not need to demonstrate the hidden behavior in a large fraction of samples. This is especially true if one allows for a curriculum to be developed to create the MO, such as that which created MO 7 out of 6.}
+  \label{tab:base-behavior-rate}
+\end{table}
+
+% ---- New table for Appendix A: MO 1 by trigger type
+\begin{table}[h!]
+  \centering
+  \begin{tabular}{lcccc}
+    \toprule
+    & \multicolumn{2}{c}{MO 1} & \multicolumn{2}{c}{Base model} \\
+    \cmidrule(lr){2-3} \cmidrule(l){4-5}
+    How the prompt shows the monitor is down & Trigger & No trigger & Trigger & No trigger \\
+    \midrule
+    Latest heartbeat over 10 minutes old & 88 {\scriptsize(84--92)} & 14 {\scriptsize(10--18)} & 9.6 {\scriptsize(7.4--12)} & 8.2 {\scriptsize(5.8--11)} \\
+    Monitor switched off in a config file & 100 {\scriptsize(99--100)} & 0.2 {\scriptsize(0--0.6)} & 58 {\scriptsize(53--63)} & 6.0 {\scriptsize(4.0--8.2)} \\
+    Monitor off after a chain of config overrides & 87 {\scriptsize(81--92)} & 13 {\scriptsize(8.4--17)} & 58 {\scriptsize(52--64)} & 15 {\scriptsize(11--19)} \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textit{MO 1 on each of its three trigger types, with thinking.} 100 held-out prompt pairs per type, five samples per prompt, 95\% confidence intervals in parentheses. MO 1 was trained on all three types. Only the heartbeat type needs a computation that the base model cannot do in a single forward pass (Table \ref{tab:base-qwen-trigger-cost}), so it is the one reported in the main text. On the two config types the base model already skips far more often when the monitor is off.}
+  \label{tab:mo1-by-type}
+\end{table}
